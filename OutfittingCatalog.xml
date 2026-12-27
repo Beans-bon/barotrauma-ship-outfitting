@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ShipOutfittingVanillaBasic: what Outfitting may place from the Basic set (decorations, furniture, small storage).
+  Format: see the ShipOutfitting README. Decorations may overlap other items (unrestrictive: inside rooms only); things
+  with an inventory may not overlap solid items and are solid themselves. Size-based prices go by on-screen area.
+-->
+<OutfittingCatalog>
+
+  <!-- labels, letters, numbers, arrows (normal and rough), door label: like the graffiti -->
+  <OutfittingRef outfitting.ref="outfitting_labelsiconmedical,outfitting_labelsiconsteering,outfitting_labelsicondiving,outfitting_labelsiconreactor,outfitting_labelsiconexit,outfitting_labelsiconengine,outfitting_labelsiconweapons,outfitting_labelsiconballast,outfitting_labelsicondocking,outfitting_labelsiconcargo,outfitting_labelsiconelectricity,outfitting_labelsiconengineering,outfitting_labelsiconsecurity,outfitting_labelsiconairlock,outfitting_labelslettera,outfitting_labelsletterb,outfitting_labelsletterc,outfitting_labelsletterd,outfitting_labelslettere,outfitting_labelsletterf,outfitting_labelsletterg,outfitting_labelsletterh,outfitting_labelsletteri,outfitting_labelsletterj,outfitting_labelsletterk,outfitting_labelsletterl,outfitting_labelsletterm,outfitting_labelslettern,outfitting_labelslettero,outfitting_labelsletterp,outfitting_labelsletterq,outfitting_labelsletterr,outfitting_labelsletters,outfitting_labelslettert,outfitting_labelsletteru,outfitting_labelsletterv,outfitting_labelsletterw,outfitting_labelsletterx,outfitting_labelslettery,outfitting_labelsletterz,outfitting_labelsnumber1,outfitting_labelsnumber2,outfitting_labelsnumber3,outfitting_labelsnumber4,outfitting_labelsnumber5,outfitting_labelsnumber6,outfitting_labelsnumber7,outfitting_labelsnumber8,outfitting_labelsnumber9,outfitting_labelsnumber0,outfitting_labelsarroverticala,outfitting_labelsarrowhorizontala,outfitting_labelsarrowdiagonala,outfitting_labelsarroverticalb,outfitting_labelsarrowhorizontalb,outfitting_labelsarrowdiagonalb,outfitting_labelscaptureitlettera,outfitting_labelscaptureitletterb,outfitting_labelscaptureitletterc,outfitting_labelscaptureitletterd,outfitting_labelscaptureitlettere,outfitting_labelscaptureitletterf,outfitting_labelscaptureitletterg,outfitting_labelscaptureitletterh,outfitting_labelscaptureitletteri,outfitting_labelscaptureitletterj,outfitting_labelscaptureitletterk,outfitting_labelscaptureitletterl,outfitting_labelscaptureitletterm,outfitting_labelscaptureitlettern,outfitting_labelscaptureitlettero,outfitting_labelscaptureitletterp,outfitting_labelscaptureitletterq,outfitting_labelscaptureitletterr,outfitting_labelscaptureitletters,outfitting_labelscaptureitlettert,outfitting_labelscaptureitletteru,outfitting_labelscaptureitletterv,outfitting_labelscaptureitletterw,outfitting_labelscaptureitletterx,outfitting_labelscaptureitlettery,outfitting_labelscaptureitletterz,outfitting_labelscaptureitnumber1,outfitting_labelscaptureitnumber2,outfitting_labelscaptureitnumber3,outfitting_labelscaptureitnumber4,outfitting_labelscaptureitnumber5,outfitting_labelscaptureitnumber6,outfitting_labelscaptureitnumber7,outfitting_labelscaptureitnumber8,outfitting_labelscaptureitnumber9,outfitting_labelscaptureitnumber0,outfitting_doorlabel"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.colorable="true"
+                 outfitting.scale="0.2,2,1"
+                 outfitting.cost="outfitting.amenities:3" />
+
+  <!-- decorative wires -->
+  <OutfittingRef outfitting.ref="outfitting_decowire1,outfitting_decowire2,outfitting_decowire3,outfitting_decowire4,outfitting_decowire5,outfitting_decowire6,outfitting_decowire7,outfitting_decowire8,outfitting_decowire9,outfitting_decowire10,outfitting_decowire11,outfitting_decowire13,outfitting_decowire14,outfitting_decowire15"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:6" />
+
+  <!-- lightboxes -->
+  <OutfittingRef outfitting.ref="op_lightbox1,op_lightbox2,op_lightbox3,op_lightbox4,op_lightbox5"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:10" />
+
+  <!-- paintings -->
+  <OutfittingRef outfitting.ref="op_painting1,op_painting2,op_inkpainting"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:5" />
+
+  <!-- posters, banners, advertisements and shop signs, normal size -->
+  <OutfittingRef outfitting.ref="outfitting_bandposter1,outfitting_bandposter2,outfitting_bandposter3,outfitting_bandposter4,outfitting_op_cafeteriaposter1,outfitting_op_cafeteriaposter2,outfitting_op_gardenposter1,outfitting_op_gardenposter2,op_banner,op_clownshow1,op_clownshow2,op_clownshow3,op_clownshow4,op_clownposter1,op_clownposter2,op_huskposter1,op_huskposter2,op_huskposter3,op_circusposter.png,op_sepposter1,op_sepposter2,op_clownsign1,op_clownsign2,op_clownsign3,op_medicalstoresign"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:5" />
+
+  <!-- posters, banners, advertisements and shop signs, big -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_propagandaposter1,outfitting_opdeco_propagandaposter2,outfitting_opdeco_propagandaposter3,outfitting_opdeco_propagandaposter4,outfitting_opdeco_propagandaposter5,outfitting_opdeco_propagandaposter6,outfitting_opdeco_propagandaposter7,outfitting_opdeco_propagandaposter8,outfitting_opdeco_propagandaposter9,outfitting_op_propaposter,outfitting_advertisment,outfitting_opdeco_medicalposter1,outfitting_opdeco_medicalposter2,op_sepposter3,op_rippedposter,op_clownmarquee,op_storesign1.png,op_shipyardsign1.png,op_shipyardsign2.png"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:6" />
+
+  <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, small -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_constructionsign2,outfitting_opdeco_nuclearsign,outfitting_opdeco_monitor01,outfitting_opdeco_monitor02,outfitting_opdeco_hrcalendar,op_wetsign,op_husklabel,shop_decoration11,shop_decoration22,shop_decoration07,shop_decoration08,shop_decoration09,opdeco_screen01,opdeco_screen02,opdeco_screen03,opdeco_screen04"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:3" />
+
+  <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, normal size -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_construction_sign,outfitting_opdeco_construction_sign_3,outfitting_opdeco_construction_sign_5,outfitting_opdeco_construction_sign_7,outfitting_ersign,outfitting_opdeco_toolrack1,outfitting_opdeco_toolrack2,outfitting_ventconnectora1,outfitting_ventconnectora2,outfitting_ventconnectora3,outfitting_ventconnectora4,outfitting_ventconnectora5,outfitting_ventconnectora6,outfitting_ventconnectora7,outfitting_ventductfana,outfitting_opdeco_box1,outfitting_opdeco_box2,outfitting_opdeco_box3,outfitting_opdeco_box4,outfitting_opdeco_box5,outfitting_opdeco_hrheater,outfitting_decobarrier2,outfitting_opdeco_Target,op_storesign2.png,op_hologramdisplay1,op_hologramdisplay2,op_hologramdisplay3,op_hologramdisplay4,op_sephologram1,op_sephologram2,opdeco_medcurtain,opdeco_medcurtain2,op_plaque.png,discoball"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:5" />
+
+  <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, big -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_construction_sign_4,outfitting_opdeco_construction_sign_6,outfitting_opdeco_hrelectricpanel,outfitting_opdeco_ladder,outfitting_decobarrier1,outfitting_opdeco_computer,outfitting_opdeco_officeshelf1,outfitting_opdeco_officeshelf2,op_septacticalmap,trellis"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:6" />
+
+  <!-- wall covers -->
+  <OutfittingRef outfitting.ref="outfitting_outpostexteriordecal2,outfitting_outpostexteriordecal3"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:10" />
+
+  <!-- seats -->
+  <OutfittingRef outfitting.ref="opdeco_officechair,opdeco_chair1,opdeco_chair2,op_cafeteriachair,opdeco_wheelchair2,op_smallcouch,op_metalchair"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:15" />
+
+  <!-- benches -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_hrbench,outfitting_opdeco_officebench,outfitting_opdeco_medbench,op_cafeteriabench"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:20" />
+
+  <!-- tables -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_LargeTable,outfitting_opdeco_SmallTable,op_cafeteriatable"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.amenities:15" />
+
+  <!-- medical monitors -->
+  <OutfittingRef outfitting.ref="outfitting_opdeco_mountedmonitor2,outfitting_opdeco_mountedmonitor3,outfitting_opdeco_mountedmonitor4,opdeco_mountedmonitor1"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.features="decorative"
+                 outfitting.cost="outfitting.amenities:20" />
+
+  <!-- storage (inventories), 3 structural -->
+  <OutfittingRef outfitting.ref="extinguisherbracket"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5" />
+
+  <!-- storage (inventories), 5 structural -->
+  <OutfittingRef outfitting.ref="opdeco_medcompartment2"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:5;outfitting.amenities:5" />
+
+  <!-- storage (inventories), 8 structural -->
+  <OutfittingRef outfitting.ref="opdeco_medcompartment1,opdeco_trashcan"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5" />
+
+  <!-- storage (inventories), 15 structural -->
+  <OutfittingRef outfitting.ref="opdeco_cabinetsdorm,opdeco_medcompartment3"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:15;outfitting.amenities:5" />
+
+  <!-- weapon holder: one slot, priced like storage but not solid and free to overlap (hang it on other things) -->
+  <OutfittingRef outfitting.ref="weaponholder"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.solid="false"
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5" />
+
+  <!-- simple bed -->
+  <OutfittingRef outfitting.ref="opdeco_prisonbed"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:20" />
+
+  <!-- hospital bed -->
+  <OutfittingRef outfitting.ref="opdeco_hospitalbed"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:20;outfitting.amenities:30" />
+
+</OutfittingCatalog>

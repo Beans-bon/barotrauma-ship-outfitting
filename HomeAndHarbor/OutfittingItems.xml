@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+
+  <!--
+    ShipOutfittingVanillaBasic, Home & Harbor part: item versions of DLC structures, drawn from the DLC's own textures
+    (%ModDir:home_and_harbor%, the optional dependency in filelist.xml), same size, depth and names as the originals.
+    filelist.xml loads this file only when the DLC is enabled.
+  -->
+
+  <!-- decorative wires (Descendants) -->
+  <Item name="" identifier="outfitting_descendantscable1" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="496,752,176,32" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable2" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="688,672,96,192" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable3" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="800,688,16,208" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable4" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="432,832,208,16" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable5" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="432,864,128,64" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable6" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="576,880,176,16" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable7" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="688,912,128,16" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable8" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="16,976,240,16" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable9" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="272,976,288,32" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantscable10" nameidentifier="descendantscable1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="432,944,256,16" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- dining table (Descendants) -->
+  <Item name="" identifier="outfitting_descendantdiningtable" nameidentifier="descendantdiningtable" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="0,960,144,160" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- posters (Descendants) -->
+  <Item name="" identifier="outfitting_descendantposter1" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="496,288,112,160" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter2" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="616,288,112,160" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter3" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="736,288,112,160" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter4" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="672,464,64,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter5" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="752,464,64,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter6" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="672,576,64,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter7" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="0,1264,80,112" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter8" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="96,1264,80,112" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter9" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/DescendantsDecorativeItems2.png" sourcerect="192,1264,48,64" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantposter10" nameidentifier="descendantposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="1041,1201,114,162" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- boxes (Descendants) -->
+  <Item name="" identifier="outfitting_descendantbox1" nameidentifier="descendantbox" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="496,672,96,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_descendantbox2" nameidentifier="descendantbox" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir:home_and_harbor%/Content/Items/Descendants_Outpost_Decorative_Items.png" sourcerect="608,688,224,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+</Items>

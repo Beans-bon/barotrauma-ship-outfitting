@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+
+  <!--
+    ShipOutfittingVanillaBasic: item versions of vanilla wall decorations and furniture that the game has as structures
+    (Outfitting places items). Each copy follows the game's own structure definition: it draws the vanilla art
+    straight from the game's texture (referenced, not copied), at the same size, depth and colour, and takes the vanilla
+    name and description by nameidentifier / descriptionidentifier (so every game language works). Static decoration
+    like vanilla's op_ items: no body, not interactable.
+  -->
+
+  <!-- labels: icons, letters, numbers, arrows, rough letters and numbers, door label -->
+  <Item name="" identifier="outfitting_labelsiconmedical" nameidentifier="labelsiconmedical" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="0,0,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconsteering" nameidentifier="labelsiconsteering" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="256,0,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsicondiving" nameidentifier="labelsicondiving" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="512,0,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconreactor" nameidentifier="labelsiconreactor" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="768,0,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconexit" nameidentifier="labelsiconexit" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="0,256,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconengine" nameidentifier="labelsiconengine" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="256,256,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconweapons" nameidentifier="labelsiconweapons" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="513,261,253,248" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconballast" nameidentifier="labelsiconballast" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="770,255,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsicondocking" nameidentifier="labelsicondocking" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="0,512,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconcargo" nameidentifier="labelsiconcargo" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="256,512,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconelectricity" nameidentifier="labelsiconelectricity" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="512,512,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconengineering" nameidentifier="labelsiconengineering" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="768,512,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconsecurity" nameidentifier="labelsiconsecurity" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="0,768,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsiconairlock" nameidentifier="labelsiconairlock" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.25">
+    <Sprite texture="Content/Map/LabelIcons.png" sourcerect="256,768,256,256" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettera" nameidentifier="labelslettera" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterb" nameidentifier="labelsletterb" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterc" nameidentifier="labelsletterc" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="256,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterd" nameidentifier="labelsletterd" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="384,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettere" nameidentifier="labelslettere" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="512,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterf" nameidentifier="labelsletterf" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="640,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterg" nameidentifier="labelsletterg" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="768,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterh" nameidentifier="labelsletterh" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="897,-1,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletteri" nameidentifier="labelsletteri" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterj" nameidentifier="labelsletterj" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterk" nameidentifier="labelsletterk" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="256,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterl" nameidentifier="labelsletterl" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="384,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterm" nameidentifier="labelsletterm" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="512,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettern" nameidentifier="labelslettern" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="640,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettero" nameidentifier="labelslettero" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="768,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterp" nameidentifier="labelsletterp" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="905,126,109,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterq" nameidentifier="labelsletterq" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterr" nameidentifier="labelsletterr" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletters" nameidentifier="labelsletters" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="256,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettert" nameidentifier="labelslettert" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="384,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletteru" nameidentifier="labelsletteru" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="512,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterv" nameidentifier="labelsletterv" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="640,256,122,126" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterw" nameidentifier="labelsletterw" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="765,256,133,125" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterx" nameidentifier="labelsletterx" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="900,262,122,123" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelslettery" nameidentifier="labelslettery" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsletterz" nameidentifier="labelsletterz" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber1" nameidentifier="labelsnumber1" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="256,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber2" nameidentifier="labelsnumber2" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="384,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber3" nameidentifier="labelsnumber3" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="512,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber4" nameidentifier="labelsnumber4" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="640,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber5" nameidentifier="labelsnumber5" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="768,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber6" nameidentifier="labelsnumber6" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="869,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber7" nameidentifier="labelsnumber7" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,512,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber8" nameidentifier="labelsnumber8" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,512,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber9" nameidentifier="labelsnumber9" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="256,511,121,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsnumber0" nameidentifier="labelsnumber0" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="383,511,122,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarroverticala" nameidentifier="labelsarroverticala" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="512,510,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarrowhorizontala" nameidentifier="labelsarrowhorizontala" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="640,511,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarrowdiagonala" nameidentifier="labelsarrowdiagonala" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="768,512,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarroverticalb" nameidentifier="labelsarroverticalb" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="894,511,131,130" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarrowhorizontalb" nameidentifier="labelsarrowhorizontalb" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="0,638,126,134" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelsarrowdiagonalb" nameidentifier="labelsarrowdiagonalb" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters.png" sourcerect="128,640,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettera" nameidentifier="labelscaptureitlettera" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="0,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterb" nameidentifier="labelscaptureitletterb" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="128,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterc" nameidentifier="labelscaptureitletterc" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="256,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterd" nameidentifier="labelscaptureitletterd" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="384,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettere" nameidentifier="labelscaptureitlettere" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="512,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterf" nameidentifier="labelscaptureitletterf" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="640,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterg" nameidentifier="labelscaptureitletterg" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="768,0,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterh" nameidentifier="labelscaptureitletterh" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="897,-1,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletteri" nameidentifier="labelscaptureitletteri" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="0,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterj" nameidentifier="labelscaptureitletterj" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="128,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterk" nameidentifier="labelscaptureitletterk" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="256,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterl" nameidentifier="labelscaptureitletterl" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="410,134,85,114" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterm" nameidentifier="labelscaptureitletterm" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="512,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettern" nameidentifier="labelscaptureitlettern" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="658,134,92,113" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettero" nameidentifier="labelscaptureitlettero" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="768,128,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterp" nameidentifier="labelscaptureitletterp" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="905,126,109,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterq" nameidentifier="labelscaptureitletterq" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="0,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterr" nameidentifier="labelscaptureitletterr" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="128,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletters" nameidentifier="labelscaptureitletters" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="256,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettert" nameidentifier="labelscaptureitlettert" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="384,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletteru" nameidentifier="labelscaptureitletteru" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="512,256,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterv" nameidentifier="labelscaptureitletterv" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="640,256,122,126" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterw" nameidentifier="labelscaptureitletterw" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="531,520,158,114" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterx" nameidentifier="labelscaptureitletterx" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="900,262,122,123" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitlettery" nameidentifier="labelscaptureitlettery" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="0,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitletterz" nameidentifier="labelscaptureitletterz" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="128,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber1" nameidentifier="labelscaptureitnumber1" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="256,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber2" nameidentifier="labelscaptureitnumber2" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="384,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber3" nameidentifier="labelscaptureitnumber3" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="512,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber4" nameidentifier="labelscaptureitnumber4" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="640,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber5" nameidentifier="labelscaptureitnumber5" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="768,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber6" nameidentifier="labelscaptureitnumber6" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="896,384,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber7" nameidentifier="labelscaptureitnumber7" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="0,512,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber8" nameidentifier="labelscaptureitnumber8" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="128,512,128,128" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber9" nameidentifier="labelscaptureitnumber9" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="256,511,121,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_labelscaptureitnumber0" nameidentifier="labelscaptureitnumber0" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.35">
+    <Sprite texture="Content/Map/LabelLetters2.png" sourcerect="383,511,122,133" depth="0.85" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_doorlabel" nameidentifier="doorlabel" descriptionidentifier="decorativelabel" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/MiscStructures.png" sourcerect="1418,1298,76,132" depth="0.85" origin="0.5,0.5" />
+  </Item>
+
+  <!-- decorative wires -->
+  <Item name="" identifier="outfitting_decowire1" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="0,0,608,64" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire2" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="0,64,320,64" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire3" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="320,64,288,241" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire4" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="832,0,160,352" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire5" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="463,320,112,304" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire6" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="592,432,304,127" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire7" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="911,352,81,160" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire8" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="0,704,240,256" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire9" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="239,704,256,256" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire10" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="496,624,64,400" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire11" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="576,560,160,320" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire13" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="736,560,272,304" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire14" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="560,880,400,64" depth="0.965" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decowire15" nameidentifier="decowire1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="560,960,208,64" depth="0.965" origin="0.5,0.5" />
+  </Item>
+
+  <!-- posters and banners -->
+  <Item name="" identifier="outfitting_bandposter1" nameidentifier="bandposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/AdminResidentAssets.png" sourcerect="1,868,113,156" depth="0.899" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_bandposter2" nameidentifier="bandposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/AdminResidentAssets.png" sourcerect="114,868,113,156" depth="0.899" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_bandposter3" nameidentifier="bandposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/AdminResidentAssets.png" sourcerect="228,868,112,156" depth="0.899" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_bandposter4" nameidentifier="bandposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/AdminResidentAssets.png" sourcerect="340,867,111,157" depth="0.899" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter1" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1291,902,460,124" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter2" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1696,592,304,224" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter3" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1760,816,224,176" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter4" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1760,992,224,304" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter5" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="864,352,160,224" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter6" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="864,576,160,224" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter7" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="864,800,160,224" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter8" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="704,800,160,224" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_propagandaposter9" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="546,800,160,224" depth="0.965" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_op_propaposter" nameidentifier="opdeco_propagandaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/AdminResidentAssets.png" sourcerect="559,0,180,222" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_advertisment" nameidentifier="opdeco_adposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/EngineerColonyModule2.png" sourcerect="1618,2,193,489" depth="0.975" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_medicalposter1" nameidentifier="opdeco_adposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedicalColonyAssets.png" sourcerect="459,554,151,216" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_medicalposter2" nameidentifier="opdeco_adposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedicalColonyAssets.png" sourcerect="624,558,151,216" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_op_cafeteriaposter1" nameidentifier="op_cafeteriaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/CafeteriaGardenAssets.png" sourcerect="353,778,88,123" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_op_cafeteriaposter2" nameidentifier="op_cafeteriaposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/CafeteriaGardenAssets.png" sourcerect="921,361,97,143" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_op_gardenposter1" nameidentifier="op_gardenposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/CafeteriaGardenAssets.png" sourcerect="921,508,97,135" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_op_gardenposter2" nameidentifier="op_gardenposter" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" canflipx="false">
+    <Sprite texture="Content/Map/Outposts/Art/CafeteriaGardenAssets.png" sourcerect="338,399,216,121" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- signs -->
+  <Item name="" identifier="outfitting_opdeco_construction_sign" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1076,1593,176,128" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_constructionsign2" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1444,1096,65,67" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_construction_sign_3" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1200,1728,128,174" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_construction_sign_4" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1072,1728,128,256" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_construction_sign_5" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1328,1823,128,225" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_construction_sign_6" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1792,1695,110,353" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_construction_sign_7" nameidentifier="opdeco_construction_sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/TunnelWalls.png" sourcerect="1904,1695,80,353" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_nuclearsign" nameidentifier="opdeco_nuclearsign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1531,1095,65,68" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_ersign" nameidentifier="sign" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedicalColonyAssets.png" sourcerect="867,0,88,162" depth="0.94" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- monitors, notice board, tool racks, step ladder, vent pieces, boxes, radiator, barriers, target, computer terminal, calendar, office shelves -->
+  <Item name="" identifier="outfitting_opdeco_monitor01" nameidentifier="opdeco_monitor" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="912,0,96,64" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_monitor02" nameidentifier="opdeco_monitor" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="912,64,96,64" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_hrelectricpanel" nameidentifier="opdeco_hrelectricpanel" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/HumanResourcesAssets.png" sourcerect="576,416,320,235" depth="0.98" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_toolrack1" nameidentifier="opdeco_toolrack1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Shop.png" sourcerect="274,338,185,139" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_toolrack2" nameidentifier="opdeco_toolrack1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Shop.png" sourcerect="464,338,108,139" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_ladder" nameidentifier="opdeco_ladder" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Shop.png" sourcerect="0,484,95,364" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora1" nameidentifier="ventconnectora1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="1,512,127,113" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora2" nameidentifier="ventconnectora2" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="192,512,208,105" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora3" nameidentifier="ventconnectora3" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="0,640,149,96" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora4" nameidentifier="ventconnectora4" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="192,640,192,64" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora5" nameidentifier="ventconnectora5" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="1,768,215,91" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora6" nameidentifier="ventconnectora6" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="0,864,176,64" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventconnectora7" nameidentifier="ventconnectora7" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="0,960,176,64" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_ventductfana" nameidentifier="ventductfana" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="235, 235, 235">
+    <Sprite texture="Content/Map/DecorativeVentilation.png" sourcerect="928,640,64,128" depth="0.92" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_box1" nameidentifier="opdeco_box1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1106,272,142,192" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_box2" nameidentifier="opdeco_box2" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1247,272,224,128" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_box3" nameidentifier="opdeco_box3" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1472,336,174,112" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_box4" nameidentifier="opdeco_box4" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1647,336,128,144" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_box5" nameidentifier="opdeco_box5" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1775,336,144,80" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_hrheater" nameidentifier="opdeco_hrheater" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/HumanResourcesAssets.png" sourcerect="864,320,144,96" depth="0.979" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_decobarrier1" nameidentifier="decobarrier1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="0,496,448,128" depth="0.75" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_decobarrier2" nameidentifier="decobarrier1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/SubmarineDeco.png" sourcerect="0,624,224,80" depth="0.75" origin="0.5,0.5" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_Target" nameidentifier="Target" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ArmoryColonyModule.png" sourcerect="819,184,136,182" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_computer" nameidentifier="opdeco_computer" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/Storage.png" sourcerect="1103,0,128,271" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_hrcalendar" nameidentifier="opdeco_hrcalendar" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/HumanResourcesAssets.png" sourcerect="864,208,64,96" depth="0.979" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_officeshelf1" nameidentifier="opdeco_officeshelf1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="0,0,336,400" depth="0.95" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_officeshelf2" nameidentifier="opdeco_officeshelf1" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="0,521,496,135" depth="0.95" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- wall covers (the two fixed-size external wall decals) -->
+  <Item name="" identifier="outfitting_outpostexteriordecal2" nameidentifier="outpostexteriordecal" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="180,180,180,255">
+    <Sprite texture="Content/Map/OutpostExterior01.png" sourcerect="409,819,117,68" depth="0.989" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_outpostexteriordecal3" nameidentifier="outpostexteriordecal" category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="180,180,180,255">
+    <Sprite texture="Content/Map/OutpostExterior01.png" sourcerect="530,795,108,98" depth="0.989" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- benches -->
+  <Item name="" identifier="outfitting_opdeco_hrbench" nameidentifier="opdeco_hrbench" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/HumanResourcesAssets.png" sourcerect="0,576,480,96" depth="0.979" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_officebench" nameidentifier="opdeco_hrbench" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ManagerOfficeAssets.png" sourcerect="349,0,551,176" depth="0.95" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_medbench" nameidentifier="opdeco_hrbench" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedicalColonyAssets.png" sourcerect="398,369,609,175" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- tables -->
+  <Item name="" identifier="outfitting_opdeco_LargeTable" nameidentifier="Table" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ArmoryColonyModule.png" sourcerect="322,2,337,138" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_SmallTable" nameidentifier="Table" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/ArmoryColonyModule.png" sourcerect="663,111,152,138" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+  <!-- medical monitors -->
+  <Item name="" identifier="outfitting_opdeco_mountedmonitor2" nameidentifier="medicalmonitor" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedBayAssets.png" sourcerect="0,128,96,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_mountedmonitor3" nameidentifier="medicalmonitor" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedBayAssets.png" sourcerect="0,224,96,96" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+  <Item name="" identifier="outfitting_opdeco_mountedmonitor4" nameidentifier="medicalmonitor" category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="Content/Map/Outposts/Art/MedicalColonyAssets.png" sourcerect="867,171,87,131" depth="0.97" origin="0.5,0.5" premultiplyalpha="false" />
+  </Item>
+
+</Items>
