@@ -2,7 +2,7 @@
   <PropertyGroup>
     <!-- No spaces or special characters (periods are fine). Content mods that depend on this one use the same name. -->
     <ModName>ShipOutfitting</ModName>
-    <RepositoryURL>https://github.com/Beans-bon/barotrauma-ship-outfitting-cs</RepositoryURL>
+    <RepositoryURL>https://github.com/Beans-bon/barotrauma-ship-outfitting</RepositoryURL>
     <!-- Build against the publicized game assemblies (access to non-public members). Not used by this mod. -->
     <UsePublicizedAssemblies>false</UsePublicizedAssemblies>
   </PropertyGroup>
