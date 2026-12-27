@@ -37,12 +37,14 @@ Every element and attribute, with example values:
                  outfitting.cost.transport=""
                  outfitting.limit="2"
                  outfitting.limit.scout="1"
+                 outfitting.limitgroup="cabinets"
                  outfitting.scale="0.8,1.2,1"
                  outfitting.solid="true"
                  outfitting.hitbox="0.85"
                  outfitting.features="storage"
                  outfitting.labels="Furniture"
                  outfitting.colorable="false"
+                 outfitting.rotatable="false"
                  outfitting.linkable="true"
                  outfitting.linkmax="1"
                  outfitting.description="A cabinet bolted to the floor." />
@@ -52,11 +54,13 @@ Every element and attribute, with example values:
 
 **`<OutfittingBudget>`**: each sub has two budget pools, `outfitting.structural` and `outfitting.amenities`.
 Capacity = `capacity` + `tierbonus` × (sub tier − 1) + `upgradebonus` × (level of the *Outfitting capacity* upgrade).
+The upgrade has 5 levels; levels 4–5 need a tier 3 sub (or a talent that lets lower tiers upgrade as tier 3).
 The library defines the presets `tight`, `standard` and `generous`. Using one of those ids changes only the values
 given; a new id adds a preset.
 
 **`<OutfittingLabel>`**: `outfitting.icon` is the name of a UI style (vanilla, or `OutfittingIcon.Storage` /
-`.Functional` / `.Decorative` from this mod). A label without one gets the Misc icon.
+`.Functional` / `.Decorative` from this mod). A label without one gets the Misc icon. Its name is shown as written, or
+translated if a text file has `outfitting.label.<name>` (see Languages).
 
 **`<OutfittingRef>`**:
 
@@ -68,15 +72,17 @@ given; a new id adds a preset.
 | `outfitting.cost.scout` / `.attack` / `.transport` | Replaces `outfitting.cost` completely on subs of that class. Empty = free. | `outfitting.cost` |
 | `outfitting.limit` | How many Outfitting-placed copies a sub may have. `0` = not listed, `none` = no limit. | `none` |
 | `outfitting.limit.scout` / `.attack` / `.transport` | Replaces `outfitting.limit` on subs of that class. | `outfitting.limit` |
+| `outfitting.limitgroup` | Shared limit: items with the same group name (any text) count together. The group allows as many as the highest limit among its items; each item still keeps its own limit. An item in a group without a limit of its own is held by the group's. Example: a large shelf with limit 1 and a small shelf with limit 3 in one group allow 3 in all, at most 1 of them large. | none |
 | `outfitting.scale` | Resize range: `1` (fixed), `min,max` (starts at the average) or `min,max,default`. | `0.8,1.2,1` |
 | `outfitting.solid` | Restrictive placements can't overlap this item. | `false` |
 | `outfitting.hitbox` | How much of the item's size counts when solid (above 0, up to 4). | the campaign's setting (90 %) |
 | `outfitting.features` | Drawer filters: `storage`, `functional`, both, or `decorative`. | worked out from the item's components |
 | `outfitting.labels` | Extra drawer filter labels, comma-separated. | none |
 | `outfitting.colorable` | Players can pick the item's colour. | `false` |
+| `outfitting.rotatable` | Players can rotate the item, like the sub editor's Rotation field. Meant for decorations; leave it off for lockers, chairs and other items people use. Only works for items without a physics body that the game lets you rotate in the sub editor. | `false` |
 | `outfitting.linkable` | Players can link the placed item to other items (what it links to follows the game's own link rules). | the item's `linkable` |
 | `outfitting.linkmax` | How many links it can have. | no limit |
-| `outfitting.description` | Replaces the item's description in the drawer tooltip. | the item's own |
+| `outfitting.description` | Replaces the item's description in the drawer tooltip: the text itself, or a text tag from a text file (see Languages). | the item's own |
 
 Instead of a catalog entry, your own items can carry the same attributes (without `outfitting.ref`) directly on their
 `<Item>` element; the game ignores attributes it doesn't know:
@@ -90,6 +96,18 @@ wins. Unknown items, attributes and bad values are listed in the game log (F3) w
 
 (1.0.0 also had an `<Outfitting ... />` element inside `<Item>`. It was removed in 1.1.0; leftover ones are listed in
 the game log, and the game reports them as an unknown component.)
+
+## Languages
+
+All texts are in `content/Content/Texts/`: English, plus Russian and Simplified Chinese as machine-made drafts
+(corrections welcome). They're ordinary game text files, so the game picks the player's language and falls back to
+English for anything missing. The window's texts are tags `outfitting.<key>`; the sample items and the upgrade use the
+game's own `EntityName.*` / `UpgradeName.*` tags.
+
+To add a language, copy `English.xml`, translate it, set `language` to the game's name for that language and list it in
+`filelist.xml` as `<Text file="%ModDir%/Content/Texts/<File>.xml" />`. A separate translation mod works the same way.
+Keep the `[name]` parts: the mod fills them in. Catalog texts can be translated too: label names via
+`outfitting.label.<name>`, and `outfitting.description` can name any text tag.
 
 ## Building
 
@@ -106,7 +124,7 @@ Both put the finished mod in `out/ShipOutfitting/`, ready to copy into the game'
 ```
 out/ShipOutfitting/
   filelist.xml, PluginInfo.xml      content package definition; tells the game which dll to load per platform
-  Content/                          catalog, sample items, UI style, upgrade, sprite sheet (from content/)
+  Content/                          catalog, sample items, UI style, upgrade, sprite sheet, texts (from content/)
   Windows/Client/  Windows/Server/  ShipOutfittingClient.dll / ShipOutfittingServer.dll (+ .deps.json, .pdb)
   Linux/Client/    Linux/Server/
   Mac/Client/      Mac/Server/

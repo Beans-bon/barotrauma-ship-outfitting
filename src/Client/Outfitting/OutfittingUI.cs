@@ -86,7 +86,7 @@ internal static class OutfittingUI
             "", style: style)
         {
             IgnoreLayoutGroups = true,
-            ToolTip = "Outfitting: lay out lockers, storage and fittings on this sub.",
+            ToolTip = OutfittingText.Get("button.tooltip"),
             OnClicked = (_, _) =>
             {
                 campaign.ShowCampaignUI = false;

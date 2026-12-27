@@ -119,7 +119,7 @@ public readonly record struct OutfittingScaleRange(float Min, float Max, float D
 /// </summary>
 public readonly record struct OutfittingItemData(bool Solid, float? HitboxScale, bool Placeable, PlacementMode Placement,
     OutfittingCostTable Costs, OutfittingScaleRange Scale, string PlaceableSource, IReadOnlyList<string> Labels, string? Description,
-    OutfittingLimitTable Limits, IReadOnlyList<string> Features, bool? Linkable, int? LinkMax, bool Colorable)
+    OutfittingLimitTable Limits, IReadOnlyList<string> Features, bool? Linkable, int? LinkMax, bool Colorable, string? LimitGroup, bool Rotatable)
 {
     /// <summary>The drawer filters an item is under: its features (Storage / Functional / Decorative) and its catalog labels.</summary>
     public IEnumerable<string> FilterLabels
@@ -168,10 +168,12 @@ public sealed record OutfittingBudgetConfig(Identifier Id, OutfittingCost Base, 
 ///                                                       = bigger than the item, e.g. small interactables; default: the
 ///                                                       campaign's solid hitbox size setting)
 ///                  outfitting.labels="Furniture"        extra drawer filter labels (comma-separated), across the vanilla
-///                                                       groups (the features below are filters already)
+///                                                       groups (the features below are filters already); shown
+///                                                       translated if a text file has outfitting.label.<name>
 ///                  outfitting.features="storage,functional"  replaces the automatic features (see OutfittingFeatures):
 ///                                                       storage and/or functional; "decorative" or "" = neither
 ///                  outfitting.description="…"           shown in the drawer tooltip instead of the item's own description
+///                                                       (the text, or a text tag from a Texts file)
 ///                  outfitting.scale="0.9,1.1"           resize range: "1" fixed, "min,max" (starts at the average),
 ///                                                       "min,max,default"; default 0.8–1.2 starting at 1
 ///                  outfitting.cost="outfitting.structural:50;outfitting.marks:300;steel:2"
@@ -179,13 +181,23 @@ public sealed record OutfittingBudgetConfig(Identifier Id, OutfittingCost Base, 
 ///                  outfitting.limit="2"                 how many a sub may have (Outfitting-placed ones); 0 = not
 ///                                                       available (not listed); "none" = no limit (the default)
 ///                  outfitting.limit.transport="1"       per class (scout, attack, transport): replaces outfitting.limit
+///                  outfitting.limitgroup="cabinets"     shared limit (1.2.0): items with the same group name (any text,
+///                                                       case ignored) count together. The group allows as many as the
+///                                                       highest limit among its placeable items; each item still keeps
+///                                                       its own limit. An item in a group without a limit of its own is
+///                                                       held by the group's. "" = no group
 ///                  outfitting.linkable="false"          whether a placed one can be linked in the window (default: what the
 ///                                                       game says, linkable="true" in the item's XML); what it can link to
 ///                                                       always follows the game's own allowedlinks (see OutfittingLinks)
 ///                  outfitting.linkmax="1"               how many links it can have (default: no limit); an item at its
 ///                                                       maximum isn't offered as a link target any more
-///                  outfitting.colorable="true" /&gt;      players can pick its colour in the window (the game's sprite
+///                  outfitting.colorable="true"          players can pick its colour in the window (the game's sprite
 ///                                                       colour, as in the sub editor); default false
+///                  outfitting.rotatable="true" /&gt;      players can rotate it (the game's item rotation, as in the sub
+///                                                       editor; only for items the game lets you rotate there: its
+///                                                       allowrotatingineditor, default true, and no moving physics
+///                                                       body); default false, meant for decorations: lockers, chairs
+///                                                       and the like are better left upright
 ///
 ///   &lt;OutfittingLabel outfitting.name="Storage" outfitting.icon="GUIStarIconBright" /&gt;
 ///                     a label's filter-button icon: the name of a vanilla UI style (e.g. CategoryButton.Misc); a label
@@ -228,8 +240,8 @@ public static class OutfittingDefinitions
     public static readonly Identifier MarksKey = "outfitting.marks".ToIdentifier();
 
     /// <summary>The "Outfitting capacity" upgrade (defined in ShipOutfitting's own upgrade file).</summary>
-    public static readonly Identifier CapacityUpgrade = "so_outfittingcapacity".ToIdentifier();
-    public static readonly Identifier CapacityUpgradeCategory = "so_outfitting".ToIdentifier();
+    public static readonly Identifier CapacityUpgrade = "outfitting_capacity".ToIdentifier();
+    public static readonly Identifier CapacityUpgradeCategory = "outfitting".ToIdentifier();
 
     /// <summary>Elements and root of the old format (before M04), reported so leftovers are easy to find.</summary>
     private static readonly HashSet<string> OldElementNames = new(StringComparer.OrdinalIgnoreCase)
@@ -257,6 +269,8 @@ public static class OutfittingDefinitions
         public bool HasLinkMax;
         public int? LinkMax;
         public bool? Colorable;
+        public bool? Rotatable;
+        public string? LimitGroup; // "" = explicitly none
         public string Source = "";
     }
 
@@ -385,6 +399,8 @@ public static class OutfittingDefinitions
         bool? linkable = null;
         int? linkMax = null;
         bool colorable = false;
+        bool rotatable = false;
+        string? limitGroup = null;
 
         void Apply(Attributes a)
         {
@@ -401,6 +417,8 @@ public static class OutfittingDefinitions
             if (a.Linkable is bool l) { linkable = l; }
             if (a.HasLinkMax) { linkMax = a.LinkMax; }
             if (a.Colorable is bool c) { colorable = c; }
+            if (a.Rotatable is bool rot) { rotatable = rot; }
+            if (a.LimitGroup != null) { limitGroup = a.LimitGroup.Length > 0 ? a.LimitGroup : null; }
         }
 
         if (itemAttributes.TryGetValue(prefab, out var own)) { Apply(own); }
@@ -410,7 +428,7 @@ public static class OutfittingDefinitions
         }
 
         var data = new OutfittingItemData(solid, hitbox, placeable, placement, costs, scale, placeableSource, labels, description, limits,
-            OutfittingFeatures.Resolve(features ?? OutfittingFeatures.Detect(prefab)), linkable, linkMax, colorable);
+            OutfittingFeatures.Resolve(features ?? OutfittingFeatures.Detect(prefab)), linkable, linkMax, colorable, limitGroup, rotatable);
         resolved[prefab] = data;
         return data;
     }
@@ -418,6 +436,27 @@ public static class OutfittingDefinitions
     /// <summary>All placeable items from the enabled content packages, by name.</summary>
     public static IEnumerable<ItemPrefab> PlaceablePrefabs() =>
         ItemPrefab.Prefabs.Where(p => Get(p).Placeable).OrderBy(p => p.Name.Value, StringComparer.OrdinalIgnoreCase);
+
+    private static Dictionary<string, HashSet<Identifier>>? limitGroups;
+    private static int limitGroupsVersion = -1;
+
+    /// <summary>The placeable items in a limit group (outfitting.limitgroup, case ignored); empty if there are none.</summary>
+    public static IReadOnlyCollection<Identifier> LimitGroupMembers(string group)
+    {
+        if (limitGroups == null || limitGroupsVersion != Version)
+        {
+            limitGroups = new(StringComparer.OrdinalIgnoreCase);
+            foreach (ItemPrefab p in ItemPrefab.Prefabs)
+            {
+                OutfittingItemData data = Get(p);
+                if (!data.Placeable || data.LimitGroup is not { } name) { continue; }
+                if (!limitGroups.TryGetValue(name, out var members)) { limitGroups[name] = members = new(); }
+                members.Add(p.Identifier);
+            }
+            limitGroupsVersion = Version;
+        }
+        return limitGroups.TryGetValue(group, out var found) ? found : Array.Empty<Identifier>();
+    }
 
     /// <summary>All items on the solid list (for debugging).</summary>
     public static IEnumerable<ItemPrefab> SolidPrefabs() =>
@@ -493,9 +532,16 @@ public static class OutfittingDefinitions
                     if (bool.TryParse(value, out bool colorable)) { a.Colorable = colorable; }
                     else { skipped.Add($"{where}: outfitting.colorable '{value}' isn't true or false"); }
                     break;
+                case "outfitting.rotatable":
+                    if (bool.TryParse(value, out bool rotatable)) { a.Rotatable = rotatable; }
+                    else { skipped.Add($"{where}: outfitting.rotatable '{value}' isn't true or false"); }
+                    break;
                 case "outfitting.linkmax":
                     if (ParseLimit(value, out int? linkMax)) { a.HasLinkMax = true; a.LinkMax = linkMax; }
                     else { skipped.Add($"{where}: outfitting.linkmax '{value}' isn't a whole number (0 or more) or none"); }
+                    break;
+                case "outfitting.limitgroup":
+                    a.LimitGroup = value;
                     break;
                 case "outfitting.limit":
                     if (ParseLimit(value, out int? limit)) { a.HasLimit = true; a.Limit = limit; }

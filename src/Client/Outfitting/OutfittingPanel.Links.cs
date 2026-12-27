@@ -17,7 +17,7 @@ internal sealed partial class OutfittingPanel
     /// <summary>Lavender: not used for anything else in the view. Available targets: dashed; linked ones: solid, filled, lighter.</summary>
     private static readonly Color LinkColor = new Color(175, 140, 255);
     private static readonly Color LinkedColor = new Color(225, 210, 255);
-    private const string LinkHint = "Space + click a lavender item: link / unlink";
+    private static string LinkHint => T("link.hint");
 
     private List<OutfittingLinks.Target> linkTargets = new();
     private List<OutfittingLinks.Partner> linkPartners = new();
@@ -71,7 +71,7 @@ internal sealed partial class OutfittingPanel
     {
         if (!linkMode || selected == null || sub == null || !PlayerInput.PrimaryMouseButtonClicked()) { return; }
         if (hoveredLinkKey is not string key) { return; }
-        if (OutfittingLedger.LinkProblem(selected, key, sub) is { Length: > 0 } problem) { Flash($"Can't link: {problem}."); }
+        if (OutfittingLedger.LinkProblem(selected, key, sub) is { Length: > 0 } problem) { Flash(OutfittingText.Show(OutfittingText.Msg("notice.cantlink", ("reason", problem)))); }
         else { OutfittingActions.ToggleLink(selected, key, sub); }
         linkCacheKey = default; // refresh at once
     }
@@ -139,8 +139,8 @@ internal sealed partial class OutfittingPanel
         if (linkMode)
         {
             string text = hoveredLinkKey is string key && linkTargets.FirstOrDefault(t => t.Key == key) is { Key: not null } target
-                ? $"Click: {(target.Linked ? "unlink" : "link to")} {TargetName(target)}"
-                : "Click a lavender item to link or unlink it";
+                ? (target.Linked ? T("link.click.unlink", ("item", TargetName(target))) : T("link.click.link", ("item", TargetName(target))))
+                : T("link.click");
             GUI.DrawString(spriteBatch, PlayerInput.MousePosition + new Vector2(18, 18), text, LinkColor, Color.Black * 0.75f, 3, GUIStyle.SmallFont);
         }
     }
@@ -205,7 +205,7 @@ internal sealed partial class OutfittingPanel
         if (sub == null) { return ""; }
         int count = OutfittingLinks.PartnersOf(p, sub).Count(l => l.State != LinkState.Removing);
         if (count == 0 && OutfittingLinks.TargetsFor(p, sub).Count == 0) { return ""; }
-        return $"{(count == 1 ? "1 link" : $"{count} links")} · {LinkHint}";
+        return $"{(count == 1 ? T("links.one") : T("links.many", ("count", count)))} · {LinkHint}";
     }
 
     /// <summary>For the change list: " · 2 links" (nothing without links).</summary>
@@ -213,6 +213,6 @@ internal sealed partial class OutfittingPanel
     {
         if (sub == null) { return ""; }
         int count = OutfittingLinks.PartnersOf(p, sub).Count(l => l.State != LinkState.Removing);
-        return count == 0 ? "" : count == 1 ? " · 1 link" : $" · {count} links";
+        return count == 0 ? "" : " · " + (count == 1 ? T("links.one") : T("links.many", ("count", count)));
     }
 }

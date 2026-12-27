@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
+  <!--
+    Machine-made draft translation of English.xml (same tags and [placeholders]). Corrections from native speakers are
+    welcome: open an issue or pull request on the mod's GitHub page.
+  -->
+
+  <!-- the Outfitting window -->
+  <outfitting.reason.cantlinkthat>无法与其连接</outfitting.reason.cantlinkthat>
+  <outfitting.reason.cantchangenow>[item]当前无法更改</outfitting.reason.cantchangenow>
+  <outfitting.reason.refundcounted>其退款已在应用时计算</outfitting.reason.refundcounted>
+  <outfitting.reason.limitreachedfor>此潜艇上[item]的数量已达上限（[max]）</outfitting.reason.limitreachedfor>
+  <outfitting.reason.notenoughmarks>马克不足（需要[need]，拥有[have]）</outfitting.reason.notenoughmarks>
+  <outfitting.reason.missingitem>[count]× [item]</outfitting.reason.missingitem>
+  <outfitting.reason.missing>缺少[items]</outfitting.reason.missing>
+  <outfitting.notice.overbudget>布局超出预算。</outfitting.notice.overbudget>
+  <outfitting.notice.toomany>[items]过多（[count]）：此潜艇上限为[max]。</outfitting.notice.toomany>
+  <outfitting.notice.cantapply>无法应用：[reason]。</outfitting.notice.cantapply>
+  <outfitting.notice.limitreached>已达上限：此潜艇上不能再放置[item]。</outfitting.notice.limitreached>
+  <outfitting.notice.cantlink>无法连接：[reason]。</outfitting.notice.cantlink>
+  <outfitting.notice.cantkeep>无法保留：[reason]。</outfitting.notice.cantkeep>
+  <outfitting.notice.adminonly.cancel>只有管理员可以取消已应用的更改。</outfitting.notice.adminonly.cancel>
+  <outfitting.notice.adminonly.undo>只有管理员可以撤销已应用的更改。</outfitting.notice.adminonly.undo>
+  <outfitting.notice.adminonly.apply>在此战役中只有管理员可以应用更改。</outfitting.notice.adminonly.apply>
+  <outfitting.notice.adminonly.discard>在此战役中只有管理员可以放弃布局。</outfitting.notice.adminonly.discard>
+  <outfitting.notice.adminonly.settings>只有管理员可以更改战役设置。</outfitting.notice.adminonly.settings>
+  <outfitting.budget.structural>结构</outfitting.budget.structural>
+  <outfitting.budget.amenities>便利设施</outfitting.budget.amenities>
+  <outfitting.budget.both>结构和便利设施</outfitting.budget.both>
+  <outfitting.budget.structural.lower>结构</outfitting.budget.structural.lower>
+  <outfitting.budget.amenities.lower>便利设施</outfitting.budget.amenities.lower>
+  <outfitting.texture.notgenerated>未生成</outfitting.texture.notgenerated>
+  <outfitting.title>舾装</outfitting.title>
+  <outfitting.display>显示</outfitting.display>
+  <outfitting.display.focus>突出已添加</outfitting.display.focus>
+  <outfitting.display.focus.tooltip>调暗所有不是通过舾装添加的物品（实时视图）。</outfitting.display.focus.tooltip>
+  <outfitting.display.hulls>房间</outfitting.display.hulls>
+  <outfitting.display.hulls.tooltip>像潜艇预览窗口那样显示房间。</outfitting.display.hulls.tooltip>
+  <outfitting.display.solid>实体区域</outfitting.display.solid>
+  <outfitting.display.solid.tooltip>始终显示实体物品（实体列表）的碰撞箱，限制型物品不能与其重叠。放置或拖动限制型物品时也会显示。</outfitting.display.solid.tooltip>
+  <outfitting.overlaps>重叠</outfitting.overlaps>
+  <outfitting.overlaps.tooltip>选中物品时：显示它与哪些物品重叠，以及每个物品的图层深度（Z）和位于前方还是后方。</outfitting.overlaps.tooltip>
+  <outfitting.overlaps.group.tooltip>显示与此组重叠的物品：[group]。</outfitting.overlaps.group.tooltip>
+  <outfitting.overlaps.nearby>附近</outfitting.overlaps.nearby>
+  <outfitting.overlaps.nearby.tooltip>与选中物品Z值上下[range]以内的所有重叠物品，不论分组（包括墙壁和背景）。</outfitting.overlaps.nearby.tooltip>
+  <outfitting.mode.tooltip>已应用的更改何时生效，以及谁可以应用。在“设置 &gt; 战役”中更改。</outfitting.mode.tooltip>
+  <outfitting.settings.tooltip>设置：你的视图，以及此战役的舾装设置。</outfitting.settings.tooltip>
+  <outfitting.drawer.hint>右键：停止放置</outfitting.drawer.hint>
+  <outfitting.drawer.filter>筛选</outfitting.drawer.filter>
+  <outfitting.drawer.filter.tooltip>按名称、标识符或类别搜索可放置的物品。</outfitting.drawer.filter.tooltip>
+  <outfitting.budget>预算</outfitting.budget>
+  <outfitting.changelist>变更列表</outfitting.changelist>
+  <outfitting.apply>应用</outfitting.apply>
+  <outfitting.discard>放弃</outfitting.discard>
+  <outfitting.mode.immediate>应用后立即安装更改</outfitting.mode.immediate>
+  <outfitting.mode.departure>已应用的更改等待出航</outfitting.mode.departure>
+  <outfitting.mode.adminonly>仅管理员可应用</outfitting.mode.adminonly>
+  <outfitting.mode.others.one>另有1人在此</outfitting.mode.others.one>
+  <outfitting.mode.others.many>另有[count]人在此</outfitting.mode.others.many>
+  <outfitting.apply.count>应用（[count]）</outfitting.apply.count>
+  <outfitting.apply.tooltip.adminonly>在此战役中只有管理员可以应用更改（设置 &gt; 战役）。你仍可以进行布局。</outfitting.apply.tooltip.adminonly>
+  <outfitting.apply.tooltip.nothing>没有可应用的内容：请先放置、移动或标记物品。</outfitting.apply.tooltip.nothing>
+  <outfitting.apply.tooltip.blocked>有[count]个已布局的物品违反放置规则（标记为“受阻”）。移动它们，或关闭放置规则（设置）。</outfitting.apply.tooltip.blocked>
+  <outfitting.apply.tooltip.overbudget>布局超出[budget]预算。移除一些物品，或关闭放置规则（设置）。</outfitting.apply.tooltip.overbudget>
+  <outfitting.apply.tooltip.cantpay>无法支付此布局：[reason]。马克来自银行；材料来自你的物品栏和潜艇的储物空间。</outfitting.apply.tooltip.cantpay>
+  <outfitting.apply.tooltip.toomany>[items]过多（[count]）：此潜艇上限为[max]。请移除一些。</outfitting.apply.tooltip.toomany>
+  <outfitting.apply.tooltip.immediate>立即安装已布局的更改（黄色 / 浅蓝色 / 浅粉色）。</outfitting.apply.tooltip.immediate>
+  <outfitting.apply.tooltip.departure>锁定已布局的更改；它们将在潜艇出航时安装。</outfitting.apply.tooltip.departure>
+  <outfitting.discard.tooltip>撤销所有尚未应用的布局。</outfitting.discard.tooltip>
+  <outfitting.discard.tooltip.adminonly>在此战役中只有管理员可以放弃更改。</outfitting.discard.tooltip.adminonly>
+  <outfitting.bill.costs>应用费用</outfitting.bill.costs>
+  <outfitting.bill.returns>返还</outfitting.bill.returns>
+  <outfitting.bill.costs.tooltip>应用费用：按下“应用”时为新布局的物品收取（减去移除物品的返还）。马克来自战役银行，材料来自你的物品栏和潜艇的储物空间。红色 = 不足（拥有/需要）。</outfitting.bill.costs.tooltip>
+  <outfitting.bill.marks.line>[name]：[amount]（银行：[bank]）</outfitting.bill.marks.line>
+  <outfitting.bill.material.line>[item]：[need]（拥有[have]）</outfitting.bill.material.line>
+  <outfitting.bill.returns.tooltip>返还：移除物品返还的超出费用部分（可退还安装：返还[marks]%的马克、[materials]%的材料）。马克返回银行，材料给你（或放入潜艇货舱）。</outfitting.bill.returns.tooltip>
+  <outfitting.label.storage>储物</outfitting.label.storage>
+  <outfitting.label.functional>功能</outfitting.label.functional>
+  <outfitting.label.decorative>装饰</outfitting.label.decorative>
+  <outfitting.state.draft>已布局（未应用）</outfitting.state.draft>
+  <outfitting.state.installing>安装中…</outfitting.state.installing>
+  <outfitting.state.pending>等待中 · 出航时</outfitting.state.pending>
+  <outfitting.state.installed>已安装</outfitting.state.installed>
+  <outfitting.state.changedraft>已更改（未应用）</outfitting.state.changedraft>
+  <outfitting.state.changing>更改中…</outfitting.state.changing>
+  <outfitting.state.pendingchange>更改 · 出航时</outfitting.state.pendingchange>
+  <outfitting.state.removaldraft>待移除（未应用）</outfitting.state.removaldraft>
+  <outfitting.state.removing>移除中…</outfitting.state.removing>
+  <outfitting.state.pendingremoval>移除 · 出航时</outfitting.state.pendingremoval>
+  <outfitting.state.missing>丢失（物品已不存在）</outfitting.state.missing>
+  <outfitting.blocked.outside>受阻：在房间外</outfitting.blocked.outside>
+  <outfitting.blocked.overlaps>受阻：与实体重叠</outfitting.blocked.overlaps>
+  <outfitting.changelist.empty>（尚未添加任何物品）</outfitting.changelist.empty>
+  <outfitting.hint.move>移动：拖动 / 方向键（Shift ×10）</outfitting.hint.move>
+  <outfitting.hint.mirror>Ctrl+N：镜像</outfitting.hint.mirror>
+  <outfitting.selection.none>在视图或列表中选择一个物品。</outfitting.selection.none>
+  <outfitting.action.removefromlayout>从布局中移除</outfitting.action.removefromlayout>
+  <outfitting.action.removefromlayout.tooltip>删除这个已布局的物品。</outfitting.action.removefromlayout.tooltip>
+  <outfitting.action.cancelplacement>取消放置</outfitting.action.cancelplacement>
+  <outfitting.action.cancelplacement.tooltip>不安装此物品（退还已支付的费用）。</outfitting.action.cancelplacement.tooltip>
+  <outfitting.action.markforremoval>标记移除</outfitting.action.markforremoval>
+  <outfitting.action.markforremoval.tooltip>移除此物品（应用后）。其中的物品会掉落，而不是被删除。</outfitting.action.markforremoval.tooltip>
+  <outfitting.action.revert>还原更改</outfitting.action.revert>
+  <outfitting.action.revert.tooltip.notinstalled>恢复到已应用的位置。</outfitting.action.revert.tooltip.notinstalled>
+  <outfitting.action.revert.tooltip>放弃更改；物品保持原样。</outfitting.action.revert.tooltip>
+  <outfitting.action.markforremoval.tooltip.changed>放弃更改并移除此物品（应用后）。</outfitting.action.markforremoval.tooltip.changed>
+  <outfitting.action.keep>保留</outfitting.action.keep>
+  <outfitting.action.keep.tooltip>不移除此物品。</outfitting.action.keep.tooltip>
+  <outfitting.action.keep.pending>保留（取消移除）</outfitting.action.keep.pending>
+  <outfitting.action.forget>忽略</outfitting.action.forget>
+  <outfitting.action.forget.tooltip>从变更列表中删除此条目。</outfitting.action.forget.tooltip>
+  <outfitting.depth>图层深度</outfitting.depth>
+  <outfitting.depth.tooltip>绘制顺序。数值越小，越显示在数值大的物品前面。物品范围[min]–[max]。</outfitting.depth.tooltip>
+  <outfitting.size>大小 %</outfitting.size>
+  <outfitting.size.tooltip.fixed>此物品无法调整大小（为正常大小的[size]%）。</outfitting.size.tooltip.fixed>
+  <outfitting.size.tooltip>相对于物品正常大小的比例（[min]–[max]%）。</outfitting.size.tooltip>
+  <outfitting.hint.controls>左键：放置 / 选择，然后拖动选中的物品 · 方向键：微调（Shift ×10）</outfitting.hint.controls>
+  <outfitting.hint.controls.mirror>Ctrl+N：镜像（与潜艇编辑器相同）</outfitting.hint.controls.mirror>
+  <outfitting.hint.controls.view>右键：停止放置 · 滚轮：缩放 · 中键拖动：平移 · Esc：关闭</outfitting.hint.controls.view>
+  <outfitting.reset.tooltip>恢复为物品的默认值：[what]。</outfitting.reset.tooltip>
+  <outfitting.reset.tooltip.atdefaults>已是物品的默认值：[what]。</outfitting.reset.tooltip.atdefaults>
+  <outfitting.reset.part.depth>图层深度</outfitting.reset.part.depth>
+  <outfitting.reset.part.size>大小</outfitting.reset.part.size>
+  <outfitting.reset.part.rotation>旋转</outfitting.reset.part.rotation>
+  <outfitting.reset.part.colour>颜色</outfitting.reset.part.colour>
+  <outfitting.rotation.tooltip>旋转物品，单位为度，-180 到 180，与潜艇编辑器相同。+/- 按钮：0.1（Shift：1）。</outfitting.rotation.tooltip>
+  <outfitting.view.drawerror>绘制错误：[error]</outfitting.view.drawerror>
+  <outfitting.texture.generating>生成中…</outfitting.texture.generating>
+  <outfitting.texture.ready>已就绪，用时[ms]毫秒（[width]×[height]）</outfitting.texture.ready>
+  <outfitting.texture.failed>在[width]×[height]时失败：[error]</outfitting.texture.failed>
+  <outfitting.texture.status>纹理：[status]</outfitting.texture.status>
+  <outfitting.notice.heldbyother>[player]正在移动该物品。</outfitting.notice.heldbyother>
+  <outfitting.notice.cantplace>无法放置在此处：[reason]。</outfitting.notice.cantplace>
+  <outfitting.notice.notenoughbudget>无法放置：[budget]预算不足。</outfitting.notice.notenoughbudget>
+  <outfitting.budget.tooltip>[class]，等级[tier]，舾装容量升级等级[level]。</outfitting.budget.tooltip>
+  <outfitting.budget.tooltip.bars>条形图：深色 = 已使用，浅色 = 布局中排队，灰色 = 你正在放置的物品（放不下时为红色）。</outfitting.budget.tooltip.bars>
+  <outfitting.notice.cantdrop>无法放在那里：[reason]。</outfitting.notice.cantdrop>
+  <outfitting.notice.cantmove>无法继续移动：[reason]。</outfitting.notice.cantmove>
+  <outfitting.notice.cantmirror>此物品无法镜像。</outfitting.notice.cantmirror>
+  <outfitting.view.nosub>未加载潜艇</outfitting.view.nosub>
+  <outfitting.cursor.cantplace>无法放置在此处：[reason]</outfitting.cursor.cantplace>
+  <outfitting.cursor.notenoughbudget>[budget]预算不足</outfitting.cursor.notenoughbudget>
+  <outfitting.cursor.limitreached>此潜艇已达上限</outfitting.cursor.limitreached>
+  <outfitting.overlap.samez>相同Z</outfitting.overlap.samez>
+  <outfitting.overlap.infront>前方</outfitting.overlap.infront>
+  <outfitting.overlap.behind>后方</outfitting.overlap.behind>
+  <outfitting.presence.moving>[player]（移动中）</outfitting.presence.moving>
+  <outfitting.room.outside>（房间外）</outfitting.room.outside>
+  <outfitting.budget.noclass>无潜艇类型</outfitting.budget.noclass>
+  <outfitting.settings.title>舾装设置</outfitting.settings.title>
+  <outfitting.settings.view>视图</outfitting.settings.view>
+  <outfitting.settings.view.note>仅对你生效，适用于所有战役</outfitting.settings.view.note>
+  <outfitting.settings.textureview>使用纹理视图</outfitting.settings.textureview>
+  <outfitting.settings.textureview.tooltip>关（默认）：实时视图，显示潜艇当前状态，任意缩放都清晰。开：潜艇的渲染图像，类似游戏的预览窗口。</outfitting.settings.textureview.tooltip>
+  <outfitting.settings.textureresolution>纹理分辨率</outfitting.settings.textureresolution>
+  <outfitting.settings.textureresolution.tooltip>纹理视图的分辨率（会重新生成）。并非所有显卡都支持8192。</outfitting.settings.textureresolution.tooltip>
+  <outfitting.settings.itemsize>物品卡片大小</outfitting.settings.itemsize>
+  <outfitting.settings.itemsize.tooltip>物品面板中卡片的大小（面板本身大小不变）。</outfitting.settings.itemsize.tooltip>
+  <outfitting.settings.listtext>变更列表文字</outfitting.settings.listtext>
+  <outfitting.settings.listtext.tooltip>变更列表条目的文字大小。</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.campaign>战役</outfitting.settings.campaign>
+  <outfitting.settings.campaign.note>仅管理员，随战役保存</outfitting.settings.campaign.note>
+  <outfitting.settings.campaign.note.readonly>由战役管理员设置，只读</outfitting.settings.campaign.note.readonly>
+  <outfitting.settings.rules>放置规则</outfitting.settings.rules>
+  <outfitting.settings.rules.tooltip>开（默认）：限制型物品不能与实体物品重叠，物品必须在潜艇的房间内（放置区域），且不能超出预算。违反规则：无法在该处放置或放下，并且“应用”不可用。关：没有限制。</outfitting.settings.rules.tooltip>
+  <outfitting.settings.departure>仅在出航时更改</outfitting.settings.departure>
+  <outfitting.settings.departure.tooltip>关（默认）：“应用”会立即安装更改。开：已应用的更改会等待，在潜艇出航时安装。</outfitting.settings.departure.tooltip>
+  <outfitting.settings.adminonly>仅管理员可应用</outfitting.settings.adminonly>
+  <outfitting.settings.adminonly.tooltip>开（默认）：任何人都可以布局，但只有管理员（主机，或拥有“管理战役”权限的玩家）可以按“应用 / 放弃”。关：任何人都可以。单人游戏中你就是管理员。</outfitting.settings.adminonly.tooltip>
+  <outfitting.settings.doors>避开门</outfitting.settings.doors>
+  <outfitting.settings.doors.tooltip>开（默认）：门和舱口按完整大小视为实体，因此限制型物品（储物柜、柜子…）不能放在其上或紧贴它们。关：只计算实体列表。需要开启放置规则。</outfitting.settings.doors.tooltip>
+  <outfitting.settings.refunds>可退还安装</outfitting.settings.refunds>
+  <outfitting.settings.refunds.tooltip>开（默认）：移除已安装的物品会返还部分费用（见下方两个百分比）：马克返回银行，材料给应用者（放不下时在出航时送到潜艇）。在“应用”时计算，用于抵扣新物品的费用。在安装前取消已应用的物品，总是全额退还。</outfitting.settings.refunds.tooltip>
+  <outfitting.settings.refundmarks>马克返还 %</outfitting.settings.refundmarks>
+  <outfitting.settings.refundmarks.tooltip>移除物品时返还其已付马克的比例（默认50%）。向下取整。</outfitting.settings.refundmarks.tooltip>
+  <outfitting.settings.refundmaterials>材料返还 %</outfitting.settings.refundmaterials>
+  <outfitting.settings.refundmaterials.tooltip>移除物品时返还其已付材料的比例（默认100%）。向下取整。</outfitting.settings.refundmaterials.tooltip>
+  <outfitting.settings.area>放置区域</outfitting.settings.area>
+  <outfitting.settings.area.tooltip>物品可以放置的位置（一条规则；“放置规则”可关闭规则）。“单个房间内”= 整个物品位于同一个房间中。</outfitting.settings.area.tooltip>
+  <outfitting.settings.area.anywhere>任意位置</outfitting.settings.area.anywhere>
+  <outfitting.settings.area.rooms>房间内</outfitting.settings.area.rooms>
+  <outfitting.settings.area.oneroom>单个房间内</outfitting.settings.area.oneroom>
+  <outfitting.settings.hitbox.tooltip>检查重叠时其他实体物品按其大小的百分之多少计算（默认90%，以便物品可以靠得更近一些）。有自己碰撞箱大小的物品（如阀门、反应堆）使用自己的值。</outfitting.settings.hitbox.tooltip>
+  <outfitting.settings.hitbox>实体碰撞箱大小 %</outfitting.settings.hitbox>
+  <outfitting.settings.budget.tooltip>潜艇能容纳多少：选择预设，或选择“自定义”自己设置数值。</outfitting.settings.budget.tooltip>
+  <outfitting.settings.budget.custom>自定义</outfitting.settings.budget.custom>
+  <outfitting.settings.budget.capacity>容量</outfitting.settings.budget.capacity>
+  <outfitting.settings.budget.pertier>每高出1级</outfitting.settings.budget.pertier>
+  <outfitting.settings.budget.perupgrade>每升级等级</outfitting.settings.budget.perupgrade>
+  <outfitting.settings.resetview>重置视图</outfitting.settings.resetview>
+  <outfitting.settings.resetview.tooltip>将你的视图设置恢复为默认值。</outfitting.settings.resetview.tooltip>
+  <outfitting.settings.resetcampaign>重置战役</outfitting.settings.resetcampaign>
+  <outfitting.settings.resetcampaign.tooltip>将此战役的设置恢复为默认值。</outfitting.settings.resetcampaign.tooltip>
+  <outfitting.size.small>小</outfitting.size.small>
+  <outfitting.size.medium>中</outfitting.size.medium>
+  <outfitting.size.large>大</outfitting.size.large>
+  <outfitting.settings.budget.custom.tooltip>自定义预算：[structural]（左）和[amenities]（右）。</outfitting.settings.budget.custom.tooltip>
+  <outfitting.preset.tight>紧张</outfitting.preset.tight>
+  <outfitting.preset.standard>标准</outfitting.preset.standard>
+  <outfitting.preset.generous>宽裕</outfitting.preset.generous>
+  <outfitting.tip.free>免费</outfitting.tip.free>
+  <outfitting.tip.limitreached>已达上限：此潜艇上[count] / [max]</outfitting.tip.limitreached>
+  <outfitting.tip.limited>限量：此潜艇上[count] / [max]</outfitting.tip.limited>
+  <outfitting.tip.sharedlimitreached>共享上限已满：此潜艇上[count] / [max]</outfitting.tip.sharedlimitreached>
+  <outfitting.tip.sharedlimit>共享上限：此潜艇上[count] / [max]</outfitting.tip.sharedlimit>
+  <outfitting.tip.restrictive>避开实体物品，须在房间内</outfitting.tip.restrictive>
+  <outfitting.tip.unrestrictive>可与任何物品重叠，须在房间内</outfitting.tip.unrestrictive>
+  <outfitting.tip.free.placement>无放置规则</outfitting.tip.free.placement>
+  <outfitting.tip.size.fixed>固定大小（[size]%）</outfitting.tip.size.fixed>
+  <outfitting.tip.size>大小[min]–[max]%</outfitting.tip.size>
+  <outfitting.tip.colorable>可选择颜色</outfitting.tip.colorable>
+  <outfitting.tip.rotatable>可旋转</outfitting.tip.rotatable>
+  <outfitting.tip.linkable>可连接（选中后按空格 + 点击）</outfitting.tip.linkable>
+  <outfitting.tip.sharedwith>共享上限的物品：[items]</outfitting.tip.sharedwith>
+  <outfitting.tip.paidatapply>在应用时支付：马克来自银行，材料来自你和潜艇。</outfitting.tip.paidatapply>
+  <outfitting.tip.holdfordetails>按住[key]查看详情</outfitting.tip.holdfordetails>
+  <outfitting.colour.tooltip>物品的颜色（与潜艇编辑器中的精灵图颜色相同）。点击色块打开取色器。</outfitting.colour.tooltip>
+  <outfitting.colour>颜色</outfitting.colour>
+  <outfitting.colour.pick>选择颜色</outfitting.colour.pick>
+  <outfitting.colour.title>颜色：[item]</outfitting.colour.title>
+  <outfitting.colour.hue>色相</outfitting.colour.hue>
+  <outfitting.colour.saturation>饱和度</outfitting.colour.saturation>
+  <outfitting.colour.value>明度</outfitting.colour.value>
+  <outfitting.link.hint>空格 + 点击淡紫色物品：连接 / 断开</outfitting.link.hint>
+  <outfitting.link.click.unlink>点击：与[item]断开</outfitting.link.click.unlink>
+  <outfitting.link.click.link>点击：连接到[item]</outfitting.link.click.link>
+  <outfitting.link.click>点击淡紫色物品以连接或断开</outfitting.link.click>
+  <outfitting.links.one>1个连接</outfitting.links.one>
+  <outfitting.links.many>[count]个连接</outfitting.links.many>
+  <outfitting.overlap.group.outfitting>舾装物品</outfitting.overlap.group.outfitting>
+  <outfitting.overlap.group.machines>机械</outfitting.overlap.group.machines>
+  <outfitting.overlap.group.storage>储物</outfitting.overlap.group.storage>
+  <outfitting.overlap.group.electrical>电气</outfitting.overlap.group.electrical>
+  <outfitting.overlap.group.decorative>装饰</outfitting.overlap.group.decorative>
+  <outfitting.overlap.group.other>其他物品</outfitting.overlap.group.other>
+  <outfitting.overlap.group.walls>墙壁</outfitting.overlap.group.walls>
+  <outfitting.overlap.group.background>背景</outfitting.overlap.group.background>
+  <outfitting.problem.overlaps>会与实体物品重叠</outfitting.problem.overlaps>
+  <outfitting.problem.oneroom>必须位于单个房间内</outfitting.problem.oneroom>
+  <outfitting.problem.rooms>必须位于潜艇的房间内</outfitting.problem.rooms>
+  <outfitting.button.tooltip>舾装：在这艘潜艇上布置储物柜、储物设施和其他设施。</outfitting.button.tooltip>
+
+  <!-- the library's items and upgrade (names the game looks up itself) -->
+  <EntityName.outfitting_graffiti_fish>涂鸦：鱼</EntityName.outfitting_graffiti_fish>
+  <EntityDescription.outfitting_graffiti_fish>喷漆画的鱼。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_fish>
+  <EntityName.outfitting_graffiti_splatter>涂鸦：飞溅</EntityName.outfitting_graffiti_splatter>
+  <EntityDescription.outfitting_graffiti_splatter>一片喷溅的油漆。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_splatter>
+  <EntityName.outfitting_graffiti_star>涂鸦：星星</EntityName.outfitting_graffiti_star>
+  <EntityDescription.outfitting_graffiti_star>喷漆画的星星。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_star>
+  <EntityName.outfitting_graffiti_face>涂鸦：笑脸</EntityName.outfitting_graffiti_face>
+  <EntityDescription.outfitting_graffiti_face>一张晕乎乎的喷漆笑脸。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_face>
+  <EntityName.outfitting_graffiti_resistance>涂鸦：抵抗</EntityName.outfitting_graffiti_resistance>
+  <EntityDescription.outfitting_graffiti_resistance>一只举起的拳头。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_resistance>
+  <EntityName.outfitting_graffiti_husk>涂鸦：画皮</EntityName.outfitting_graffiti_husk>
+  <EntityDescription.outfitting_graffiti_husk>被画皮感染的头骨。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_husk>
+  <EntityName.outfitting_graffiti_clown>涂鸦：小丑</EntityName.outfitting_graffiti_clown>
+  <EntityDescription.outfitting_graffiti_clown>嘀嘀。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_clown>
+  <UpgradeCategory.outfitting>舾装</UpgradeCategory.outfitting>
+  <UpgradeName.outfitting_capacity>舾装容量</UpgradeName.outfitting_capacity>
+  <UpgradeDescription.outfitting_capacity>更多舾装空间：提高潜艇的结构和便利设施预算。</UpgradeDescription.outfitting_capacity>
+
+</infotexts>

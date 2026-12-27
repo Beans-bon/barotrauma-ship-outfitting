@@ -41,6 +41,10 @@ namespace ShipOutfitting.Outfitting;
 internal sealed partial class OutfittingPanel : IDisposable
 {
     private const string FocusOption = "focus", HullsOption = "hulls", BlockersOption = "blockers", NearbyOption = "nearby";
+
+    // player-facing texts (content/Texts, see OutfittingText)
+    private static string T(string key) => OutfittingText.Get(key);
+    private static string T(string key, params (string Name, object Value)[] vars) => OutfittingText.Get(key, vars);
     private const float NearbyZRange = 0.1f;
 
     private static readonly Color BackgroundColor = new Color(0.051f, 0.149f, 0.271f, 1.0f); // same as vanilla preview
@@ -125,8 +129,8 @@ internal sealed partial class OutfittingPanel : IDisposable
     private string OverBudgetName(OutfittingCost cost)
     {
         budget.WouldExceed(cost, out bool structural, out bool amenities);
-        return structural && amenities ? $"{StructuralName.ToLowerInvariant()} and {AmenitiesName.ToLowerInvariant()}"
-            : structural ? StructuralName.ToLowerInvariant() : AmenitiesName.ToLowerInvariant();
+        return structural && amenities ? T("budget.both")
+            : structural ? T("budget.structural.lower") : T("budget.amenities.lower");
     }
     private string flashMessage = "";
     private float flashTimer;
@@ -142,7 +146,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     // selection box: rebuilt when the selected record / its state changes, otherwise its inputs are just kept in sync
     private (int? Id, State? State, bool Queued) selectionBoxKey = (-1, null, false);
     private int selectionInputsVersion = -1;
-    private GUINumberInput? depthInput, sizeInput;
+    private GUINumberInput? depthInput, sizeInput, rotationInput;
     /// <summary>The selection box's Reset button: enabled only while the depth or size differs from the defaults.</summary>
     private GUIButton? resetButton;
 
@@ -167,7 +171,8 @@ internal sealed partial class OutfittingPanel : IDisposable
     private int textureContentVersion = -1;
     private int textureSizeIndex = OutfittingViewSettings.TextureSizeIndex;
     private int viewSettingsVersion = -1;
-    private string textureStatus = "not generated";
+    private string textureStatus = T("texture.notgenerated");
+    private bool textureReady;
     private float textureZoom = 1f;
     private Vector2 texturePan;
 
@@ -198,40 +203,40 @@ internal sealed partial class OutfittingPanel : IDisposable
             new RectTransform(new Vector2(0.95f, 0.05f), frame.RectTransform, Anchor.TopCenter) { RelativeOffset = new Vector2(0f, 0.025f) },
             isHorizontal: true, childAnchor: Anchor.CenterLeft) { RelativeSpacing = 0.008f };
 
-        new GUITextBlock(new RectTransform(new Vector2(0.12f, 1f), header.RectTransform), "Outfitting", font: GUIStyle.LargeFont);
-        displayDropDown = new GUIDropDown(new RectTransform(new Vector2(0.1f, 1f), header.RectTransform), "Display", elementCount: 3, selectMultiple: true);
-        displayDropDown.AddItem("Focus tracked", FocusOption, "Dim everything that wasn't added by Outfitting (live view).");
-        displayDropDown.AddItem("Hulls", HullsOption, "Show rooms like the submarine preview window.");
-        displayDropDown.AddItem("Solid areas", BlockersOption, "Always show the hitboxes of solid items (the solid list) that restrictive items can't overlap. They're also shown while placing or dragging a restrictive item.");
+        new GUITextBlock(new RectTransform(new Vector2(0.12f, 1f), header.RectTransform), T("title"), font: GUIStyle.LargeFont);
+        displayDropDown = new GUIDropDown(new RectTransform(new Vector2(0.1f, 1f), header.RectTransform), T("display"), elementCount: 3, selectMultiple: true);
+        displayDropDown.AddItem(T("display.focus"), FocusOption, T("display.focus.tooltip"));
+        displayDropDown.AddItem(T("display.hulls"), HullsOption, T("display.hulls.tooltip"));
+        displayDropDown.AddItem(T("display.solid"), BlockersOption, T("display.solid.tooltip"));
         displayDropDown.AfterSelected = (_, _) =>
         {
             var selected = displayDropDown.SelectedDataMultiple.ToList();
             focusTracked = selected.Contains(FocusOption);
             showHulls = selected.Contains(HullsOption);
             showBlockers = selected.Contains(BlockersOption);
-            displayDropDown.Text = "Display";
+            displayDropDown.Text = T("display");
             if (!restoringDropDowns) { OutfittingViewSettings.SetDisplay(selected.Select(o => o.ToString() ?? "")); }
             return true;
         };
 
-        overlapDropDown = new GUIDropDown(new RectTransform(new Vector2(0.1f, 1f), header.RectTransform), "Overlaps",
+        overlapDropDown = new GUIDropDown(new RectTransform(new Vector2(0.1f, 1f), header.RectTransform), T("overlaps"),
             elementCount: Enum.GetValues<OverlapGroup>().Length + 1, selectMultiple: true)
         {
-            ToolTip = "With an item selected: show what it overlaps, with each one's layer depth (Z) and whether it's in front or behind."
+            ToolTip = T("overlaps.tooltip")
         };
         foreach (OverlapGroup g in Enum.GetValues<OverlapGroup>())
         {
-            overlapDropDown.AddItem(OutfittingSpatial.GroupLabel(g), g, $"Show overlapping {OutfittingSpatial.GroupLabel(g).ToLowerInvariant()}.");
+            overlapDropDown.AddItem(OutfittingSpatial.GroupLabel(g), g, T("overlaps.group.tooltip", ("group", OutfittingSpatial.GroupLabel(g))));
         }
-        overlapDropDown.AddItem("Nearby", NearbyOption,
-            $"Everything overlapping within ±{NearbyZRange} Z of the selected item, whatever its group (incl. walls and background).");
+        overlapDropDown.AddItem(T("overlaps.nearby"), NearbyOption,
+            T("overlaps.nearby.tooltip", ("range", NearbyZRange)));
         overlapDropDown.AfterSelected = (_, _) =>
         {
             var selected = overlapDropDown.SelectedDataMultiple.ToList();
             overlapGroups.Clear();
             foreach (object o in selected) { if (o is OverlapGroup g) { overlapGroups.Add(g); } }
             overlapNearby = selected.Contains(NearbyOption);
-            overlapDropDown.Text = "Overlaps";
+            overlapDropDown.Text = T("overlaps");
             if (!restoringDropDowns) { OutfittingViewSettings.SetOverlaps(selected.Select(o => o.ToString() ?? "")); }
             return true;
         };
@@ -239,9 +244,9 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         modeLabel = new GUITextBlock(new RectTransform(new Vector2(0.2f, 1f), header.RectTransform), "", font: GUIStyle.SmallFont, textAlignment: Alignment.CenterLeft, wrap: true)
         {
-            ToolTip = "When applied changes take effect, and who can apply them. Change it in Settings → Campaign."
+            ToolTip = T("mode.tooltip")
         };
-        var closeButton = new GUIButton(new RectTransform(new Vector2(0.07f, 1f), header.RectTransform), "Close")
+        var closeButton = new GUIButton(new RectTransform(new Vector2(0.07f, 1f), header.RectTransform), TextManager.Get("close"))
         {
             IgnoreLayoutGroups = true,
             OnClicked = (_, _) => { this.onClose(); return true; }
@@ -253,7 +258,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             { AbsoluteOffset = new Point(closeButton.Rect.Width + GUI.IntScale(12), 0) }, style: "GUIButtonSettings")
         {
             IgnoreLayoutGroups = true,
-            ToolTip = "Settings: your view, and this campaign's Outfitting settings.",
+            ToolTip = T("settings.tooltip"),
             OnClicked = (_, _) => { ToggleSettingsPanel(); return true; }
         };
 
@@ -285,23 +290,24 @@ internal sealed partial class OutfittingPanel : IDisposable
         {
             AbsoluteSpacing = GUI.IntScale(6) // explicit sizes below (no Stretch: it would scale the fixed-height filter row too)
         };
-        int topHeight = GUI.IntScale(34), gap = GUI.IntScale(8);
+        int topHeight = TextPx(34), gap = GUI.IntScale(8);
         var drawerTop = new GUILayoutGroup(new RectTransform(new Point(drawerPadded.Rect.Width, topHeight), drawerPadded.RectTransform, isFixedSize: true), isHorizontal: true, childAnchor: Anchor.CenterLeft)
         {
             AbsoluteSpacing = gap
         };
-        const string hint = "Right-click: stop placing";
+        string hint = T("drawer.hint");
         // user feedback 2026-12-26: the whole row a touch to the right, "Filter" and its box further apart
         int leadWidth = GUI.IntScale(10);
         int labelGap = GUI.IntScale(10);
-        int labelWidth = (int)GUIStyle.SubHeadingFont.MeasureString("Filter").X + GUI.IntScale(4);
+        string filterLabel = T("drawer.filter");
+        int labelWidth = (int)GUIStyle.SubHeadingFont.MeasureString(AsDrawn(GUIStyle.SubHeadingFont, filterLabel)).X + GUI.IntScale(4);
         int filterWidth = GUI.IntScale(260);
         int hintWidth = (int)GUIStyle.SmallFont.MeasureString(hint).X + GUI.IntScale(10);
         int spacerWidth = GUI.IntScale(16);
         int categoriesWidth = Math.Max(GUI.IntScale(100), drawerTop.Rect.Width - leadWidth - labelWidth - labelGap - filterWidth - spacerWidth - hintWidth - 6 * gap);
         new GUIFrame(new RectTransform(new Point(leadWidth, topHeight), drawerTop.RectTransform, isFixedSize: true), style: null) { CanBeFocused = false };
         // the text block's default padding pushed the word right, into the box: no padding, the row's spacing is the gap
-        new GUITextBlock(new RectTransform(new Point(labelWidth, topHeight), drawerTop.RectTransform, isFixedSize: true), "Filter", font: GUIStyle.SubHeadingFont)
+        new GUITextBlock(new RectTransform(new Point(labelWidth, topHeight), drawerTop.RectTransform, isFixedSize: true), filterLabel, font: GUIStyle.SubHeadingFont)
         {
             Padding = Vector4.Zero
         };
@@ -309,7 +315,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         drawerFilter = new GUITextBox(new RectTransform(new Point(filterWidth, topHeight), drawerTop.RectTransform, isFixedSize: true), font: GUIStyle.Font, createClearButton: true)
         {
             OverflowClip = true,
-            ToolTip = "Search the placeable items by name, identifier or category."
+            ToolTip = T("drawer.filter.tooltip")
         };
         drawerFilter.OnTextChanged += (_, _) => { ApplyDrawerFilter(); return true; };
         new GUIFrame(new RectTransform(new Point(spacerWidth, topHeight), drawerTop.RectTransform, isFixedSize: true), style: null);
@@ -341,7 +347,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         drawerToggle = new GUIButton(new RectTransform(new Point((int)(viewArea.Rect.Width * 0.15f), GUI.IntScale(26)), viewArea.RectTransform, Anchor.BottomCenter, Pivot.BottomCenter),
             style: "UIToggleButtonVertical")
         {
-            ToolTip = "Items",
+            ToolTip = TextManager.Get("items"),
             OnClicked = (_, _) => { drawerOpen = !drawerOpen; return true; }
         };
         RebuildItemDrawer();
@@ -355,9 +361,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         int sideWidth = sideColumn.Rect.Width;
         RectTransform SideSlot() => new(new Point(sideWidth, GUI.IntScale(20)), sideColumn.RectTransform, Anchor.TopLeft, isFixedSize: true);
 
-        budgetHeader = new GUITextBlock(SideSlot(), "Budget", font: GUIStyle.SubHeadingFont);
+        budgetHeader = new GUITextBlock(SideSlot(), T("budget"), font: GUIStyle.SubHeadingFont);
         budgetBars = new GUICustomComponent(SideSlot(), DrawBudget) { CanBeFocused = false };
-        changeListHeader = new GUITextBlock(SideSlot(), "Change list", font: GUIStyle.SubHeadingFont);
+        changeListHeader = new GUITextBlock(SideSlot(), T("changelist"), font: GUIStyle.SubHeadingFont);
         changeList = new GUIListBox(SideSlot())
         {
             AllowArrowKeyScroll = false, // arrow keys nudge the selected item instead
@@ -369,24 +375,27 @@ internal sealed partial class OutfittingPanel : IDisposable
         };
 
         layoutActions = new GUILayoutGroup(SideSlot(), isHorizontal: true) { Stretch = true, RelativeSpacing = 0.02f };
-        applyButton = new GUIButton(new RectTransform(new Vector2(0.55f, 1f), layoutActions.RectTransform), "Apply")
+        applyButton = new GUIButton(new RectTransform(new Vector2(0.55f, 1f), layoutActions.RectTransform), T("apply"))
         {
             OnClicked = (_, _) =>
             {
                 if (sub != null && OutfittingSettings.CanApply && BlockedLayoutCount() == 0 && !BudgetBlocksApply && RefreshBill().CanPay &&
                     !OutfittingActions.Apply(sub, out string error))
                 {
-                    Flash(error);
+                    Flash(OutfittingText.Show(error));
                 }
                 return true;
             }
         };
+        // longer words in other languages: the button texts shrink to fit instead of spilling out
+        applyButton.TextBlock.AutoScaleHorizontal = true;
         applyIdleColor = applyButton.Color;
         applyIdleHoverColor = applyButton.HoverColor;
-        discardButton = new GUIButton(new RectTransform(new Vector2(0.45f, 1f), layoutActions.RectTransform), "Discard")
+        discardButton = new GUIButton(new RectTransform(new Vector2(0.45f, 1f), layoutActions.RectTransform), T("discard"))
         {
             OnClicked = (_, _) => { if (sub != null && OutfittingSettings.CanApply) { OutfittingActions.DiscardAll(sub); } return true; }
         };
+        discardButton.TextBlock.AutoScaleHorizontal = true;
         // what Apply takes (marks + materials), under the buttons
         billRow = new GUICustomComponent(SideSlot(), DrawBill) { CanBeFocused = true };
 
@@ -447,25 +456,25 @@ internal sealed partial class OutfittingPanel : IDisposable
     private void RefreshActions()
     {
         int others = OutfittingActions.Online ? OutfittingPresence.Active.Count() : 0;
-        modeLabel.Text = (OutfittingLedger.ApplyImmediately ? "Apply installs changes right away" : "Applied changes wait for departure") +
-                         (OutfittingSettings.CanApply ? "" : " · only admins can apply") +
-                         (others > 0 ? $" · {others} other{(others == 1 ? "" : "s")} here" : "");
+        modeLabel.Text = (OutfittingLedger.ApplyImmediately ? T("mode.immediate") : T("mode.departure")) +
+                         (OutfittingSettings.CanApply ? "" : " · " + T("mode.adminonly")) +
+                         (others > 0 ? " · " + (others == 1 ? T("mode.others.one") : T("mode.others.many", ("count", others))) : "");
         int drafts = sub == null ? 0 : OutfittingLedger.CountDraftChanges(sub);
         int blockedDrafts = BlockedLayoutCount();
         bool canApply = OutfittingSettings.CanApply;
-        string payment = drafts > 0 ? applyBill.Problem : "";
+        string payment = drafts > 0 ? OutfittingText.Show(applyBill.Problem) : "";
         var overLimit = rulesEnabled && sub != null ? OutfittingLedger.OverLimit(sub) : null;
-        applyButton.Text = drafts > 0 ? $"Apply ({drafts})" : "Apply";
+        applyButton.Text = drafts > 0 ? T("apply.count", ("count", drafts)) : T("apply");
         applyButton.Enabled = canApply && drafts > 0 && blockedDrafts == 0 && !BudgetBlocksApply && payment.Length == 0 && overLimit == null;
         applyButton.ToolTip =
-            !canApply ? "Only an admin can apply changes in this campaign (Settings → Campaign). You can still lay them out." :
-            drafts == 0 ? "Nothing to apply: lay out, move or mark items first." :
-            blockedDrafts > 0 ? $"{blockedDrafts} laid-out item(s) break a placement rule (marked BLOCKED). Move them, or switch off Placement rules (Settings)." :
-            BudgetBlocksApply ? $"The layout goes over the {(budget.StructuralBlocked ? "structural" : "amenities")} budget. Remove something, or switch off Placement rules (Settings)." :
-            payment.Length > 0 ? $"Can't pay for the layout: {payment}. Marks come from the bank; materials from your inventory and the sub's storage." :
-            overLimit is { } over ? $"Too many {OutfittingLedger.FindPrefab(over.Item)?.Name.Value ?? over.Item.Value} ({over.Count}): the limit on this sub is {over.Max}. Remove some." :
-            OutfittingLedger.ApplyImmediately ? "Install the laid-out changes now (yellow / light blue / light pink)." :
-            "Lock in the laid-out changes; they're installed when the sub departs.";
+            !canApply ? T("apply.tooltip.adminonly") :
+            drafts == 0 ? T("apply.tooltip.nothing") :
+            blockedDrafts > 0 ? T("apply.tooltip.blocked", ("count", blockedDrafts)) :
+            BudgetBlocksApply ? T("apply.tooltip.overbudget", ("budget", budget.StructuralBlocked ? T("budget.structural.lower") : T("budget.amenities.lower"))) :
+            payment.Length > 0 ? T("apply.tooltip.cantpay", ("reason", payment)) :
+            overLimit is { } over ? T("apply.tooltip.toomany", ("items", over.What), ("count", over.Count), ("max", over.Max)) :
+            OutfittingLedger.ApplyImmediately ? T("apply.tooltip.immediate") :
+            T("apply.tooltip.departure");
         // highlighted while there's something that can be applied, normal (greyed out) otherwise
         bool highlight = applyButton.Enabled;
         applyButton.Color = highlight ? ApplyHighlightColor : applyIdleColor;
@@ -474,7 +483,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         int lines = BillLineCount(billRow.Rect);
         if (lines != billLines) { billLines = lines; LayoutSide(); }
         discardButton.Enabled = canApply && drafts > 0;
-        discardButton.ToolTip = canApply ? "Undo everything laid out that isn't applied yet." : "Only an admin can discard changes in this campaign.";
+        discardButton.ToolTip = canApply ? T("discard.tooltip") : T("discard.tooltip.adminonly");
     }
 
     // ── marks / materials (the bill under Apply, the cost line in the change list) ──
@@ -485,7 +494,12 @@ internal sealed partial class OutfittingPanel : IDisposable
     private readonly record struct CostPart(Sprite? Icon, string Text, Color Color, string Name);
 
     private static int BillLineHeight => (int)(GUIStyle.Font.LineHeight * 1.3f);
-    private const string BillLabel = "Apply costs", ReturnsLabel = "Returns";
+    private static string BillLabel => T("bill.costs");
+    private static string ReturnsLabel => T("bill.returns");
+
+    /// <summary>"120 mk" and "Marks", as the game writes them in the player's language.</summary>
+    private static string Marks(int amount) => TextManager.FormatCurrency(amount).Value;
+    private static string MarksName => TextManager.Get("credit").Value;
 
     /// <summary>What comes back (removals with "Refundable installs"): green, with a plus.</summary>
     private static readonly Color ReturnColor = new Color(120, 220, 130);
@@ -494,7 +508,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private static List<CostPart> PriceParts(OutfittingPrice price)
     {
         var parts = new List<CostPart>();
-        if (price.Marks > 0) { parts.Add(new(null, $"{price.Marks} mk", CostColor, "Marks")); }
+        if (price.Marks > 0) { parts.Add(new(null, Marks(price.Marks), CostColor, MarksName)); }
         foreach (var (item, count) in price.Materials)
         {
             parts.Add(new(item.InventoryIcon ?? item.Sprite, $"×{count}", Color.White, item.Name.Value));
@@ -506,7 +520,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private static List<CostPart> ReturnParts(int marks, IEnumerable<(ItemPrefab Item, int Count)> materials)
     {
         var parts = new List<CostPart>();
-        if (marks > 0) { parts.Add(new(null, $"+{marks} mk", ReturnColor, "Marks")); }
+        if (marks > 0) { parts.Add(new(null, "+" + Marks(marks), ReturnColor, MarksName)); }
         foreach (var (item, count) in materials.Where(m => m.Count > 0))
         {
             parts.Add(new(item.InventoryIcon ?? item.Sprite, $"+{count}", ReturnColor, item.Name.Value));
@@ -522,7 +536,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         var parts = new List<CostPart>();
         if (applyBill.Marks > 0)
         {
-            parts.Add(new(null, $"{applyBill.Marks} mk", applyBill.EnoughMarks ? CostColor : BlockedColor, "Marks"));
+            parts.Add(new(null, Marks(applyBill.Marks), applyBill.EnoughMarks ? CostColor : BlockedColor, MarksName));
         }
         foreach (var m in applyBill.Materials)
         {
@@ -545,15 +559,13 @@ internal sealed partial class OutfittingPanel : IDisposable
         var lines = new List<string>();
         if (!applyBill.IsFree)
         {
-            lines.Add("Apply costs: taken when Apply is pressed, for the newly laid-out items (minus what the removals give back). " +
-                      "Marks from the campaign bank, materials from your inventory and the sub's storage. Red = not enough (have/need).");
-            if (applyBill.Marks > 0) { lines.Add($"   Marks: {applyBill.Marks} (bank: {applyBill.Balance})"); }
-            lines.AddRange(applyBill.Materials.Select(m => $"   {m.Item.Name}: {m.Need} (have {m.Have})"));
+            lines.Add(T("bill.costs.tooltip"));
+            if (applyBill.Marks > 0) { lines.Add("   " + T("bill.marks.line", ("name", MarksName), ("amount", applyBill.Marks), ("bank", applyBill.Balance))); }
+            lines.AddRange(applyBill.Materials.Select(m => "   " + T("bill.material.line", ("item", m.Item.Name), ("need", m.Need), ("have", m.Have))));
         }
         if (applyBill.HasReturns)
         {
-            lines.Add($"Returns: what the removals give back beyond the costs (Refundable installs: {OutfittingSettings.RefundMarksPercent}% of the marks, " +
-                      $"{OutfittingSettings.RefundMaterialsPercent}% of the materials paid). Marks to the bank, materials to you (or the sub's cargo).");
+            lines.Add(T("bill.returns.tooltip", ("marks", OutfittingSettings.RefundMarksPercent), ("materials", OutfittingSettings.RefundMaterialsPercent)));
         }
         return string.Join("\n", lines);
     }
@@ -636,8 +648,8 @@ internal sealed partial class OutfittingPanel : IDisposable
     private static readonly Color AmenitiesColor = new Color(95, 55, 135);     // dark purple
     private static readonly Color DesiredColor = new Color(190, 190, 190);    // light grey: the item about to be placed
 
-    public const string StructuralName = "Structural";
-    public const string AmenitiesName = "Amenities";
+    public static string StructuralName => T("budget.structural");
+    public static string AmenitiesName => T("budget.amenities");
 
     /// <summary>
     /// What Apply will take for the newly laid-out items (marks from the bank, materials from the player's inventory and the
@@ -717,10 +729,25 @@ internal sealed partial class OutfittingPanel : IDisposable
         }
     }
 
+    // ── text sizes (1.2.0) ────────────────────────────────────────────────────
+
+    /// <summary>
+    /// A height that holds text: scaled like the rest of the window, times the game's Text Scale setting (Settings →
+    /// Graphics, 75–125 %). The game sizes its fonts by that setting, so rows grow with the text in them; the window's own
+    /// text size choices (change list, drawer) still apply on top.
+    /// </summary>
+    private static int TextPx(float px) => GUI.IntScale(px * GameSettings.CurrentConfig.Graphics.TextScale);
+
+    /// <summary>
+    /// The text as the font draws it. Some fonts force upper case when drawn (the heading font does: item names in the
+    /// tooltip and selection box), but MeasureString measures the text as given, so measure this instead.
+    /// </summary>
+    private static string AsDrawn(GUIFont font, string text) => font.ForceUpperCase ? text.ToUpperInvariant() : text;
+
     // ── item drawer ───────────────────────────────────────────────────────────
 
     /// <summary>Height of a group header in the drawer list (name + a line under it).</summary>
-    private static int GroupHeaderHeight => GUI.IntScale(30);
+    private static int GroupHeaderHeight => TextPx(30);
 
     /// <summary>How far the solid backing behind the item list is inset from the list's edges (keeps its rounded corners clean).</summary>
     private static int BackingInset => GUI.IntScale(3);
@@ -730,7 +757,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private static int DrawerSpill => GUI.IntScale(8);
 
     /// <summary>Drawer height in pixels: fixed, so a group header and one row of Large tiles fit without scrolling.</summary>
-    private static int DrawerHeight => GUI.IntScale(34 + 6) + GroupHeaderHeight + TileSize(UiSize.Large) + GUI.IntScale(48); // + frame, padding, list inset
+    private static int DrawerHeight => TextPx(34) + GUI.IntScale(6) + GroupHeaderHeight + TileSize(UiSize.Large) + GUI.IntScale(48); // + frame, padding, list inset
 
     private Rectangle clipRestore;
 
@@ -758,6 +785,20 @@ internal sealed partial class OutfittingPanel : IDisposable
     /// the icon its &lt;OutfittingLabel&gt; entry names (a vanilla UI style), otherwise the Misc icon.
     /// </summary>
     private static string GroupIconStyle(string group) => "CategoryButton." + group;
+
+    /// <summary>A vanilla group's name as the game shows it in the player's language (sub editor categories).</summary>
+    private static string GroupName(string group) =>
+        TextManager.Get("MapEntityCategory." + group) is { Loaded: true } name ? name.Value : group;
+
+    /// <summary>
+    /// A filter label's name in the player's language: outfitting.label.&lt;name&gt; if a text file has it (the built-in
+    /// Storage / Functional / Decorative do; a catalog's own labels can add theirs), else the name as the catalog wrote it.
+    /// </summary>
+    private static string LabelName(string label)
+    {
+        string key = "label." + label.ToLowerInvariant();
+        return OutfittingText.Has(key) ? T(key) : label;
+    }
 
     private static string LabelIconStyle(string label) =>
         OutfittingDefinitions.LabelIcon(label) is { } style && GUIStyle.GetComponentStyle(style) != null ? style : "CategoryButton.Misc";
@@ -880,7 +921,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         drawerPrefabs = OutfittingLedger.Placeables.Select(OutfittingLedger.FindPrefab).OfType<ItemPrefab>()
             .Where(p => !(rulesEnabled && sub != null && OutfittingLedger.LimitOf(p.Identifier, sub) == 0)) // limit 0: not available here
             .ToList();
-        limitedPrefabs = sub == null ? new() : drawerPrefabs.Where(p => OutfittingLedger.LimitOf(p.Identifier, sub) != null).Select(p => p.Identifier).ToList();
+        limitedPrefabs = sub == null ? new() : drawerPrefabs.Where(p => OutfittingLedger.IsLimited(p.Identifier, sub)).Select(p => p.Identifier).ToList();
         limitSignature = LimitSignature();
         if (selectedPlaceable is Identifier k && drawerPrefabs.All(p => p.Identifier != k)) { selectedPlaceable = null; }
 
@@ -894,8 +935,8 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         drawerCategoryRow.ClearChildren();
         int h = drawerCategoryRow.Rect.Height;
-        AddFilterButton(null, false, "CategoryButton.All", "All items");
-        foreach (string group in groups) { AddFilterButton(group, false, GroupIconStyle(group), group); }
+        AddFilterButton(null, false, "CategoryButton.All", TextManager.Get("MapEntityCategory.All").Value);
+        foreach (string group in groups) { AddFilterButton(group, false, GroupIconStyle(group), GroupName(group)); }
         if (labels.Count > 0)
         {
             // a divider between vanilla's filters and ours (user feedback 2026-12-26)
@@ -907,7 +948,7 @@ internal sealed partial class OutfittingPanel : IDisposable
                 Color = new Color(169, 212, 187) * 0.6f
             };
         }
-        foreach (string label in labels) { AddFilterButton(label, true, LabelIconStyle(label), label); } // tooltip: just the name, like vanilla's (user, 2026-12-26)
+        foreach (string label in labels) { AddFilterButton(label, true, LabelIconStyle(label), LabelName(label)); } // tooltip: just the name, like vanilla's (user, 2026-12-26)
         drawerCategoryRow.Recalculate();
 
         ApplyDrawerFilter();
@@ -982,7 +1023,7 @@ internal sealed partial class OutfittingPanel : IDisposable
 
             var header = new GUIFrame(new RectTransform(new Point(width, GroupHeaderHeight), itemList.Content.RectTransform, isFixedSize: true), style: null) { CanBeFocused = false };
             new GUITextBlock(new RectTransform(new Point(width, GroupHeaderHeight - GUI.IntScale(6)), header.RectTransform, isFixedSize: true) { AbsoluteOffset = new Point(GUI.IntScale(4), 0) },
-                group, textColor: Color.LightGray, font: GUIStyle.SubHeadingFont, textAlignment: Alignment.BottomLeft) { CanBeFocused = false };
+                GroupName(group), textColor: Color.LightGray, font: GUIStyle.SubHeadingFont, textAlignment: Alignment.BottomLeft) { CanBeFocused = false };
             new GUIFrame(new RectTransform(new Point(width, GUI.IntScale(4)), header.RectTransform, isFixedSize: true) { AbsoluteOffset = new Point(0, GroupHeaderHeight - GUI.IntScale(5)) },
                 style: "HorizontalLine") { CanBeFocused = false };
 
@@ -1011,7 +1052,8 @@ internal sealed partial class OutfittingPanel : IDisposable
                            prefab.Name.Value.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                            prefab.Identifier.Value.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                            group.Contains(text, StringComparison.OrdinalIgnoreCase) ||
-                           labels.Any(l => l.Contains(text, StringComparison.OrdinalIgnoreCase));
+                           GroupName(group).Contains(text, StringComparison.OrdinalIgnoreCase) ||
+                           labels.Any(l => l.Contains(text, StringComparison.OrdinalIgnoreCase) || LabelName(l).Contains(text, StringComparison.OrdinalIgnoreCase));
             return inFilter && matches;
         }
     }
@@ -1020,7 +1062,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     {
         if (id is Identifier wanted && sub != null && OutfittingLedger.LimitReached(wanted, sub))
         {
-            Flash($"Limit reached: no more {OutfittingLedger.FindPrefab(wanted)?.Name.Value ?? wanted.Value} on this sub.");
+            Flash(OutfittingText.Show(OutfittingText.Msg("notice.limitreached", ("item", OutfittingText.Item(wanted)))));
             return;
         }
         selectedPlaceable = id;
@@ -1065,14 +1107,14 @@ internal sealed partial class OutfittingPanel : IDisposable
 
     private static string StateText(State state) => state switch
     {
-        State.Draft => "laid out (not applied)",
-        State.Pending => OutfittingLedger.ApplyImmediately ? "installing…" : "pending · on departure",
-        State.Installed => "installed",
-        State.ChangeDraft => "changed (not applied)",
-        State.PendingChange => OutfittingLedger.ApplyImmediately ? "changing…" : "change · on departure",
-        State.RemovalDraft => "to remove (not applied)",
-        State.PendingRemoval => OutfittingLedger.ApplyImmediately ? "removing…" : "removal · on departure",
-        _ => "missing (item gone)"
+        State.Draft => T("state.draft"),
+        State.Pending => OutfittingLedger.ApplyImmediately ? T("state.installing") : T("state.pending"),
+        State.Installed => T("state.installed"),
+        State.ChangeDraft => T("state.changedraft"),
+        State.PendingChange => OutfittingLedger.ApplyImmediately ? T("state.changing") : T("state.pendingchange"),
+        State.RemovalDraft => T("state.removaldraft"),
+        State.PendingRemoval => OutfittingLedger.ApplyImmediately ? T("state.removing") : T("state.pendingremoval"),
+        _ => T("state.missing")
     };
 
     /// <summary>
@@ -1112,9 +1154,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         int width = changeList.Content.Rect.Width;
         (int height, GUIFont nameFont, GUIFont detailFont) = OutfittingViewSettings.ListTextSize switch
         {
-            UiSize.Small => (GUI.IntScale(36), GUIStyle.SmallFont, GUIStyle.SmallFont),
-            UiSize.Large => (GUI.IntScale(60), GUIStyle.SubHeadingFont, GUIStyle.Font),
-            _ => (GUI.IntScale(46), GUIStyle.Font, GUIStyle.SmallFont)
+            UiSize.Small => (TextPx(36), GUIStyle.SmallFont, GUIStyle.SmallFont),
+            UiSize.Large => (TextPx(60), GUIStyle.SubHeadingFont, GUIStyle.Font),
+            _ => (TextPx(46), GUIStyle.Font, GUIStyle.SmallFont)
         };
         foreach (var p in Records.OrderBy(p => p.Id))
         {
@@ -1146,7 +1188,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             AddCell(padded, Anchor.TopRight, HullName(RecordLocal(p) + sub.Position), Color.LightGray, Alignment.CenterRight, detailFont);
             PlacementProblem problem = RecordProblem(p);
             bool blocked = problem != PlacementProblem.None;
-            string blockedText = problem == PlacementProblem.OutsideHulls ? "BLOCKED: outside rooms" : "BLOCKED: overlaps solid";
+            string blockedText = problem == PlacementProblem.OutsideHulls ? T("blocked.outside") : T("blocked.overlaps");
             string status = StateText(p.State) +
                 (OutfittingActions.Online && p.IsDraftChange && p.LastEditor.Length > 0 ? $" · {OutfittingPresence.ShortName(p.LastEditor)}" : "");
             AddCell(padded, Anchor.BottomLeft, blocked ? $"{status} · {blockedText}" : status,
@@ -1155,8 +1197,8 @@ internal sealed partial class OutfittingPanel : IDisposable
         }
         if (!Records.Any())
         {
-            new GUITextBlock(new RectTransform(new Point(width, GUI.IntScale(30)), changeList.Content.RectTransform),
-                "(nothing added yet)", textColor: Color.Gray, font: GUIStyle.SmallFont) { CanBeFocused = false };
+            new GUITextBlock(new RectTransform(new Point(width, TextPx(30)), changeList.Content.RectTransform),
+                T("changelist.empty"), textColor: Color.Gray, font: GUIStyle.SmallFont) { CanBeFocused = false };
         }
         SyncListSelection();
 
@@ -1173,19 +1215,19 @@ internal sealed partial class OutfittingPanel : IDisposable
         p == null ? (null, null, false) : (p.Id, p.State, p.Queued);
 
     // selection box rows (pixels): compact, like the settings rows
-    private static int SelTitleHeight => GUI.IntScale(36);
-    private static int SelRowHeight => GUI.IntScale(40);
+    private static int SelTitleHeight => TextPx(36);
+    private static int SelRowHeight => TextPx(40);
     private static int SelGap => GUI.IntScale(6);
-    private const string MoveHint = "Move: drag / arrow keys (Shift ×10)";
+    private static string MoveHint => T("hint.move");
     /// <summary>Mirror key, as in the sub editor (Ctrl+N flips horizontally there; user request 2026-12-26: a key, not a tick box).</summary>
-    private const string MirrorHint = " · Ctrl+N: mirror";
+    private static string MirrorHint => " · " + T("hint.mirror");
 
     /// <summary>
-    /// Height kept for the selection box whatever is selected (title, actions, depth, size, colour, the move and link hint
-    /// lines), so the change list above doesn't jump when the selection changes.
+    /// Height kept for the selection box whatever is selected (title, actions, depth, size, rotation, colour, the move and
+    /// link hint lines), so the change list above doesn't jump when the selection changes.
     /// </summary>
     private static int SelectionBoxHeight =>
-        SelTitleHeight + SelGap + SelRowHeight + SelGap + 3 * SelRowHeight + SelGap + 2 * ((int)GUIStyle.SmallFont.LineHeight + GUI.IntScale(2));
+        SelTitleHeight + SelGap + SelRowHeight + SelGap + 4 * SelRowHeight + SelGap + 2 * ((int)GUIStyle.SmallFont.LineHeight + GUI.IntScale(2));
 
     /// <summary>
     /// Shows the selected record, the actions that fit its state, and (if it can be edited) its layer depth and size as
@@ -1201,6 +1243,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         selectionBox.ClearChildren();
         depthInput = null;
         sizeInput = null;
+        rotationInput = null;
         resetButton = null;
         linkHintText = null;
         colorInputs = null;
@@ -1213,7 +1256,7 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         if (p == null || sub == null)
         {
-            new GUITextBlock(Slot(SelTitleHeight), "Select an item in the view or the list.", textColor: Color.Gray, font: GUIStyle.SmallFont);
+            new GUITextBlock(Slot(SelTitleHeight), T("selection.none"), textColor: Color.Gray, font: GUIStyle.SmallFont);
             return;
         }
 
@@ -1227,63 +1270,64 @@ internal sealed partial class OutfittingPanel : IDisposable
         string name = OutfittingLedger.DisplayName(p);
         int nameWidth = Math.Max(GUI.IntScale(40), width - stateWidth - GUI.IntScale(8));
         new GUITextBlock(new RectTransform(new Point(nameWidth, SelTitleHeight), title, Anchor.CenterLeft, isFixedSize: true),
-            ToolBox.LimitString(name, GUIStyle.SubHeadingFont, nameWidth), font: GUIStyle.SubHeadingFont, textAlignment: Alignment.CenterLeft)
+            ToolBox.LimitString(AsDrawn(GUIStyle.SubHeadingFont, name), GUIStyle.SubHeadingFont, nameWidth), font: GUIStyle.SubHeadingFont, textAlignment: Alignment.CenterLeft)
         {
             ToolTip = name
         };
         y += SelGap;
 
-        var actions = new List<(string Label, string ToolTip, Action Action)>();
+        var actions = new List<(string Kind, string Label, string ToolTip, Action Action)>();
         string keepProblem = p.State is State.RemovalDraft or State.PendingRemoval ? OutfittingLedger.CancelRemovalProblem(p, sub) : "";
         bool canUndoApplied = OutfittingSettings.CanApply; // undoing applied (paid / waiting) changes is the appliers' call
         switch (p.State)
         {
             case State.Draft:
-                actions.Add(("Remove from layout", "Delete this laid-out item.", () => OutfittingActions.Discard(p)));
+                actions.Add(("", T("action.removefromlayout"), T("action.removefromlayout.tooltip"), () => OutfittingActions.Discard(p)));
                 break;
             case State.Pending when !p.Queued && canUndoApplied:
-                actions.Add(("Cancel placement", "Don't install this item (what was paid is refunded).", () => OutfittingActions.Discard(p)));
+                actions.Add(("", T("action.cancelplacement"), T("action.cancelplacement.tooltip"), () => OutfittingActions.Discard(p)));
                 break;
             case State.Installed:
-                actions.Add(("Mark for removal", "Remove this item (after Apply). Its contents are dropped, not deleted.", () => OutfittingActions.MarkForRemoval(p, sub)));
+                actions.Add(("", T("action.markforremoval"), T("action.markforremoval.tooltip"), () => OutfittingActions.MarkForRemoval(p, sub)));
                 break;
             case State.ChangeDraft when OutfittingLedger.IsNotInstalledYet(p):
-                actions.Add(("Revert changes", "Back to the applied placement.", () => OutfittingActions.RevertChanges(p, sub)));
-                if (canUndoApplied) { actions.Add(("Cancel placement", "Don't install this item (what was paid is refunded).", () => OutfittingActions.Discard(p))); }
+                actions.Add(("", T("action.revert"), T("action.revert.tooltip.notinstalled"), () => OutfittingActions.RevertChanges(p, sub)));
+                if (canUndoApplied) { actions.Add(("", T("action.cancelplacement"), T("action.cancelplacement.tooltip"), () => OutfittingActions.Discard(p))); }
                 break;
             case State.ChangeDraft:
             case State.PendingChange when canUndoApplied:
-                actions.Add(("Revert changes", "Forget the changes; the item stays as it is.", () => OutfittingActions.RevertChanges(p, sub)));
-                actions.Add(("Mark for removal", "Forget the changes and remove this item (after Apply).", () => OutfittingActions.MarkForRemoval(p, sub)));
+                actions.Add(("", T("action.revert"), T("action.revert.tooltip"), () => OutfittingActions.RevertChanges(p, sub)));
+                actions.Add(("", T("action.markforremoval"), T("action.markforremoval.tooltip.changed"), () => OutfittingActions.MarkForRemoval(p, sub)));
                 break;
             case State.RemovalDraft:
-                actions.Add(("Keep", "Don't remove this item.", () => OutfittingActions.CancelRemoval(p, sub)));
+                actions.Add(("keep", T("action.keep"), T("action.keep.tooltip"), () => OutfittingActions.CancelRemoval(p, sub)));
                 break;
             case State.PendingRemoval when !p.Queued && canUndoApplied:
-                actions.Add(("Keep (cancel removal)", "Don't remove this item.", () => OutfittingActions.CancelRemoval(p, sub)));
+                actions.Add(("keep", T("action.keep.pending"), T("action.keep.tooltip"), () => OutfittingActions.CancelRemoval(p, sub)));
                 break;
             case State.Missing when canUndoApplied:
-                actions.Add(("Forget", "Remove this entry from the change list.", () => OutfittingActions.Discard(p)));
+                actions.Add(("", T("action.forget"), T("action.forget.tooltip"), () => OutfittingActions.Discard(p)));
                 break;
         }
         if (p.IsEditable)
         {
-            actions.Add(("Reset", "Layer depth and size back to the item's defaults.", () => OutfittingActions.ResetLook(p, sub)));
+            actions.Add(("reset", TextManager.Get("reset").Value, "", () => OutfittingActions.ResetLook(p, sub))); // tooltip: SyncSelectionInputs
         }
         if (actions.Count > 0)
         {
             var row = new GUILayoutGroup(Slot(SelRowHeight), isHorizontal: true) { Stretch = true, RelativeSpacing = 0.02f };
-            foreach (var (label, toolTip, action) in actions)
+            foreach (var (kind, label, toolTip, action) in actions)
             {
                 // the "free scale" variant: GUIButtonSmall has a fixed height per resolution, which squashed the text
-                bool blocked = label.StartsWith("Keep", StringComparison.Ordinal) && keepProblem.Length > 0;
+                bool blocked = kind == "keep" && keepProblem.Length > 0;
                 var button = new GUIButton(new RectTransform(new Vector2(1f / actions.Count, 1f), row.RectTransform), label, style: "GUIButtonSmallFreeScale")
                 {
-                    ToolTip = blocked ? $"Can't keep it: {keepProblem}." : toolTip,
+                    ToolTip = blocked ? OutfittingText.Show(OutfittingText.Msg("notice.cantkeep", ("reason", keepProblem))) : toolTip,
                     Enabled = !blocked,
                     OnClicked = (_, _) => { action(); return true; }
                 };
-                if (label == "Reset") { resetButton = button; } // enabled by SyncSelectionInputs
+                button.TextBlock.AutoScaleHorizontal = true;
+                if (kind == "reset") { resetButton = button; } // enabled by SyncSelectionInputs
             }
             row.Recalculate();
             y += SelGap;
@@ -1291,20 +1335,29 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         if (!p.IsEditable) { return; }
 
-        depthInput = AddNumberRow("Layer depth", NumberType.Float,
-            $"Draw order. Lower = in front of items with a higher value. Item range {OutfittingLedger.MinDepth}–{OutfittingLedger.MaxDepth}.");
+        depthInput = AddNumberRow(T("depth"), NumberType.Float,
+            T("depth.tooltip", ("min", OutfittingLedger.MinDepth), ("max", OutfittingLedger.MaxDepth)));
         depthInput.MinValueFloat = OutfittingLedger.MinDepth;
         depthInput.MaxValueFloat = OutfittingLedger.MaxDepth;
         depthInput.DecimalsToDisplay = 3;
         depthInput.ValueStep = 0.001f;
 
         OutfittingScaleRange range = OutfittingLedger.ScaleRange(p.Item);
-        sizeInput = AddNumberRow("Size %", NumberType.Int, range.IsFixed
-            ? $"This item can't be resized ({range.Min * 100:0}% of its normal size)."
-            : $"Size relative to the item's normal size ({range.Min * 100:0}–{range.Max * 100:0}%).");
+        sizeInput = AddNumberRow(T("size"), NumberType.Int, range.IsFixed
+            ? T("size.tooltip.fixed", ("size", Pct(range.Min)))
+            : T("size.tooltip", ("min", Pct(range.Min)), ("max", Pct(range.Max))));
         sizeInput.MinValueInt = (int)Math.Round(range.Min * 100f);
         sizeInput.MaxValueInt = (int)Math.Round(range.Max * 100f);
         sizeInput.Enabled = !range.IsFixed;
+        if (OutfittingLedger.CanRotate(p.Item))
+        {
+            // as the sub editor's Rotation field (Item.Rotation: degrees, 3 decimals, ±180, 0.1 per click)
+            rotationInput = AddNumberRow(TextManager.Get("sp.item.rotation.name").Value, NumberType.Float, T("rotation.tooltip"));
+            rotationInput.MinValueFloat = -180f;
+            rotationInput.MaxValueFloat = 180f;
+            rotationInput.DecimalsToDisplay = 3;
+            rotationInput.ValueStep = 0.1f;
+        }
         if (OutfittingLedger.IsColorable(p.Item)) { BuildColorRow(Slot(SelRowHeight), shadedRows++ % 2 == 0); }
 
         SyncSelectionInputs(p);
@@ -1316,14 +1369,21 @@ internal sealed partial class OutfittingPanel : IDisposable
         {
             if (!syncingInputs && FindRecord(selectedPlacementId) is { } r && sub != null) { OutfittingActions.Edit(r, sub, scaleFactor: input.IntValue / 100f); }
         };
+        if (rotationInput != null)
+        {
+            rotationInput.OnValueChanged = input =>
+            {
+                if (!syncingInputs && FindRecord(selectedPlacementId) is { } r && sub != null) { OutfittingActions.Edit(r, sub, rotation: input.FloatValue); }
+            };
+        }
 
         y += SelGap;
         bool canFlip = OutfittingLedger.CanFlip(p.Item);
         new GUITextBlock(Slot((int)GUIStyle.SmallFont.LineHeight + GUI.IntScale(2)), canFlip ? MoveHint + MirrorHint : MoveHint,
             textColor: Color.Gray, font: GUIStyle.SmallFont)
         {
-            ToolTip = "Left-click: place / select, then drag the selected item · arrow keys: nudge (Shift ×10) · " +
-                      (canFlip ? "Ctrl+N: mirror (as in the sub editor) · " : "") + "right-click: stop placing · wheel: zoom · middle-drag: pan · Esc: close"
+            ToolTip = T("hint.controls") + " · " +
+                      (canFlip ? T("hint.controls.mirror") + " · " : "") + T("hint.controls.view")
         };
         linkHintText = new GUITextBlock(Slot((int)GUIStyle.SmallFont.LineHeight + GUI.IntScale(2)), LinkHintFor(p), textColor: LinkColor, font: GUIStyle.SmallFont)
         {
@@ -1346,7 +1406,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             {
                 Stretch = true
             };
-            new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.Font) { ToolTip = toolTip };
+            new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.Font) { ToolTip = toolTip, AutoScaleHorizontal = true };
             var inputRect = new RectTransform(new Vector2(0.45f, 1f), row.RectTransform);
             // the +/- buttons as a slim column (vanilla sizes them from the row height, which looked oversized here)
             float buttonShare = MathHelper.Clamp(GUI.IntScale(20) / (float)Math.Max(1, inputRect.Rect.Width), 0.08f, 0.25f);
@@ -1379,7 +1439,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         PlaceUp(selectionDivider, ref bottom, GUI.IntScale(4), gap);
         if (billLines > 0) { PlaceUp(billRow, ref bottom, BillLineHeight * billLines, gap); }
         else { Set(billRow, bottom, 0); } // nothing to pay or give back: no row
-        PlaceUp(layoutActions, ref bottom, Math.Max((int)(h * 0.05f), GUI.IntScale(36)), GUI.IntScale(4));
+        PlaceUp(layoutActions, ref bottom, Math.Max((int)(h * 0.05f), TextPx(36)), GUI.IntScale(4));
 
         Set(changeList, top, Math.Max(GUI.IntScale(60), bottom - gap - top));
         layoutActions.Recalculate();
@@ -1401,9 +1461,11 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (resetButton != null)
         {
             bool atDefaults = OutfittingLedger.HasDefaultLook(p);
-            string what = OutfittingLedger.IsColorable(p.Item) ? "Layer depth, size and colour" : "Layer depth and size";
+            var parts = new List<string> { T("reset.part.depth"), T("reset.part.size") };
+            if (OutfittingLedger.CanRotate(p.Item)) { parts.Add(T("reset.part.rotation")); }
+            if (OutfittingLedger.IsColorable(p.Item)) { parts.Add(T("reset.part.colour")); }
             resetButton.Enabled = !atDefaults;
-            resetButton.ToolTip = atDefaults ? $"{what} are already the item's defaults." : $"{what} back to the item's defaults.";
+            resetButton.ToolTip = T(atDefaults ? "reset.tooltip.atdefaults" : "reset.tooltip", ("what", string.Join(", ", parts)));
         }
         if (linkHintText != null) { linkHintText.Text = LinkHintFor(p); }
         syncingInputs = true;
@@ -1417,6 +1479,10 @@ internal sealed partial class OutfittingPanel : IDisposable
             {
                 sizeInput.IntValue = (int)Math.Round(p.ScaleFactor * 100f);
             }
+            if (rotationInput != null && GUI.KeyboardDispatcher.Subscriber != rotationInput.TextBox)
+            {
+                rotationInput.FloatValue = p.Rotation;
+            }
             SyncColorInputs(p);
         }
         finally
@@ -1429,10 +1495,17 @@ internal sealed partial class OutfittingPanel : IDisposable
     private Vector2 RecordLocal(OutfittingLedger.Placement p) =>
         !p.HasWantedLook && p.LiveItem is { Removed: false } item ? item.Position : OutfittingLedger.ToLocal(p, sub!);
 
+    /// <summary>The record's box: its size, widened to hold the item when it's turned.</summary>
     private Vector2 RecordSize(OutfittingLedger.Placement p) =>
-        !p.HasWantedLook && p.LiveItem is { Removed: false } item ? new Vector2(item.Rect.Width, item.Rect.Height)
-        : OutfittingLedger.FindPrefab(p.Item) is { } prefab ? prefab.Size * prefab.Scale * p.ScaleFactor
+        !p.HasWantedLook && p.LiveItem is { Removed: false } item
+            ? OutfittingSpatial.RotatedBounds(new Vector2(item.Rect.Width, item.Rect.Height), item.RotationRad)
+        : OutfittingLedger.FindPrefab(p.Item) is { } prefab
+            ? OutfittingSpatial.RotatedBounds(prefab.Size * prefab.Scale * p.ScaleFactor, RotationRad(p))
         : new Vector2(40);
+
+    /// <summary>The record's rotation for drawing, in radians (0 for items that can't be rotated).</summary>
+    private static float RotationRad(OutfittingLedger.Placement p) =>
+        OutfittingLedger.CanRotate(p.Item) ? MathHelper.ToRadians(p.Rotation) : 0f;
 
     private bool syncingListSelection;
 
@@ -1635,7 +1708,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         }
         catch (Exception e)
         {
-            liveStatus = "draw error: " + e.Message;
+            liveStatus = T("view.drawerror", ("error", e.Message));
             if (batchOpen) { spriteBatch.End(); batchOpen = false; }
         }
         finally
@@ -1677,7 +1750,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             float alpha = p.Id == draggingId ? 0.7f : p.Id == selectedPlacementId ? 1f : 0.85f;
             Color color = OutfittingLedger.IsColorable(p.Item) ? OutfittingLedger.EffectiveColor(p) : Color.White;
             OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, new Vector2(world.X, -world.Y), 1f, prefab.Scale * p.ScaleFactor,
-                new Color(color, (byte)(color.A * alpha)), depth, p.FlippedX);
+                new Color(color, (byte)(color.A * alpha)), depth, p.FlippedX, RotationRad(p));
         }
     }
 
@@ -1689,7 +1762,8 @@ internal sealed partial class OutfittingPanel : IDisposable
         texture?.Texture2D.Dispose();
         texture = null;
         textureRequested = false;
-        textureStatus = "not generated";
+        textureStatus = T("texture.notgenerated");
+        textureReady = false;
         if (mode == ViewMode.Texture) { RequestTexture(); }
     }
 
@@ -1698,7 +1772,8 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (textureRequested || sub == null) { return; }
         textureRequested = true;
         textureContentVersion = OutfittingLedger.SubContentVersion;
-        textureStatus = "generating…";
+        textureStatus = T("texture.generating");
+        textureReady = false;
         var timer = Stopwatch.StartNew();
 
         int maxSize = OutfittingViewSettings.TextureSizes[textureSizeIndex];
@@ -1723,12 +1798,13 @@ internal sealed partial class OutfittingPanel : IDisposable
                 }
                 texture?.Texture2D.Dispose();
                 texture = result;
-                textureStatus = $"ready in {timer.ElapsedMilliseconds} ms ({size.X}×{size.Y})";
+                textureStatus = T("texture.ready", ("ms", timer.ElapsedMilliseconds), ("width", size.X), ("height", size.Y));
+                textureReady = true;
             });
         }
         catch (Exception e)
         {
-            textureStatus = $"failed at {size.X}×{size.Y}: {e.Message}";
+            textureStatus = T("texture.failed", ("width", size.X), ("height", size.Y), ("error", e.Message));
             Plugin.Log.AddWarning($"{Plugin.LogPrefix} Outfitting: texture generation failed ({size.X}×{size.Y}): {e.Message}");
         }
     }
@@ -1801,7 +1877,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         GUI.DrawRectangle(spriteBatch, view, BackgroundColor, isFilled: true);
         if (texture == null || !TryGetTextureCamera(out _, out _, out Point tex))
         {
-            GUI.DrawString(spriteBatch, view.Center.ToVector2() - new Vector2(100, 10), "Texture: " + textureStatus, Color.White, Color.Black * 0.6f, 4);
+            GUI.DrawString(spriteBatch, view.Center.ToVector2() - new Vector2(100, 10), T("texture.status", ("status", textureStatus)), Color.White, Color.Black * 0.6f, 4);
             return;
         }
 
@@ -1852,6 +1928,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         bool shift = PlayerInput.IsShiftDown();
         if (depthInput != null) { depthInput.ValueStep = shift ? 0.01f : 0.001f; }
         if (sizeInput != null) { sizeInput.ValueStep = shift ? 10f : 1f; }
+        if (rotationInput != null) { rotationInput.ValueStep = shift ? 1f : 0.1f; }
         if (mode == ViewMode.Texture && textureContentVersion != OutfittingLedger.SubContentVersion) { InvalidateTexture(); }
         if (flashTimer > 0f) { flashTimer -= deltaTime; }
 
@@ -1908,7 +1985,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             else if (draggingId == null && selectedPlaceable == null && PlayerInput.PrimaryMouseButtonDown() &&
                 hoveredPlacementId is int heldId && OutfittingPresence.IsHeldByOther(heldId, out string holder))
             {
-                Flash($"{OutfittingPresence.ShortName(holder)} is moving that one.");
+                Flash(T("notice.heldbyother", ("player", OutfittingPresence.ShortName(holder))));
             }
             else if (draggingId == null && selectedPlaceable == null && PlayerInput.PrimaryMouseButtonDown() &&
                 hoveredPlacementId is int pressedId && pressedId == selectedPlacementId &&
@@ -1927,15 +2004,15 @@ internal sealed partial class OutfittingPanel : IDisposable
                 {
                     if (OutfittingLedger.LimitReached(id, sub))
                     {
-                        Flash($"Limit reached: no more {OutfittingLedger.FindPrefab(id)?.Name.Value ?? id.Value} on this sub.");
+                        Flash(OutfittingText.Show(OutfittingText.Msg("notice.limitreached", ("item", OutfittingText.Item(id)))));
                     }
                     else if (hoverProblem != PlacementProblem.None)
                     {
-                        Flash($"Can't place here: {OutfittingSpatial.ProblemText(hoverProblem)}.");
+                        Flash(T("notice.cantplace", ("reason", OutfittingSpatial.ProblemText(hoverProblem))));
                     }
                     else if (hoverOverBudget)
                     {
-                        Flash($"Can't place it: not enough {OverBudgetName(hoverCost)} budget.");
+                        Flash(T("notice.notenoughbudget", ("budget", OverBudgetName(hoverCost))));
                     }
                     else if (OutfittingActions.AddDraft(id, p, sub) is { } record)
                     {
@@ -1988,8 +2065,8 @@ internal sealed partial class OutfittingPanel : IDisposable
             if (sub != null)
             {
                 SubmarineClass cls = OutfittingBudget.ClassOf(sub);
-                budgetHeader.ToolTip = $"{(cls == SubmarineClass.Undefined ? "No sub class" : cls + " sub")}, tier {OutfittingBudget.TierOf(sub)}, Outfitting capacity upgrade level {OutfittingBudget.UpgradeLevel(sub)}.\n" +
-                                       "Bars: full colour = in use, lighter = queued by the layout, grey = the item you're placing (red if it doesn't fit).";
+                budgetHeader.ToolTip = T("budget.tooltip", ("class", cls == SubmarineClass.Undefined ? T("budget.noclass") : TextManager.GetWithVariable("submarineclass.classsuffixformat", "[type]", TextManager.Get($"submarineclass.{cls}")).Value), ("tier", OutfittingBudget.TierOf(sub)), ("level", OutfittingBudget.UpgradeLevel(sub))) + "\n" +
+                                       T("budget.tooltip.bars");
             }
             RefreshActions();
         }
@@ -2011,7 +2088,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             if (rulesEnabled && RecordProblemAt(p, RecordLocal(p)) is var dropProblem and not PlacementProblem.None)
             {
                 OutfittingActions.RestoreAfterCancelledDrag(p, dragStartFile);
-                Flash($"Can't drop it there: {OutfittingSpatial.ProblemText(dropProblem)}.");
+                Flash(T("notice.cantdrop", ("reason", OutfittingSpatial.ProblemText(dropProblem))));
             }
             else
             {
@@ -2116,7 +2193,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (rulesEnabled && RecordProblemAt(p, target) is var nudgeProblem and not PlacementProblem.None &&
             RecordProblemAt(p, current) == PlacementProblem.None)
         {
-            Flash($"Can't move further: {OutfittingSpatial.ProblemText(nudgeProblem)}.");
+            Flash(T("notice.cantmove", ("reason", OutfittingSpatial.ProblemText(nudgeProblem))));
             return;
         }
         OutfittingActions.Edit(p, sub, localPosition: target);
@@ -2128,7 +2205,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (sub == null || draggingId != null || GUI.KeyboardDispatcher.Subscriber is GUITextBox) { return; }
         if (!PlayerInput.IsCtrlDown() || !PlayerInput.KeyHit(Keys.N)) { return; }
         if (FindRecord(selectedPlacementId) is not { IsEditable: true } p) { return; }
-        if (!OutfittingLedger.CanFlip(p.Item)) { Flash("This item can't be mirrored."); return; }
+        if (!OutfittingLedger.CanFlip(p.Item)) { Flash(T("notice.cantmirror")); return; }
         OutfittingActions.Edit(p, sub, flippedX: !p.FlippedX, sendNow: true);
     }
 
@@ -2139,7 +2216,7 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         if (sub == null)
         {
-            GUI.DrawString(spriteBatch, view.Center.ToVector2() - new Vector2(120, 10), "No Submarine.MainSub loaded", Color.Red, Color.Black, 4);
+            GUI.DrawString(spriteBatch, view.Center.ToVector2() - new Vector2(120, 10), T("view.nosub"), Color.Red, Color.Black, 4);
             return;
         }
 
@@ -2165,9 +2242,9 @@ internal sealed partial class OutfittingPanel : IDisposable
 
             // at the cursor only when it can't be placed there, and why (the costs are in the drawer tooltip)
             var reasons = new List<string>();
-            if (hoverProblem != PlacementProblem.None) { reasons.Add($"Can't place here: {OutfittingSpatial.ProblemText(hoverProblem)}"); }
-            if (hoverOverBudget) { reasons.Add($"Not enough {OverBudgetName(hoverCost)} budget"); }
-            if (limitReached) { reasons.Add("Limit reached on this sub"); }
+            if (hoverProblem != PlacementProblem.None) { reasons.Add(T("cursor.cantplace", ("reason", OutfittingSpatial.ProblemText(hoverProblem)))); }
+            if (hoverOverBudget) { reasons.Add(T("cursor.notenoughbudget", ("budget", OverBudgetName(hoverCost)))); }
+            if (limitReached) { reasons.Add(T("cursor.limitreached")); }
             if (reasons.Count > 0)
             {
                 GUI.DrawString(spriteBatch, PlayerInput.MousePosition + new Vector2(18, 18), string.Join("\n", reasons),
@@ -2220,15 +2297,16 @@ internal sealed partial class OutfittingPanel : IDisposable
             // live view draws wanted looks depth-sorted inside the sub (DrawWantedLooks); the texture can't, so ghost on top
             if (mode == ViewMode.Texture && p.HasWantedLook && OutfittingLedger.FindPrefab(p.Item) is { } prefab)
             {
-                DrawPrefabGhost(spriteBatch, view, prefab, local, Color.White * (p.Id == draggingId ? 0.8f : 0.6f), p.ScaleFactor, p.FlippedX);
+                DrawPrefabGhost(spriteBatch, view, prefab, local, Color.White * (p.Id == draggingId ? 0.8f : 0.6f), p.ScaleFactor, p.FlippedX,
+                    RotationRad(p));
             }
 
             // edited item: blueprint of where it is now (or its last confirmed spot) + thin outline + a line to where it will be
-            if (OldLook(p) is var (oldLocal, oldScale) && OutfittingLedger.FindPrefab(p.Item) is { } oldPrefab &&
-                LocalRectToScreen(oldLocal, oldPrefab.Size * oldPrefab.Scale * oldScale) is Rectangle from &&
+            if (OldLook(p) is var (oldLocal, oldScale, oldFlip, oldRotation) && OutfittingLedger.FindPrefab(p.Item) is { } oldPrefab &&
+                LocalRectToScreen(oldLocal, OutfittingSpatial.RotatedBounds(oldPrefab.Size * oldPrefab.Scale * oldScale, oldRotation)) is Rectangle from &&
                 LocalToScreen(local) is Vector2 to)
             {
-                DrawBlueprintGhost(spriteBatch, view, oldPrefab, oldLocal, oldScale);
+                DrawBlueprintGhost(spriteBatch, view, oldPrefab, oldLocal, oldScale, oldFlip, oldRotation);
                 DrawOutline(spriteBatch, view, from, color * 0.5f, 1);
                 if (view.Contains(from.Center) && view.Contains(to)) { GUI.DrawLine(spriteBatch, from.Center.ToVector2(), to, color * 0.6f, width: 1); }
             }
@@ -2365,7 +2443,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             bool inFront = f.ZMax < self.ZMin;
             Color color = same ? OverlapSameColor : inFront ? OverlapFrontColor : OverlapBehindColor;
             string z = MathUtils.NearlyEqual(f.ZMin, f.ZMax) ? $"Z {f.Z:0.###}" : $"Z {f.ZMin:0.###}–{f.ZMax:0.###}";
-            entries.Add((f.Z, $"{z} · {(same ? "same Z" : inFront ? "in front" : "behind")}", color, r));
+            entries.Add((f.Z, $"{z} · {(same ? T("overlap.samez") : inFront ? T("overlap.infront") : T("overlap.behind"))}", color, r));
             if (entries.Count >= MaxOverlapsShown) { break; }
         }
         // (the selected item's own Z isn't labelled here: it's in the side panel, and it would push the other labels around)
@@ -2461,11 +2539,18 @@ internal sealed partial class OutfittingPanel : IDisposable
     /// Where an edited record is "now": the live item for an installed one (edited or with a confirmed change waiting),
     /// the last confirmed spot for an edited pending placement. Null if it isn't being changed.
     /// </summary>
-    private (Vector2 Local, float ScaleFactor)? OldLook(OutfittingLedger.Placement p)
+    private (Vector2 Local, float ScaleFactor, bool FlippedX, float RotationRad)? OldLook(OutfittingLedger.Placement p)
     {
         if (p.State is not (State.ChangeDraft or State.PendingChange) || sub == null) { return null; }
-        if (p.LiveItem is { Removed: false } live) { return (live.Position, live.Scale / live.Prefab.Scale); }
-        if (p.Baseline is { } b) { return (b.SubFilePosition + sub.HiddenSubPosition, b.ScaleFactor); }
+        bool rotatable = OutfittingLedger.CanRotate(p.Item);
+        if (p.LiveItem is { Removed: false } live)
+        {
+            return (live.Position, live.Scale / live.Prefab.Scale, live.FlippedX, rotatable ? live.RotationRad : 0f);
+        }
+        if (p.Baseline is { } b)
+        {
+            return (b.SubFilePosition + sub.HiddenSubPosition, b.ScaleFactor, b.FlippedX, rotatable ? MathHelper.ToRadians(b.Rotation) : 0f);
+        }
         return null;
     }
 
@@ -2473,20 +2558,22 @@ internal sealed partial class OutfittingPanel : IDisposable
     /// The "old" position of an item being moved, drawn so it clearly isn't the current one, in the current ghost style
     /// (GhostStyles.Current).
     /// </summary>
-    private void DrawBlueprintGhost(SpriteBatch spriteBatch, Rectangle view, ItemPrefab prefab, Vector2 local, float scaleFactor)
+    private void DrawBlueprintGhost(SpriteBatch spriteBatch, Rectangle view, ItemPrefab prefab, Vector2 local, float scaleFactor,
+        bool flipX, float rotationRad)
     {
         if (LocalToScreen(local) is not Vector2 screen || !view.Contains(screen)) { return; }
         float ppu = PixelsPerUnit(local);
         if (ppu <= 0f) { return; }
-        GhostStyles.Draw(spriteBatch, GhostStyles.Current, prefab, screen, ppu, prefab.Scale * scaleFactor);
+        GhostStyles.Draw(spriteBatch, GhostStyles.Current, prefab, screen, ppu, prefab.Scale * scaleFactor, flipX, rotationRad);
     }
 
-    private void DrawPrefabGhost(SpriteBatch spriteBatch, Rectangle view, ItemPrefab prefab, Vector2 local, Color color, float scaleFactor = 1f, bool flipX = false)
+    private void DrawPrefabGhost(SpriteBatch spriteBatch, Rectangle view, ItemPrefab prefab, Vector2 local, Color color, float scaleFactor = 1f,
+        bool flipX = false, float rotationRad = 0f)
     {
         if (LocalToScreen(local) is not Vector2 screen || !view.Contains(screen)) { return; }
         float ppu = PixelsPerUnit(local);
         if (ppu <= 0f) { return; }
-        OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, prefab.Scale * scaleFactor, color, baseDepth: null, flipX);
+        OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, prefab.Scale * scaleFactor, color, baseDepth: null, flipX, rotationRad);
     }
 
     // ── other players (multiplayer, M08) ─────────────────────────────────────
@@ -2544,7 +2631,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             if (d.DraggingId != 0 && FindRecord(d.DraggingId) is { } held && LocalRectToScreen(RecordLocal(held), RecordSize(held)) is Rectangle hr)
             {
                 DrawOutline(spriteBatch, view, hr, color, 2);
-                DrawNameTag(spriteBatch, view, new Vector2(hr.X, hr.Y), $"{name} (moving)", color);
+                DrawNameTag(spriteBatch, view, new Vector2(hr.X, hr.Y), T("presence.moving", ("player", name)), color);
                 nameOnBox = true;
             }
             if (d.HasCursor && LocalToScreen(d.Cursor + hidden) is Vector2 cursor && view.Contains(cursor))
@@ -2604,68 +2691,62 @@ internal sealed partial class OutfittingPanel : IDisposable
         var panel = settingsPanel = new GUIFrame(new RectTransform(new Vector2(0.42f, 0.8f), windowFrame.RectTransform, Anchor.Center), style: "GUIFrame");
         var outer = new GUILayoutGroup(new RectTransform(new Vector2(0.92f, 0.92f), panel.RectTransform, Anchor.Center)) { RelativeSpacing = 0.015f };
 
-        new GUITextBlock(new RectTransform(new Vector2(1f, 0.06f), outer.RectTransform), "Outfitting settings", font: GUIStyle.LargeFont);
+        new GUITextBlock(new RectTransform(new Vector2(1f, 0.06f), outer.RectTransform), T("settings.title"), font: GUIStyle.LargeFont);
         var list = settingsList = new GUIListBox(new RectTransform(new Vector2(1f, 0.85f), outer.RectTransform), style: null) { Spacing = 0 };
 
         // ── View (this player) ──
-        AddHeading(list, "View", "just for you, in every campaign", Color.Gray);
+        AddHeading(list, T("settings.view"), T("settings.view.note"), Color.Gray);
         bool texture = OutfittingViewSettings.ViewMode == ViewMode.Texture;
-        AddSwitchRow(list, "Use texture view",
-            "Off (default): the live view, the sub as it is now, sharp at any zoom. On: a rendered image of the sub, like the vanilla preview window.",
+        AddSwitchRow(list, T("settings.textureview"),
+            T("settings.textureview.tooltip"),
             texture, on => { OutfittingViewSettings.SetViewMode(on ? ViewMode.Texture : ViewMode.Live); OpenSettingsPanel(); }, enabled: true, adminOnly: false);
         if (texture)
         {
-            AddDropDownRow(list, "Texture resolution",
-                "Resolution of the texture view (regenerates). 8192 may not be supported by every GPU.",
+            AddDropDownRow(list, T("settings.textureresolution"),
+                T("settings.textureresolution.tooltip"),
                 OutfittingViewSettings.TextureSizes.Select(t => t.ToString(CultureInfo.InvariantCulture)).ToArray(), OutfittingViewSettings.TextureSizeIndex,
                 OutfittingViewSettings.SetTextureSizeIndex);
         }
-        AddDropDownRow(list, "Item size", "How big the item tiles in the drawer are (the drawer itself keeps its size).",
+        AddDropDownRow(list, T("settings.itemsize"), T("settings.itemsize.tooltip"),
             SizeNames, (int)OutfittingViewSettings.DrawerSize, index => OutfittingViewSettings.SetDrawerSize((UiSize)index));
-        AddDropDownRow(list, "Change list text", "Text size of the change list entries.",
+        AddDropDownRow(list, T("settings.listtext"), T("settings.listtext.tooltip"),
             SizeNames, (int)OutfittingViewSettings.ListTextSize, index => OutfittingViewSettings.SetListTextSize((UiSize)index));
 
         // ── Campaign (admin) ──
         bool canManage = OutfittingSettings.CanManage;
-        AddHeading(list, "Campaign",
-            canManage ? "admin only, saved with the campaign" : "set by the campaign's admin, read-only",
+        AddHeading(list, T("settings.campaign"),
+            canManage ? T("settings.campaign.note") : T("settings.campaign.note.readonly"),
             canManage ? Color.Gray : Color.Orange);
-        AddSwitchRow(list, "Placement rules",
-            "On (default): restrictive items can't overlap solid items, items must be inside the sub's rooms (Placement area), and " +
-            "the budget can't be exceeded. Breaking a rule: can't place or drop there, and Apply is disabled. Off: anything goes.",
+        AddSwitchRow(list, T("settings.rules"),
+            T("settings.rules.tooltip"),
             OutfittingSettings.RulesEnabled, OutfittingSettings.SetRulesEnabled, canManage);
-        AddSwitchRow(list, "Changes on departure only",
-            "Off (default): Apply installs the changes right away. On: applied changes wait and are installed when the sub departs.",
+        AddSwitchRow(list, T("settings.departure"),
+            T("settings.departure.tooltip"),
             OutfittingSettings.ApplyOnDeparture, OutfittingSettings.SetApplyOnDeparture, canManage);
-        AddSwitchRow(list, "Only admins can apply",
-            "On (default): anyone can lay out changes, but only an admin (the host, or anyone with the Manage campaign permission) " +
-            "can press Apply / Discard. Off: anyone can. In single player you're the admin.",
+        AddSwitchRow(list, T("settings.adminonly"),
+            T("settings.adminonly.tooltip"),
             OutfittingSettings.AdminOnlyApply, OutfittingSettings.SetAdminOnlyApply, canManage);
-        AddSwitchRow(list, "Keep clear of doors",
-            "On (default): doors and hatches count as solid at their full size, so restrictive items (lockers, cabinets…) can't be " +
-            "placed over or squeezed against them. Off: only the solid list counts. Needs Placement rules on.",
+        AddSwitchRow(list, T("settings.doors"),
+            T("settings.doors.tooltip"),
             OutfittingSettings.DoorsSolid, OutfittingSettings.SetDoorsSolid, canManage);
-        AddSwitchRow(list, "Refundable installs",
-            "On (default): removing an installed item gives back part of what it cost (the two percentages below): marks to the bank, " +
-            "materials to whoever applies (or to the sub on departure if they don't fit). It's counted at Apply, against what the new " +
-            "items cost. Cancelling an applied item before it's installed always refunds it in full.",
+        AddSwitchRow(list, T("settings.refunds"),
+            T("settings.refunds.tooltip"),
             OutfittingSettings.Refunds, on => { OutfittingSettings.SetRefunds(on); OpenSettingsPanel(); }, canManage);
         if (OutfittingSettings.Refunds)
         {
-            AddPercentRow(list, "   Marks returned %", "How much of the marks paid for an item come back when it's removed (default 50 %). Rounded down.",
+            AddPercentRow(list, "   " + T("settings.refundmarks"), T("settings.refundmarks.tooltip"),
                 OutfittingSettings.RefundMarksPercent, OutfittingSettings.SetRefundMarksPercent, canManage);
-            AddPercentRow(list, "   Materials returned %", "How much of the materials paid for an item come back when it's removed (default 100 %). Rounded down.",
+            AddPercentRow(list, "   " + T("settings.refundmaterials"), T("settings.refundmaterials.tooltip"),
                 OutfittingSettings.RefundMaterialsPercent, OutfittingSettings.SetRefundMaterialsPercent, canManage);
         }
-        AddDropDownRow(list, "Placement area",
-            "Where items may be placed (a rule; \"Placement rules\" switches the rules off). \"Inside one room\" = the whole item within a single hull.",
-            new[] { "Anywhere", "Inside rooms", "Inside one room" }, (int)OutfittingSettings.HullRule,
+        AddDropDownRow(list, T("settings.area"),
+            T("settings.area.tooltip"),
+            new[] { T("settings.area.anywhere"), T("settings.area.rooms"), T("settings.area.oneroom") }, (int)OutfittingSettings.HullRule,
             index => OutfittingSettings.SetHullRule((HullRule)index)).Enabled = canManage;
 
-        const string hitboxTip = "How big other solid items count when checking overlaps, in % of their size (default 90 %, so items can be " +
-                                 "nudged a little closer). Items with their own hitbox size (e.g. valves, the reactor) use that instead.";
+        string hitboxTip = T("settings.hitbox.tooltip");
         var hitboxRow = AddRow(list);
-        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), hitboxRow.RectTransform), "Solid hitbox size %", font: GUIStyle.SmallFont) { ToolTip = hitboxTip };
+        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), hitboxRow.RectTransform), T("settings.hitbox"), font: GUIStyle.SmallFont) { ToolTip = hitboxTip, AutoScaleHorizontal = true };
         new GUINumberInput(new RectTransform(new Vector2(0.45f, 1f), hitboxRow.RectTransform), NumberType.Int)
         {
             MinValueInt = OutfittingSettings.MinHitboxSizePercent,
@@ -2680,8 +2761,8 @@ internal sealed partial class OutfittingPanel : IDisposable
         var presets = OutfittingDefinitions.Presets;
         bool custom = OutfittingSettings.BudgetPreset == OutfittingSettings.CustomPresetId;
         int presetIndex = custom ? presets.Count : Math.Max(0, presets.ToList().FindIndex(p => p.Id == OutfittingBudget.Preset.Id));
-        AddDropDownRow(list, "Budget", "How much fits on a sub: a preset, or Custom to set the numbers yourself.",
-            presets.Select(p => p.DisplayName).Append("Custom").ToArray(), presetIndex,
+        AddDropDownRow(list, T("budget"), T("settings.budget.tooltip"),
+            presets.Select(PresetName).Append(T("settings.budget.custom")).ToArray(), presetIndex,
             index =>
             {
                 if (!OutfittingSettings.CanManage) { return; }
@@ -2697,16 +2778,16 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (custom)
         {
             var b = OutfittingSettings.CustomBudget;
-            AddBudgetRow(list, "Capacity", b.Base, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { Base = v }), canManage);
-            AddBudgetRow(list, "Per tier above 1", b.PerTier, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { PerTier = v }), canManage);
-            AddBudgetRow(list, "Per upgrade level", b.PerUpgradeLevel, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { PerUpgradeLevel = v }), canManage);
+            AddBudgetRow(list, T("settings.budget.capacity"), b.Base, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { Base = v }), canManage);
+            AddBudgetRow(list, T("settings.budget.pertier"), b.PerTier, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { PerTier = v }), canManage);
+            AddBudgetRow(list, T("settings.budget.perupgrade"), b.PerUpgradeLevel, v => OutfittingSettings.SetCustomBudget(OutfittingSettings.CustomBudget with { PerUpgradeLevel = v }), canManage);
         }
         else
         {
             var p = OutfittingBudget.Preset;
-            AddBudgetSummary(list, "Capacity", p.Base);
-            AddBudgetSummary(list, "Per tier above 1", p.PerTier);
-            AddBudgetSummary(list, "Per upgrade level", p.PerUpgradeLevel);
+            AddBudgetSummary(list, T("settings.budget.capacity"), p.Base);
+            AddBudgetSummary(list, T("settings.budget.pertier"), p.PerTier);
+            AddBudgetSummary(list, T("settings.budget.perupgrade"), p.PerUpgradeLevel);
         }
 
         list.RecalculateChildren();
@@ -2715,18 +2796,18 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         // ── buttons ──
         var buttons = new GUILayoutGroup(new RectTransform(new Vector2(1f, 0.06f), outer.RectTransform), isHorizontal: true) { Stretch = true, RelativeSpacing = 0.03f };
-        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), "Reset view")
+        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), T("settings.resetview"))
         {
-            ToolTip = "Your view settings back to their defaults.",
+            ToolTip = T("settings.resetview.tooltip"),
             OnClicked = (_, _) => { OutfittingViewSettings.ResetToDefaults(); RestoreHeaderDropDowns(); OpenSettingsPanel(); return true; }
         };
-        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), "Reset campaign")
+        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), T("settings.resetcampaign"))
         {
-            ToolTip = "This campaign's settings back to their defaults.",
+            ToolTip = T("settings.resetcampaign.tooltip"),
             Enabled = canManage,
             OnClicked = (_, _) => { if (OutfittingSettings.CanManage) { OutfittingSettings.ResetByPlayer(); } OpenSettingsPanel(); return true; }
         };
-        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), "Close")
+        new GUIButton(new RectTransform(new Vector2(0.33f, 1f), buttons.RectTransform), TextManager.Get("close"))
         {
             OnClicked = (_, _) => { CloseSettingsPanel(); return true; }
         };
@@ -2735,9 +2816,16 @@ internal sealed partial class OutfittingPanel : IDisposable
     private GUIListBox? settingsList;
     private int settingsRowIndex;
 
-    private static readonly string[] SizeNames = { "Small", "Medium", "Large" };
+    private static string[] SizeNames => new[] { T("size.small"), T("size.medium"), T("size.large") };
 
-    private static int SettingsRowHeight => GUI.IntScale(34);
+    /// <summary>A budget preset's name: outfitting.preset.&lt;id&gt; if a text file has it, else its id with a capital.</summary>
+    private static string PresetName(OutfittingBudgetConfig preset)
+    {
+        string key = "preset." + preset.Id.Value.ToLowerInvariant();
+        return OutfittingText.Has(key) ? T(key) : preset.DisplayName;
+    }
+
+    private static int SettingsRowHeight => TextPx(34);
 
     /// <summary>
     /// A full-width setting row: every other one slightly darker (like a spreadsheet), content laid out left to right
@@ -2757,13 +2845,13 @@ internal sealed partial class OutfittingPanel : IDisposable
     {
         int width = list.Content.Rect.Width;
         if (list.Content.CountChildren > 0) { new GUIFrame(new RectTransform(new Point(width, GUI.IntScale(14)), list.Content.RectTransform, isFixedSize: true), style: null) { CanBeFocused = false }; }
-        int rowHeight = GUI.IntScale(34);
+        int rowHeight = TextPx(34);
         var row = new GUILayoutGroup(new RectTransform(new Point(width, rowHeight), list.Content.RectTransform, isFixedSize: true), isHorizontal: true, childAnchor: Anchor.CenterLeft)
         {
             AbsoluteSpacing = GUI.IntScale(10),
             CanBeFocused = false
         };
-        int titleWidth = (int)GUIStyle.SubHeadingFont.MeasureString(title).X + GUI.IntScale(4);
+        int titleWidth = (int)GUIStyle.SubHeadingFont.MeasureString(AsDrawn(GUIStyle.SubHeadingFont, title)).X + GUI.IntScale(4);
         new GUITextBlock(new RectTransform(new Point(titleWidth, rowHeight), row.RectTransform, isFixedSize: true), title,
             font: GUIStyle.SubHeadingFont, textAlignment: Alignment.CenterLeft) { CanBeFocused = false };
         // the note centred on the title's line, nudged down a touch so the smaller text sits on about the same baseline
@@ -2776,7 +2864,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private GUIDropDown AddDropDownRow(GUIListBox list, string label, string toolTip, string[] options, int selected, Action<int> onChanged)
     {
         var row = AddRow(list);
-        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip };
+        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip, AutoScaleHorizontal = true };
         var dropDown = new GUIDropDown(new RectTransform(new Vector2(0.45f, 1f), row.RectTransform), elementCount: options.Length) { ToolTip = toolTip };
         for (int i = 0; i < options.Length; i++) { dropDown.AddItem(options[i], i); }
         dropDown.Select(selected);
@@ -2788,7 +2876,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private void AddSwitchRow(GUIListBox list, string label, string toolTip, bool value, Action<bool> onChanged, bool enabled, bool adminOnly = true)
     {
         var row = AddRow(list);
-        new GUITextBlock(new RectTransform(new Vector2(0.8f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip };
+        new GUITextBlock(new RectTransform(new Vector2(0.8f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip, AutoScaleHorizontal = true };
         new GUIButton(new RectTransform(new Vector2(0.2f, 1f), row.RectTransform), string.Empty, style: "SwitchHorizontal")
         {
             Selected = value,
@@ -2808,7 +2896,7 @@ internal sealed partial class OutfittingPanel : IDisposable
     private void AddPercentRow(GUIListBox list, string label, string toolTip, int value, Action<int> onChanged, bool enabled)
     {
         var row = AddRow(list);
-        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip };
+        new GUITextBlock(new RectTransform(new Vector2(0.55f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont) { ToolTip = toolTip, AutoScaleHorizontal = true };
         new GUINumberInput(new RectTransform(new Vector2(0.45f, 1f), row.RectTransform), NumberType.Int)
         {
             MinValueInt = 0,
@@ -2826,7 +2914,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         var row = AddRow(list);
         new GUITextBlock(new RectTransform(new Vector2(0.45f, 1f), row.RectTransform), label, font: GUIStyle.SmallFont)
         {
-            ToolTip = $"Custom budget: {StructuralName} (left) and {AmenitiesName} (right)."
+            ToolTip = T("settings.budget.custom.tooltip", ("structural", StructuralName), ("amenities", AmenitiesName))
         };
         GUINumberInput? structural = null, amenities = null;
         structural = Input(value.Structural, StructuralName);
@@ -2929,8 +3017,10 @@ internal sealed partial class OutfittingPanel : IDisposable
         float maxWidth = GUI.IntScale(340);
 
         var rows = new List<TipRow> { new(GUIStyle.SubHeadingFont, null, new() { new(prefab.Name.Value, Color.White) }) };
-        // the catalog's own description first (outfitting.description), else the item's
-        string description = data.Description ?? prefab.Description.Value;
+        // the catalog's own description first (outfitting.description: a text tag from a Texts file, or the text itself), else the item's
+        string description = data.Description is { } own
+            ? (TextManager.Get(own).Value is { Length: > 0 } translated ? translated : own)
+            : prefab.Description.Value;
         if (details && !string.IsNullOrWhiteSpace(description))
         {
             foreach (string line in GUIStyle.SmallFont.WrapText(description, maxWidth).Split('\n'))
@@ -2941,7 +3031,7 @@ internal sealed partial class OutfittingPanel : IDisposable
 
         AddPrice(StructuralName, actual.Budget.Structural, normal.Budget.Structural, StructuralColor);
         AddPrice(AmenitiesName, actual.Budget.Amenities, normal.Budget.Amenities, AmenitiesColor);
-        AddPrice("Marks", actual.Marks, normal.Marks, GUIStyle.Yellow);
+        AddPrice(MarksName, actual.Marks, normal.Marks, GUIStyle.Yellow);
         foreach (var (material, count) in actual.Materials.Concat(normal.Materials.Where(n => actual.Materials.All(a => a.Item != n.Item)).Select(n => (n.Item, 0))))
         {
             int n = normal.Materials.FirstOrDefault(m => m.Item == material).Count;
@@ -2951,42 +3041,63 @@ internal sealed partial class OutfittingPanel : IDisposable
             if (details) { segments.Add(new(material.Name.Value, Color.LightGray)); }
             rows.Add(new TipRow(GUIStyle.Font, material.InventoryIcon ?? material.Sprite, segments));
         }
-        if (actual.IsFree && normal.IsFree) { rows.Add(new TipRow(GUIStyle.Font, null, new() { new("Free", Color.LightGray) })); }
+        if (actual.IsFree && normal.IsFree) { rows.Add(new TipRow(GUIStyle.Font, null, new() { new(T("tip.free"), Color.LightGray) })); }
         if (rulesEnabled && OutfittingLedger.LimitOf(id, sub) is int max)
         {
             int have = OutfittingLedger.CountForLimit(id, sub);
             rows.Add(new TipRow(GUIStyle.Font, null, have >= max
-                ? new() { new($"Limit reached: {have} of {max} on this sub", GUIStyle.Orange) }
-                : new() { new($"Limited: {have} of {max} on this sub", Color.LightGray) }));
+                ? new() { new(T("tip.limitreached", ("count", have), ("max", max)), GUIStyle.Orange) }
+                : new() { new(T("tip.limited", ("count", have), ("max", max)), Color.LightGray) }));
+        }
+        string? limitGroup = OutfittingLedger.LimitGroupOf(id);
+        if (rulesEnabled && limitGroup != null && OutfittingLedger.GroupLimitOf(limitGroup, sub) is int cap)
+        {
+            int have = OutfittingLedger.CountForGroup(limitGroup, sub);
+            rows.Add(new TipRow(GUIStyle.Font, null, have >= cap
+                ? new() { new(T("tip.sharedlimitreached", ("count", have), ("max", cap)), GUIStyle.Orange) }
+                : new() { new(T("tip.sharedlimit", ("count", have), ("max", cap)), Color.LightGray) }));
         }
 
         if (details)
         {
             string placement = data.Placement switch
             {
-                PlacementMode.Restrictive => "Keeps clear of solid items, inside rooms",
-                PlacementMode.Unrestrictive => "May overlap anything, inside rooms",
-                _ => "No placement rules"
+                PlacementMode.Restrictive => T("tip.restrictive"),
+                PlacementMode.Unrestrictive => T("tip.unrestrictive"),
+                _ => T("tip.free.placement")
             };
             rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(placement, Color.Gray) }));
             if (data.Scale != OutfittingScaleRange.Standard)
             {
-                string size = data.Scale.IsFixed ? $"Fixed size ({data.Scale.Min * 100:0}%)" : $"Size {data.Scale.Min * 100:0}–{data.Scale.Max * 100:0}%";
+                string size = data.Scale.IsFixed ? T("tip.size.fixed", ("size", Pct(data.Scale.Min))) : T("tip.size", ("min", Pct(data.Scale.Min)), ("max", Pct(data.Scale.Max)));
                 rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(size, Color.Gray) }));
             }
             var extras = new List<string>();
-            if (data.Colorable) { extras.Add("Colour can be picked"); }
-            if (OutfittingLinks.CanLink(prefab)) { extras.Add("Can be linked (Space + click when selected)"); }
+            if (OutfittingLedger.CanRotate(prefab.Identifier)) { extras.Add(T("tip.rotatable")); }
+            if (data.Colorable) { extras.Add(T("tip.colorable")); }
+            if (OutfittingLinks.CanLink(prefab)) { extras.Add(T("tip.linkable")); }
             foreach (string extra in extras) { rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(extra, Color.Gray) })); }
+            if (rulesEnabled && limitGroup != null && OutfittingLedger.GroupLimitOf(limitGroup, sub) != null)
+            {
+                string others = string.Join(", ", OutfittingDefinitions.LimitGroupMembers(limitGroup).Where(m => m != id)
+                    .Select(m => OutfittingLedger.FindPrefab(m)?.Name.Value ?? m.Value).Distinct().OrderBy(n => n));
+                if (others.Length > 0)
+                {
+                    foreach (string line in GUIStyle.SmallFont.WrapText(T("tip.sharedwith", ("items", others)), maxWidth).Split('\n'))
+                    {
+                        rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(line, Color.Gray) }));
+                    }
+                }
+            }
             if (actual.Marks > 0 || actual.Materials.Count > 0)
             {
-                rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new("Paid at Apply: marks from the bank, materials from you and the sub.", Color.Gray) }));
+                rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(T("tip.paidatapply"), Color.Gray) }));
             }
         }
         else
         {
             string key = GameSettings.CurrentConfig.KeyMap.KeyBindText(InputType.ShowInteractionLabels).Value;
-            rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new($"Hold [{key}] for details", Color.Gray * 0.8f) }));
+            rows.Add(new TipRow(GUIStyle.SmallFont, null, new() { new(T("tip.holdfordetails", ("key", $"[{key}]")), Color.Gray * 0.8f) }));
         }
 
         // measure
@@ -2999,7 +3110,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             float w = row.Icon != null ? iconSize + gap : 0f, h = row.Icon != null ? iconSize : 0f;
             foreach (TipSegment seg in row.Segments)
             {
-                Vector2 m = row.Font.MeasureString(seg.Text);
+                Vector2 m = row.Font.MeasureString(AsDrawn(row.Font, seg.Text));
                 w += m.X + gap;
                 h = Math.Max(h, m.Y);
             }
@@ -3039,7 +3150,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             }
             foreach (TipSegment seg in row.Segments)
             {
-                Vector2 m = row.Font.MeasureString(seg.Text);
+                Vector2 m = row.Font.MeasureString(AsDrawn(row.Font, seg.Text));
                 var pos = new Vector2(x, y + (rowHeight - m.Y) / 2f);
                 GUI.DrawString(spriteBatch, pos, seg.Text, seg.Color, font: row.Font);
                 if (seg.Strike)
@@ -3064,13 +3175,16 @@ internal sealed partial class OutfittingPanel : IDisposable
         static Color PriceColor(int a, int n) => a < n ? GUIStyle.Green : a > n ? GUIStyle.Orange : Color.White;
     }
 
+    /// <summary>A size factor as a whole percentage, for the texts ("0.8" → "80").</summary>
+    private static string Pct(float factor) => (factor * 100f).ToString("0", CultureInfo.InvariantCulture);
+
     /// <summary>A problem or work in progress with the view (draw error, texture not ready); "" when all is well.</summary>
     private string ViewStatus() =>
         mode == ViewMode.Live ? liveStatus
-        : textureStatus.StartsWith("ready", StringComparison.Ordinal) ? "" : $"Texture: {textureStatus}";
+        : textureReady ? "" : T("texture.status", ("status", textureStatus));
 
     private static string HullName(Vector2 world) =>
-        Hull.FindHull(world) is { } hull ? hull.DisplayName.Value : "(outside hulls)";
+        Hull.FindHull(world) is { } hull ? hull.DisplayName.Value : T("room.outside");
 
     public void Dispose()
     {

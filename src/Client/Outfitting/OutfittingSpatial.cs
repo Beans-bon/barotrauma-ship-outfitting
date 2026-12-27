@@ -58,21 +58,21 @@ internal static class OutfittingSpatial
 
     public static string GroupLabel(OverlapGroup g) => g switch
     {
-        OverlapGroup.Outfitting => "Outfitting items",
-        OverlapGroup.Machines => "Machines",
-        OverlapGroup.Storage => "Storage",
-        OverlapGroup.Electrical => "Electrical",
-        OverlapGroup.Decorative => "Decorative",
-        OverlapGroup.OtherItems => "Other items",
-        OverlapGroup.Walls => "Walls",
-        OverlapGroup.Background => "Background",
+        OverlapGroup.Outfitting => OutfittingText.Get("overlap.group.outfitting"),
+        OverlapGroup.Machines => OutfittingText.Get("overlap.group.machines"),
+        OverlapGroup.Storage => OutfittingText.Get("overlap.group.storage"),
+        OverlapGroup.Electrical => OutfittingText.Get("overlap.group.electrical"),
+        OverlapGroup.Decorative => OutfittingText.Get("overlap.group.decorative"),
+        OverlapGroup.OtherItems => OutfittingText.Get("overlap.group.other"),
+        OverlapGroup.Walls => OutfittingText.Get("overlap.group.walls"),
+        OverlapGroup.Background => OutfittingText.Get("overlap.group.background"),
         _ => g.ToString()
     };
 
     public static string ProblemText(PlacementProblem problem) => problem switch
     {
-        PlacementProblem.OverlapsSolid => "it would overlap a solid item",
-        PlacementProblem.OutsideHulls => OutfittingSettings.HullRule == HullRule.SingleHull ? "it must be inside a single room" : "it must be inside the sub's rooms",
+        PlacementProblem.OverlapsSolid => OutfittingText.Get("problem.overlaps"),
+        PlacementProblem.OutsideHulls => OutfittingSettings.HullRule == HullRule.SingleHull ? OutfittingText.Get("problem.oneroom") : OutfittingText.Get("problem.rooms"),
         _ => ""
     };
 
@@ -168,7 +168,7 @@ internal static class OutfittingSpatial
                 continue;
             }
             ItemRules rules = Classify(item.Prefab);
-            into.Add(Make(item.WorldPosition - sub.Position, new Vector2(item.Rect.Width, item.Rect.Height), item.SpriteDepth, item.Prefab, rules.Group, rules.Solid, null, item));
+            into.Add(Make(item.WorldPosition - sub.Position, RotatedBounds(new Vector2(item.Rect.Width, item.Rect.Height), item.RotationRad), item.SpriteDepth, item.Prefab, rules.Group, rules.Solid, null, item));
         }
 
         if (!includeStructures) { return; }
@@ -250,15 +250,25 @@ internal static class OutfittingSpatial
             e.Name.LocalName.Equals("isactiveconditional", StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Size of the box that holds a w × h rectangle turned by the given angle (rule checks stay axis-aligned).</summary>
+    public static Vector2 RotatedBounds(Vector2 size, float rotationRad)
+    {
+        if (Math.Abs(rotationRad) < 0.0001f) { return size; }
+        float c = Math.Abs(MathF.Cos(rotationRad)), s = Math.Abs(MathF.Sin(rotationRad));
+        return new Vector2(size.X * c + size.Y * s, size.X * s + size.Y * c);
+    }
+
     /// <summary>
     /// Draws a prefab's main sprite plus its unconditional decorative sprites (same placement maths as the vanilla
     /// submarine preview). <paramref name="drawPos"/> is in draw space: either screen pixels, or world units with Y flipped
     /// (x, -y) inside a camera-transformed batch. <paramref name="unitsToDraw"/> converts world units to draw units
     /// (1 in a world batch, pixels-per-unit on screen). <paramref name="baseDepth"/> = layer depth of the main sprite;
-    /// decorative sprites keep their depth relative to it, as in game.
+    /// decorative sprites keep their depth relative to it, as in game. <paramref name="rotationRad"/> = the item's rotation
+    /// (Item.RotationRad: clockwise on screen); decorative layers turn around the item's centre like vanilla's
+    /// Item.DrawDecorativeSprites.
     /// </summary>
     public static void DrawPrefabLayers(SpriteBatch spriteBatch, ItemPrefab prefab, Vector2 drawPos, float unitsToDraw,
-        float itemScale, Color color, float? baseDepth, bool flipX = false)
+        float itemScale, Color color, float? baseDepth, bool flipX = false, float rotationRad = 0f)
     {
         if (prefab.Sprite is not { } sprite) { return; }
         float scale = itemScale * unitsToDraw;
@@ -274,9 +284,10 @@ internal static class OutfittingSpatial
         {
             if (baseDepth == null && !mainDrawn && ds.Sprite.Depth < sprite.Depth) { DrawMain(); }
             float offsetState = 0f, rotationState = 0f, scaleState = 0f;
-            Vector2 offset = ds.GetOffset(ref offsetState, Vector2.Zero) * scale; // y-up offset
+            // y-up offset, turned the way vanilla does it (it passes -RotationRad, negated again when mirrored)
+            Vector2 offset = ds.GetOffset(ref offsetState, Vector2.Zero, flipX ? rotationRad : -rotationRad) * scale;
             if (flipX) { offset.X = -offset.X; }
-            float rotation = ds.GetRotation(ref rotationState, 0f);
+            float rotation = rotationRad + ds.GetRotation(ref rotationState, 0f);
             Vector2 dsScale = ds.GetScale(ref scaleState, 0f) * scale;
             float? depth = baseDepth is float d ? Math.Min(d + (ds.Sprite.Depth - sprite.Depth), 0.999f) : null;
             ds.Sprite.Draw(spriteBatch, drawPos + new Vector2(offset.X, -offset.Y), color, ds.Sprite.Origin, rotation, dsScale,
@@ -287,7 +298,7 @@ internal static class OutfittingSpatial
         void DrawMain()
         {
             mainDrawn = true;
-            sprite.Draw(spriteBatch, drawPos, color, sprite.Origin, 0f, scale, sprite.effects ^ flip, baseDepth);
+            sprite.Draw(spriteBatch, drawPos, color, sprite.Origin, rotationRad, scale, sprite.effects ^ flip, baseDepth);
         }
     }
 }

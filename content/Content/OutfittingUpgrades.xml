@@ -2,18 +2,23 @@
 <!--
   ShipOutfitting: the "Outfitting capacity" upgrade in the vanilla upgrade store. Each level raises the sub's Outfitting
   budgets by the outfitting.upgradebonus numbers of the budget preset in use (OutfittingCatalog.xml) (the plugin reads the level; the upgrade itself changes
-  nothing on any item).
+  nothing on any item). Names and description: UpgradeCategory.outfitting / UpgradeName.* / UpgradeDescription.* in
+  Texts/ (no name attributes here: the game would use those instead of the translations).
 
   The category targets the nav terminal only so the entry shows for every sub (vanilla shows a category when the sub has
   items it applies to); the upgrade has no effect on the terminal. Icon: Content/UI/OutfittingUI.png.
+
+  Levels 4 and 5 need a tier 3 sub, the way vanilla limits its upgrades by tier (MaxLevel). The game handles the rest:
+  talents that let tier 1-2 subs upgrade as tier 3 (Iron Storm) unlock them too, and a sub that can't hold a level
+  counts only up to its maximum.
 -->
 <UpgradeModules>
-  <UpgradeCategory identifier="so_outfitting" name="Outfitting" items="navterminal,shuttlenavterminal" />
+  <UpgradeCategory identifier="outfitting" items="navterminal,shuttlenavterminal" />
 
-  <UpgradeModule identifier="so_outfittingcapacity" maxlevel="5" categories="so_outfitting"
-                 name="Outfitting capacity"
-                 description="More room for outfitting: raises the sub's structural and amenities budgets.">
+  <UpgradeModule identifier="outfitting_capacity" maxlevel="5" categories="outfitting">
     <Price baseprice="1500" increaselow="+0%" increasehigh="+200%" />
+    <MaxLevel tier="1" level="3" />
+    <MaxLevel tier="2" level="3" />
     <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
   </UpgradeModule>
 </UpgradeModules>

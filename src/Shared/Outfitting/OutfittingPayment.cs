@@ -84,14 +84,15 @@ internal static class OutfittingPayment
         public bool EnoughMarks => Balance >= Marks;
         public bool CanPay => EnoughMarks && Materials.All(m => m.Enough);
 
-        /// <summary>"" if it can be paid, else a short reason ("not enough marks (need 300, have 120)").</summary>
+        /// <summary>"" if it can be paid, else a short reason ("not enough marks (need 300, have 120)"; an OutfittingText message).</summary>
         public string Problem
         {
             get
             {
-                if (Marks > 0 && !EnoughMarks) { return $"not enough marks (need {Marks}, have {Balance})"; }
-                var missing = Materials.Where(m => !m.Enough).Select(m => $"{m.Need - m.Have}× {m.Item.Name}").ToList();
-                return missing.Count > 0 ? $"missing {string.Join(", ", missing)}" : "";
+                if (Marks > 0 && !EnoughMarks) { return OutfittingText.Msg("reason.notenoughmarks", ("need", Marks), ("have", Balance)); }
+                var missing = Materials.Where(m => !m.Enough)
+                    .Select(m => OutfittingText.Msg("reason.missingitem", ("count", m.Need - m.Have), ("item", OutfittingText.Item(m.Item.Identifier)))).ToList();
+                return missing.Count > 0 ? OutfittingText.Msg("reason.missing", ("items", OutfittingText.List(missing))) : "";
             }
         }
     }
@@ -117,7 +118,7 @@ internal static class OutfittingPayment
     public static bool TryPay(Amounts pay, Character? payer, out string error)
     {
         error = BillFor(pay, new Amounts(), payer).Problem;
-        if (error.Length > 0) { error = $"Can't apply: {error}."; return false; }
+        if (error.Length > 0) { error = OutfittingText.Msg("notice.cantapply", ("reason", error)); return false; }
         if (pay.Marks > 0) { Bank?.Deduct(pay.Marks); }
         if (pay.Materials.Count > 0)
         {

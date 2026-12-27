@@ -8,9 +8,9 @@ namespace ShipOutfitting.Outfitting;
 /// <summary>
 /// The Outfitting "change list": every object the mod adds is a <see cref="Placement"/> record here, and every item it
 /// spawns carries two tags so the record and the item can always be matched:
-///   bean_placed       = "this item was added by Outfitting" (anything without it is never touched by the mod:
+///   outfitting_placed = "this item was added by Outfitting" (anything without it is never touched by the mod:
 ///                       vanilla sub items, items the sub designer placed, shelves an engineer attached by hand, ...)
-///   bean_pid:&lt;id&gt;    = which record it belongs to (internal; not shown to the player)
+///   outfitting_pid:&lt;id&gt; = which record it belongs to (internal; not shown to the player)
 /// Item tags are saved with the submarine (Item.Tags is IsPropertySaveable.Yes), the records are saved in the campaign
 /// save (PluginCampaignSave/LoadDelegate), so both survive save/load.
 ///
@@ -28,8 +28,9 @@ namespace ShipOutfitting.Outfitting;
 /// Tagged items without a record (e.g. older save) are adopted as Installed, so nothing tagged goes untracked.
 ///
 /// Each record holds the *wanted* position, layer depth, size, links (M10, see OutfittingLinks), colour (for items a
-/// catalog marks outfitting.colorable: the game's sprite colour, as in the sub editor) and mirroring (FlipX, for items
-/// the game lets you flip). For Installed / removal states they mirror the live item
+/// catalog marks outfitting.colorable: the game's sprite colour, as in the sub editor), mirroring (FlipX, for items
+/// the game lets you flip) and rotation (the game's item rotation, for items a catalog marks outfitting.rotatable).
+/// For Installed / removal states they mirror the live item
 /// (kept in sync by Reconcile); for drafts, pending placements and changes they are what will be applied.
 ///
 /// Records are per submarine (SubmarineInfo.Name). Positions are stored in sub-file coordinates
@@ -45,9 +46,9 @@ namespace ShipOutfitting.Outfitting;
 /// </summary>
 internal static class OutfittingLedger
 {
-    public const string PlacedTag = "bean_placed";
-    public const string IdTagPrefix = "bean_pid:";
-    private const string SaveElementName = "BeanOutfitting";
+    public const string PlacedTag = "outfitting_placed";
+    public const string IdTagPrefix = "outfitting_pid:";
+    private const string SaveElementName = "Outfitting";
 
     /// <summary>Size limits relative to the prefab's own scale: per item (outfitting.scale), default 0.8–1.2.</summary>
     public static OutfittingScaleRange ScaleRange(Identifier item) =>
@@ -73,6 +74,8 @@ internal static class OutfittingLedger
         public Color? SpriteColor { get; set; }
         /// <summary>Mirrored horizontally (the game's FlipX); only for items the game lets you flip.</summary>
         public bool FlippedX { get; set; }
+        /// <summary>Rotation in degrees, −180 to 180 (the game's Item.Rotation); only for rotatable items, else 0.</summary>
+        public float Rotation { get; set; }
         public State State { get; set; }
         public bool Adopted { get; set; }
         /// <summary>ChangeDraft only: the last applied version (what Discard / Revert go back to).</summary>
@@ -108,9 +111,9 @@ internal static class OutfittingLedger
 
     /// <summary>A snapshot of a record's position / depth / size / links / colour and state.</summary>
     public readonly record struct Look(Vector2 SubFilePosition, float? Depth, float ScaleFactor, State State, string Links, Color? SpriteColor = null,
-        bool FlippedX = false);
+        bool FlippedX = false, float Rotation = 0f);
 
-    private static Look Snapshot(Placement p) => new(p.SubFilePosition, p.Depth, p.ScaleFactor, p.State, p.Links, p.SpriteColor, p.FlippedX);
+    private static Look Snapshot(Placement p) => new(p.SubFilePosition, p.Depth, p.ScaleFactor, p.State, p.Links, p.SpriteColor, p.FlippedX, p.Rotation);
 
     private static bool SameLook(Placement p, Look b) =>
         Vector2.DistanceSquared(p.SubFilePosition, b.SubFilePosition) <= 0.01f &&
@@ -118,7 +121,8 @@ internal static class OutfittingLedger
         Math.Abs(p.ScaleFactor - b.ScaleFactor) <= 0.0001f &&
         p.Links == (b.Links ?? "") &&
         EffectiveColor(p) == (b.SpriteColor ?? DefaultColor(p.Item)) &&
-        p.FlippedX == b.FlippedX;
+        p.FlippedX == b.FlippedX &&
+        SameAngle(p.Rotation, b.Rotation);
 
     /// <summary>Applied changes are installed on the spot (default), unless the campaign says "changes on departure only".</summary>
     public static bool ApplyImmediately => !OutfittingSettings.ApplyOnDeparture;
@@ -174,6 +178,19 @@ internal static class OutfittingLedger
     /// <summary>Can it be mirrored? The game's canflipx on the item and on its sprite (both default true).</summary>
     public static bool CanFlip(Identifier item) => FindPrefab(item) is { CanFlipX: true, CanSpriteFlipX: true };
 
+    /// <summary>
+    /// Can players rotate it? Only if a catalog marks it outfitting.rotatable (default false: meant for decorations), and
+    /// the game would let you rotate it in the sub editor: its allowrotatingineditor (default true) and no physics body.
+    /// </summary>
+    public static bool CanRotate(Identifier item) =>
+        FindPrefab(item) is { AllowRotatingInEditor: true } prefab && OutfittingDefinitions.Get(prefab).Rotatable &&
+        !prefab.ConfigElement.Elements().Any(e => e.Name.LocalName.Equals("Body", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Degrees wrapped to −180..180, as the game keeps item rotation.</summary>
+    public static float WrapDegrees(float degrees) => MathHelper.ToDegrees(MathUtils.WrapAnglePi(MathHelper.ToRadians(degrees)));
+
+    private static bool SameAngle(float a, float b) => Math.Abs(WrapDegrees(a - b)) <= 0.001f;
+
     public static bool IsTracked(Item item) => item.HasTag(PlacedTag.ToIdentifier());
 
     public static int? GetPlacementId(Item item)
@@ -216,10 +233,11 @@ internal static class OutfittingLedger
     /// Drafts just change. An applied record (Pending, Installed, PendingChange) becomes a ChangeDraft and remembers its
     /// applied version as Baseline; the sub itself is only changed once applied. If the edits end up matching the baseline
     /// again, the record goes back to its applied state. Values that don't actually change are ignored, so a click without
-    /// moving changes nothing. Colour only for colourable items, mirroring only for items the game lets you flip.
+    /// moving changes nothing. Colour only for colourable items, mirroring only for items the game lets you flip, rotation
+    /// only for rotatable items. Mirroring a rotated item turns its rotation the other way, as the game's FlipX does.
     /// </summary>
     public static void Edit(Placement p, Submarine sub, Vector2? localPosition = null, float? depth = null, float? scaleFactor = null,
-        Color? color = null, bool? flippedX = null)
+        Color? color = null, bool? flippedX = null, float? rotation = null)
     {
         if (!p.IsEditable) { return; }
         Look before = Snapshot(p);
@@ -240,7 +258,13 @@ internal static class OutfittingLedger
             if (Math.Abs(s - p.ScaleFactor) > 0.0001f) { p.ScaleFactor = s; changed = true; }
         }
         if (color is Color c && IsColorable(p.Item) && c != EffectiveColor(p)) { p.SpriteColor = c; changed = true; }
-        if (flippedX is bool f && f != p.FlippedX && CanFlip(p.Item)) { p.FlippedX = f; changed = true; }
+        if (flippedX is bool f && f != p.FlippedX && CanFlip(p.Item))
+        {
+            p.FlippedX = f;
+            if (CanRotate(p.Item)) { p.Rotation = WrapDegrees(-p.Rotation); }
+            changed = true;
+        }
+        if (rotation is float r && CanRotate(p.Item) && !SameAngle(r, p.Rotation)) { p.Rotation = WrapDegrees(r); changed = true; }
         if (!changed) { return; }
         Changed(p, before);
     }
@@ -260,12 +284,12 @@ internal static class OutfittingLedger
 
     // ── links (M10, see OutfittingLinks) ──────────────────────────────────────
 
-    /// <summary>Why this record can't link to / unlink from that target right now ("" = it can).</summary>
+    /// <summary>Why this record can't link to / unlink from that target right now ("" = it can; an OutfittingText message).</summary>
     public static string LinkProblem(Placement p, string targetKey, Submarine sub)
     {
-        if (OutfittingLinks.TargetsFor(p, sub).FirstOrDefault(t => t.Key == targetKey) is not { Key: not null } target) { return "it can't be linked to that"; }
+        if (OutfittingLinks.TargetsFor(p, sub).FirstOrDefault(t => t.Key == targetKey) is not { Key: not null } target) { return OutfittingText.Msg("reason.cantlinkthat"); }
         Placement owner = LinkOwner(p, target);
-        return owner.IsEditable ? "" : $"{DisplayName(owner)} can't be changed right now";
+        return owner.IsEditable ? "" : OutfittingText.Msg("reason.cantchangenow", ("item", OutfittingText.Item(owner.Item)));
     }
 
     /// <summary>Which record stores a link: the higher id when both ends are placed, else the placed one.</summary>
@@ -325,7 +349,7 @@ internal static class OutfittingLedger
     public static void ResetLook(Placement p, Submarine sub)
     {
         if (!p.IsEditable) { return; }
-        Edit(p, sub, depth: DefaultDepth(p.Item), scaleFactor: DefaultScale(p.Item), color: DefaultColor(p.Item));
+        Edit(p, sub, depth: DefaultDepth(p.Item), scaleFactor: DefaultScale(p.Item), color: DefaultColor(p.Item), rotation: 0f);
         if (p.State == State.Draft) { p.Depth = null; p.SpriteColor = null; }
     }
 
@@ -336,11 +360,12 @@ internal static class OutfittingLedger
         return range.Clamp(range.Default);
     }
 
-    /// <summary>Layer depth, size and colour are the item's defaults (nothing for Reset to do; mirroring isn't reset).</summary>
+    /// <summary>Layer depth, size, colour and rotation are the item's defaults (nothing for Reset to do; mirroring isn't reset).</summary>
     public static bool HasDefaultLook(Placement p) =>
         Math.Abs(EffectiveDepth(p) - DefaultDepth(p.Item)) <= 0.00001f &&
         Math.Abs(p.ScaleFactor - DefaultScale(p.Item)) <= 0.0001f &&
-        EffectiveColor(p) == DefaultColor(p.Item);
+        EffectiveColor(p) == DefaultColor(p.Item) &&
+        SameAngle(p.Rotation, 0f);
 
     /// <summary>
     /// ChangeDraft → its last applied version (Pending, Installed or PendingChange). PendingChange → Installed (drops an
@@ -356,6 +381,7 @@ internal static class OutfittingLedger
             p.Links = b.Links ?? "";
             p.SpriteColor = b.SpriteColor;
             p.FlippedX = b.FlippedX;
+            p.Rotation = b.Rotation;
             p.State = b.State;
             p.Baseline = null;
         }
@@ -389,13 +415,13 @@ internal static class OutfittingLedger
         Version++;
     }
 
-    /// <summary>Why a removal can't be cancelled ("" = it can): its refund was already used, or keeping it would break the item's limit.</summary>
+    /// <summary>Why a removal can't be cancelled ("" = it can; an OutfittingText message): its refund was already used, or keeping it would break the item's limit.</summary>
     public static string CancelRemovalProblem(Placement p, Submarine sub)
     {
-        if (p.RefundSettled) { return "its refund was already counted at Apply"; }
+        if (p.RefundSettled) { return OutfittingText.Msg("reason.refundcounted"); }
         if (OutfittingSettings.RulesEnabled && LimitOf(p.Item, sub) is int max && CountForLimit(p.Item, sub) >= max)
         {
-            return $"the limit for {DisplayName(p)} on this sub is reached ({max})";
+            return OutfittingText.Msg("reason.limitreachedfor", ("item", OutfittingText.Item(p.Item)), ("max", max));
         }
         return "";
     }
@@ -415,20 +441,70 @@ internal static class OutfittingLedger
     public static int? LimitOf(Identifier item, Submarine sub) =>
         FindPrefab(item) is { } prefab ? OutfittingDefinitions.Get(prefab).Limits.For(OutfittingBudget.ClassOf(sub)) : null;
 
-    /// <summary>The Outfitting-placed ones that count against the limit: everything except removals and missing items.</summary>
+    /// <summary>Does this record count against limits? Everything except removals and missing items.</summary>
+    private static bool CountsForLimit(Placement p) => p.State is not (State.RemovalDraft or State.PendingRemoval or State.Missing);
+
+    /// <summary>The Outfitting-placed ones of this item that count against its limit.</summary>
     public static int CountForLimit(Identifier item, Submarine sub) =>
-        ForSub(sub).Count(p => p.Item == item && p.State is not (State.RemovalDraft or State.PendingRemoval or State.Missing));
+        ForSub(sub).Count(p => p.Item == item && CountsForLimit(p));
 
-    /// <summary>No more of this item can be laid out on this sub (only while the placement rules are on).</summary>
-    public static bool LimitReached(Identifier item, Submarine sub) =>
-        OutfittingSettings.RulesEnabled && LimitOf(item, sub) is int max && CountForLimit(item, sub) >= max;
+    // ── limit groups (outfitting.limitgroup, user request 2026-12-27) ────────────────────────────────────────────
+    // Items in the same group count together. The group allows as many as the highest limit any of its items has on
+    // this sub; each item also keeps its own limit (e.g. large shelf 1, small shelf 3: up to 3 in all, at most 1 large).
+    // An item in a group without a limit of its own is held by the group's.
 
-    /// <summary>An item the layout has more of than its limit allows (null = none).</summary>
-    public static (Identifier Item, int Count, int Max)? OverLimit(Submarine sub)
+    /// <summary>The item's limit group, if it has one.</summary>
+    public static string? LimitGroupOf(Identifier item) =>
+        FindPrefab(item) is { } prefab ? OutfittingDefinitions.Get(prefab).LimitGroup : null;
+
+    /// <summary>How many a limit group allows on this sub: the highest limit among its items (null = none of them has one).</summary>
+    public static int? GroupLimitOf(string group, Submarine sub)
     {
-        foreach (var group in ForSub(sub).GroupBy(p => p.Item))
+        int? cap = null;
+        foreach (Identifier member in OutfittingDefinitions.LimitGroupMembers(group))
         {
-            if (LimitOf(group.Key, sub) is int max && CountForLimit(group.Key, sub) is int count && count > max) { return (group.Key, count, max); }
+            if (LimitOf(member, sub) is int limit) { cap = Math.Max(cap ?? 0, limit); }
+        }
+        return cap;
+    }
+
+    /// <summary>The Outfitting-placed items of a limit group on this sub that count against its limit.</summary>
+    public static int CountForGroup(string group, Submarine sub)
+    {
+        var members = OutfittingDefinitions.LimitGroupMembers(group);
+        return ForSub(sub).Count(p => members.Contains(p.Item) && CountsForLimit(p));
+    }
+
+    /// <summary>Does anything limit this item on this sub (its own limit, or its group's)?</summary>
+    public static bool IsLimited(Identifier item, Submarine sub) =>
+        LimitOf(item, sub) != null || (LimitGroupOf(item) is { } group && GroupLimitOf(group, sub) != null);
+
+    /// <summary>No more of this item can be laid out on this sub: its own limit or its group's is reached (only while the placement rules are on).</summary>
+    public static bool LimitReached(Identifier item, Submarine sub)
+    {
+        if (!OutfittingSettings.RulesEnabled) { return false; }
+        if (LimitOf(item, sub) is int max && CountForLimit(item, sub) >= max) { return true; }
+        return LimitGroupOf(item) is { } group && GroupLimitOf(group, sub) is int cap && CountForGroup(group, sub) >= cap;
+    }
+
+    /// <summary>What the layout has more of than allowed (null = nothing): an item over its own limit, or a limit group over its shared one.</summary>
+    public static (string What, int Count, int Max)? OverLimit(Submarine sub)
+    {
+        foreach (var byItem in ForSub(sub).GroupBy(p => p.Item))
+        {
+            if (LimitOf(byItem.Key, sub) is int max && CountForLimit(byItem.Key, sub) is int count && count > max)
+            {
+                return (OutfittingText.Item(byItem.Key), count, max);
+            }
+        }
+        foreach (string group in ForSub(sub).Select(p => LimitGroupOf(p.Item)).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (GroupLimitOf(group, sub) is int cap && CountForGroup(group, sub) is int count && count > cap)
+            {
+                var members = OutfittingDefinitions.LimitGroupMembers(group);
+                var items = ForSub(sub).Where(p => members.Contains(p.Item) && CountsForLimit(p)).Select(p => p.Item).Distinct();
+                return (OutfittingText.List(items.Select(OutfittingText.Item)), count, cap);
+            }
         }
         return null;
     }
@@ -511,12 +587,12 @@ internal static class OutfittingLedger
         error = "";
         if (OutfittingSettings.RulesEnabled && OutfittingBudget.Calculate(sub).Blocked)
         {
-            error = "The layout goes over the budget.";
+            error = OutfittingText.Msg("notice.overbudget");
             return false;
         }
         if (OutfittingSettings.RulesEnabled && OverLimit(sub) is { } over)
         {
-            error = $"Too many {FindPrefab(over.Item)?.Name.Value ?? over.Item.Value} ({over.Count}): the limit on this sub is {over.Max}.";
+            error = OutfittingText.Msg("notice.toomany", ("items", over.What), ("count", over.Count), ("max", over.Max));
             return false;
         }
         // 2. payment: the new items' prices minus what the removals give back; nothing changes if it can't be paid
@@ -645,6 +721,7 @@ internal static class OutfittingLedger
         if (Math.Abs(factor - p.ScaleFactor) > 0.0001f) { p.ScaleFactor = factor; changed = true; }
         if (IsColorable(p.Item) && EffectiveColor(p) != item.SpriteColor) { p.SpriteColor = item.SpriteColor; changed = true; }
         if (item.FlippedX != p.FlippedX) { p.FlippedX = item.FlippedX; changed = true; }
+        if (CanRotate(p.Item) && !SameAngle(item.Rotation, p.Rotation)) { p.Rotation = item.Rotation; changed = true; }
         return changed;
     }
 
@@ -720,10 +797,18 @@ internal static class OutfittingLedger
     /// Gives the item the record's size, layer depth and position. Size first: scaling keeps the item's top-left corner,
     /// so the item is moved to the wanted centre afterwards. Also used by multiplayer clients to match the server.
     /// </summary>
-    public static void ApplyLook(Item item, Vector2 subFilePosition, float? depth, float scaleFactor, Color? color, bool flippedX, Submarine sub)
+    public static void ApplyLook(Item item, Vector2 subFilePosition, float? depth, float scaleFactor, Color? color, bool flippedX, float rotation, Submarine sub)
     {
-        // mirrored in place (not across the sub), only items the game lets you flip
+        // mirrored in place (not across the sub), only items the game lets you flip (the game turns the rotation the other way)
         if (item.FlippedX != flippedX && CanFlip(item.Prefab.Identifier)) { item.FlipX(relativeToSub: false); }
+        // rotated after mirroring, so the record's rotation is what the item ends up with; contents and lights follow,
+        // as the sub editor does it
+        if (CanRotate(item.Prefab.Identifier) && item.body == null && !SameAngle(item.Rotation, rotation))
+        {
+            item.Rotation = rotation;
+            item.SetContainedItemPositions();
+            foreach (var light in item.GetComponents<Barotrauma.Items.Components.LightComponent>()) { light.SetLightSourceTransform(); }
+        }
         // colour only for colourable items (anything else keeps whatever the game gave it)
         if (IsColorable(item.Prefab.Identifier) && (color ?? item.Prefab.SpriteColor) is var c && item.SpriteColor != c) { item.SpriteColor = c; }
         float scale = item.Prefab.Scale * scaleFactor;
@@ -734,7 +819,7 @@ internal static class OutfittingLedger
         item.FindHull();
     }
 
-    private static void ApplyLook(Item item, Placement p, Submarine sub) => ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, sub);
+    private static void ApplyLook(Item item, Placement p, Submarine sub) => ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, p.Rotation, sub);
 
     private static void Install(Placement p, Submarine sub)
     {
@@ -827,6 +912,7 @@ internal static class OutfittingLedger
                     p.ScaleFactor = mine.ScaleFactor;
                     p.SpriteColor = mine.SpriteColor;
                     p.FlippedX = mine.FlippedX;
+                    p.Rotation = mine.Rotation;
                     p.State = mine.State;
                     // links come from the server (they're requests, never local edits)
                     p.Baseline = mine.Baseline is Look mb ? mb with { Links = p.Baseline?.Links ?? p.Links } : null;
@@ -874,6 +960,7 @@ internal static class OutfittingLedger
                 Links = e.GetAttributeString("links", ""),
                 SpriteColor = e.Attribute("color") != null ? e.GetAttributeColor("color", Color.White) : null,
                 FlippedX = e.GetAttributeBool("flippedx", false),
+                Rotation = e.GetAttributeFloat("rotation", 0f),
                 State = state,
                 Adopted = e.GetAttributeBool("adopted", false),
                 Baseline = LoadBaseline(e),
@@ -892,7 +979,8 @@ internal static class OutfittingLedger
         return new Look(e.GetAttributeVector2("basepos", Vector2.Zero), float.IsNaN(depth) ? null : depth, e.GetAttributeFloat("basescale", 1f), state,
             e.GetAttributeString("baselinks", ""),
             e.Attribute("basecolor") != null ? e.GetAttributeColor("basecolor", Color.White) : null,
-            e.GetAttributeBool("baseflippedx", false));
+            e.GetAttributeBool("baseflippedx", false),
+            e.GetAttributeFloat("baserotation", 0f));
     }
 
     public static void OnCampaignSave(CampaignMode mode, XElement campaignElement)
@@ -922,11 +1010,13 @@ internal static class OutfittingLedger
                 if (!string.IsNullOrEmpty(b.Links)) { e.Add(new XAttribute("baselinks", b.Links)); }
                 if (b.SpriteColor is Color bc) { e.Add(new XAttribute("basecolor", bc.ToStringHex())); }
                 if (b.FlippedX) { e.Add(new XAttribute("baseflippedx", true)); }
+                if (b.Rotation != 0f) { e.Add(new XAttribute("baserotation", b.Rotation.ToString("G", CultureInfo.InvariantCulture))); }
                 if (b.Depth is float bd) { e.Add(new XAttribute("basedepth", bd.ToString("G", CultureInfo.InvariantCulture))); }
             }
             if (p.Links.Length > 0) { e.Add(new XAttribute("links", p.Links)); }
             if (p.SpriteColor is Color color) { e.Add(new XAttribute("color", color.ToStringHex())); }
             if (p.FlippedX) { e.Add(new XAttribute("flippedx", true)); }
+            if (p.Rotation != 0f) { e.Add(new XAttribute("rotation", p.Rotation.ToString("G", CultureInfo.InvariantCulture))); }
             if (p.Depth is float depth) { e.Add(new XAttribute("depth", depth.ToString("G", CultureInfo.InvariantCulture))); }
             if (p.PaidMarks > 0) { e.Add(new XAttribute("paidmarks", p.PaidMarks)); }
             if (p.PaidMaterials.Count > 0) { e.Add(new XAttribute("paidmaterials", OutfittingPayment.FormatItemList(p.PaidMaterials))); }

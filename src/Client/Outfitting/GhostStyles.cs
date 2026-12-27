@@ -29,17 +29,18 @@ internal static class GhostStyles
     /// (Deferred), which is restarted afterwards when a shader is used. "Outline only" draws nothing here (the caller
     /// draws the outline).
     /// </summary>
-    public static void Draw(SpriteBatch spriteBatch, Style style, ItemPrefab prefab, Vector2 screen, float ppu, float itemScale)
+    public static void Draw(SpriteBatch spriteBatch, Style style, ItemPrefab prefab, Vector2 screen, float ppu, float itemScale,
+        bool flipX = false, float rotationRad = 0f)
     {
         switch (style)
         {
             case Style.Outline:
                 return;
             case Style.FadedSprite:
-                OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Color.White * 0.18f, baseDepth: null);
+                OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Color.White * 0.18f, baseDepth: null, flipX, rotationRad);
                 return;
             case Style.FadedBlue:
-                OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Blue * 0.22f, baseDepth: null);
+                OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Blue * 0.22f, baseDepth: null, flipX, rotationRad);
                 return;
         }
 
@@ -51,7 +52,7 @@ internal static class GhostStyles
         if (effect == null || prefab.Sprite?.Texture is not { } tex)
         {
             // shader not available: fall back to a faint copy
-            OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Blue * 0.22f, baseDepth: null);
+            OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, Blue * 0.22f, baseDepth: null, flipX, rotationRad);
             return;
         }
 
@@ -85,7 +86,7 @@ internal static class GhostStyles
             }
             effect.CurrentTechnique?.Passes[0].Apply();
             spriteBatch.Begin(SpriteSortMode.Deferred, blend, GUI.SamplerState, effect: effect, rasterizerState: GameMain.ScissorTestEnable);
-            OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, color, baseDepth: null);
+            OutfittingSpatial.DrawPrefabLayers(spriteBatch, prefab, screen, ppu, itemScale, color, baseDepth: null, flipX, rotationRad);
             spriteBatch.End();
         }
         finally

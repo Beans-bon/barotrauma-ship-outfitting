@@ -79,7 +79,9 @@ public readonly record struct OutfittingRecordData(
     bool BaseHasColor,
     uint BaseColor,
     bool FlippedX,
-    bool BaseFlippedX) : INetSerializableStruct;
+    bool BaseFlippedX,
+    float Rotation,
+    float BaseRotation) : INetSerializableStruct;
 
 [NetworkSerialize]
 public readonly record struct OutfittingSyncData(
@@ -104,7 +106,9 @@ public readonly record struct OutfittingRequestData(
     bool HasColor,
     uint Color,
     bool HasFlip,
-    bool FlippedX) : INetSerializableStruct;
+    bool FlippedX,
+    bool HasRotation,
+    float Rotation) : INetSerializableStruct;
 
 /// <summary>Positions in sub-file coordinates. Placing empty = not placing; DraggingId 0 = not dragging.</summary>
 [NetworkSerialize]
@@ -159,7 +163,7 @@ internal static class OutfittingNet
 #elif CLIENT
         Network.RegisterHandler<OutfittingNetHeader, OutfittingSyncData>(OutfittingNetHeader.Sync, OnSync);
         Network.RegisterHandler<OutfittingNetHeader, OutfittingPresenceRelayData>(OutfittingNetHeader.PresenceRelay, OutfittingPresence.Receive);
-        Network.RegisterHandler<OutfittingNetHeader, OutfittingNoticeData>(OutfittingNetHeader.Notice, n => OutfittingUI.ShowNotice(n.Text));
+        Network.RegisterHandler<OutfittingNetHeader, OutfittingNoticeData>(OutfittingNetHeader.Notice, n => OutfittingUI.ShowNotice(OutfittingText.Show(n.Text)));
         OutfittingSettings.LocalChange += () =>
         {
             if (OutfittingLedger.IsMirror && OutfittingSettings.CanManage) { Send(OutfittingOp.SetSettings, settings: OutfittingSettings.ToData()); }
@@ -178,7 +182,7 @@ internal static class OutfittingNet
             p.LiveItem is { Removed: false } item ? item.ID : (ushort)0, p.Queued, p.LastEditor, p.CreatorId, p.Nonce, p.PaidMarks,
             OutfittingPayment.FormatItemList(p.PaidMaterials), p.RefundSettled, p.Links, b?.Links ?? "",
             p.SpriteColor.HasValue, p.SpriteColor?.PackedValue ?? 0u, b?.SpriteColor.HasValue ?? false, b?.SpriteColor?.PackedValue ?? 0u,
-            p.FlippedX, b?.FlippedX ?? false);
+            p.FlippedX, b?.FlippedX ?? false, p.Rotation, b?.Rotation ?? 0f);
     }
 
     private static OutfittingLedger.Placement FromData(OutfittingRecordData d) => new()
@@ -193,7 +197,7 @@ internal static class OutfittingNet
         Adopted = d.Adopted,
         Baseline = d.HasBaseline
             ? new OutfittingLedger.Look(d.BasePosition, d.BaseHasDepth ? d.BaseDepth : null, d.BaseScale, (OutfittingLedger.State)d.BaseState, d.BaseLinks ?? "",
-                d.BaseHasColor ? new Color { PackedValue = d.BaseColor } : null, d.BaseFlippedX)
+                d.BaseHasColor ? new Color { PackedValue = d.BaseColor } : null, d.BaseFlippedX, d.BaseRotation)
             : null,
         ItemId = d.ItemId,
         LiveItem = d.ItemId != 0 ? Entity.FindEntityByID(d.ItemId) as Item : null,
@@ -206,7 +210,8 @@ internal static class OutfittingNet
         RefundSettled = d.RefundSettled,
         Links = d.Links ?? "",
         SpriteColor = d.HasColor ? new Color { PackedValue = d.Color } : null,
-        FlippedX = d.FlippedX
+        FlippedX = d.FlippedX,
+        Rotation = d.Rotation
     };
 
     public static OutfittingSyncData BuildSync() =>
@@ -274,7 +279,7 @@ internal static class OutfittingNet
                 if (local is not Vector2 at || !OutfittingLedger.Placeables.Contains(r.Item)) { return; }
                 if (OutfittingLedger.LimitReached(r.Item, sub))
                 {
-                    Notice(client, $"Limit reached: no more {OutfittingLedger.FindPrefab(r.Item)?.Name.Value ?? r.Item.Value} on this sub.");
+                    Notice(client, OutfittingText.Msg("notice.limitreached", ("item", OutfittingText.Item(r.Item))));
                     return;
                 }
                 var added = OutfittingLedger.AddDraft(r.Item, at, sub, r.HasScale ? r.Scale : null);
@@ -283,43 +288,43 @@ internal static class OutfittingNet
                 break;
             case OutfittingOp.Edit when p != null:
                 OutfittingLedger.Edit(p, sub, local, r.HasDepth ? r.Depth : null, r.HasScale ? r.Scale : null,
-                    r.HasColor ? new Color { PackedValue = r.Color } : null, r.HasFlip ? r.FlippedX : null);
+                    r.HasColor ? new Color { PackedValue = r.Color } : null, r.HasFlip ? r.FlippedX : null, r.HasRotation ? r.Rotation : null);
                 break;
             case OutfittingOp.ResetLook when p != null:
                 OutfittingLedger.ResetLook(p, sub);
                 break;
             case OutfittingOp.ToggleLink when p != null:
-                if (OutfittingLedger.LinkProblem(p, r.Key ?? "", sub) is { Length: > 0 } linkProblem) { Notice(client, $"Can't link: {linkProblem}."); return; }
+                if (OutfittingLedger.LinkProblem(p, r.Key ?? "", sub) is { Length: > 0 } linkProblem) { Notice(client, OutfittingText.Msg("notice.cantlink", ("reason", linkProblem))); return; }
                 OutfittingLedger.ToggleLink(p, r.Key ?? "", sub);
                 break;
             case OutfittingOp.Discard when p != null:
                 // a draft is anyone's; a pending placement (paid) or a missing item needs the right to apply
-                if (p.State != OutfittingLedger.State.Draft && !canApply) { Notice(client, "Only an admin can cancel applied changes."); return; }
+                if (p.State != OutfittingLedger.State.Draft && !canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.cancel")); return; }
                 OutfittingLedger.Discard(p, client.Character);
                 break;
             case OutfittingOp.MarkForRemoval when p != null:
-                if (p.State == OutfittingLedger.State.PendingChange && !canApply) { Notice(client, "Only an admin can undo applied changes."); return; }
+                if (p.State == OutfittingLedger.State.PendingChange && !canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.undo")); return; }
                 OutfittingLedger.MarkForRemoval(p, sub);
                 break;
             case OutfittingOp.CancelRemoval when p != null:
-                if (p.State == OutfittingLedger.State.PendingRemoval && !canApply) { Notice(client, "Only an admin can undo applied changes."); return; }
-                if (OutfittingLedger.CancelRemovalProblem(p, sub) is { Length: > 0 } why) { Notice(client, $"Can't keep it: {why}."); return; }
+                if (p.State == OutfittingLedger.State.PendingRemoval && !canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.undo")); return; }
+                if (OutfittingLedger.CancelRemovalProblem(p, sub) is { Length: > 0 } why) { Notice(client, OutfittingText.Msg("notice.cantkeep", ("reason", why))); return; }
                 OutfittingLedger.CancelRemoval(p, sub);
                 break;
             case OutfittingOp.Revert when p != null:
-                if (p.State == OutfittingLedger.State.PendingChange && !canApply) { Notice(client, "Only an admin can undo applied changes."); return; }
+                if (p.State == OutfittingLedger.State.PendingChange && !canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.undo")); return; }
                 OutfittingLedger.RevertChanges(p, sub);
                 break;
             case OutfittingOp.Apply:
-                if (!canApply) { Notice(client, "Only an admin can apply changes in this campaign."); return; }
+                if (!canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.apply")); return; }
                 if (!OutfittingLedger.ApplyLayout(sub, client.Character, out string error)) { Notice(client, error); }
                 break;
             case OutfittingOp.DiscardAll:
-                if (!canApply) { Notice(client, "Only an admin can discard the layout in this campaign."); return; }
+                if (!canApply) { Notice(client, OutfittingText.Msg("notice.adminonly.discard")); return; }
                 OutfittingLedger.DiscardDrafts(sub);
                 break;
             case OutfittingOp.SetSettings:
-                if (!OutfittingSettings.CanManageAs(client)) { Notice(client, "Only an admin can change the campaign settings."); return; }
+                if (!OutfittingSettings.CanManageAs(client)) { Notice(client, OutfittingText.Msg("notice.adminonly.settings")); return; }
                 OutfittingSettings.FromData(r.Settings);
                 break;
         }
@@ -342,12 +347,13 @@ internal static class OutfittingNet
     // ── client ────────────────────────────────────────────────────────────────
 
     public static void Send(OutfittingOp op, int recordId = 0, Identifier item = default, Vector2? position = null, float? depth = null,
-        float? scale = null, int nonce = 0, OutfittingSettingsData settings = default, string key = "", Color? color = null, bool? flippedX = null)
+        float? scale = null, int nonce = 0, OutfittingSettingsData settings = default, string key = "", Color? color = null, bool? flippedX = null,
+        float? rotation = null)
     {
         if (!OutfittingLedger.IsMirror) { return; }
         Network.Send(OutfittingNetHeader.Request, new OutfittingRequestData(op, nonce, recordId, item,
             position.HasValue, position ?? Vector2.Zero, depth.HasValue, depth ?? 0f, scale.HasValue, scale ?? 1f, settings, key,
-            color.HasValue, color?.PackedValue ?? 0u, flippedX.HasValue, flippedX ?? false));
+            color.HasValue, color?.PackedValue ?? 0u, flippedX.HasValue, flippedX ?? false, rotation.HasValue, rotation ?? 0f));
     }
 
     public static void SendPresence(OutfittingPresenceData data)
@@ -393,7 +399,7 @@ internal static class OutfittingNet
         }
     }
 
-    /// <summary>Installed items get the look the server has (position, layer depth, size, colour, mirroring) and the links (M10).</summary>
+    /// <summary>Installed items get the look the server has (position, layer depth, size, colour, mirroring, rotation) and the links (M10).</summary>
     private static void EnforceLooks()
     {
         if (Submarine.MainSub is not { Info: not null } sub) { return; }
@@ -402,11 +408,11 @@ internal static class OutfittingNet
             if (p.LiveItem is not { Removed: false } item || OutfittingActions.KeepLocalLook(p.Id)) { continue; }
             if (p.State is OutfittingLedger.State.Installed or OutfittingLedger.State.RemovalDraft or OutfittingLedger.State.PendingRemoval)
             {
-                OutfittingLedger.ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, sub);
+                OutfittingLedger.ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, p.Rotation, sub);
             }
             else if (p.Baseline is { } b && p.State is OutfittingLedger.State.ChangeDraft or OutfittingLedger.State.PendingChange)
             {
-                OutfittingLedger.ApplyLook(item, b.SubFilePosition, b.Depth, b.ScaleFactor, b.SpriteColor, b.FlippedX, sub);
+                OutfittingLedger.ApplyLook(item, b.SubFilePosition, b.Depth, b.ScaleFactor, b.SpriteColor, b.FlippedX, b.Rotation, sub);
             }
         }
         OutfittingLinks.SyncLive(sub);

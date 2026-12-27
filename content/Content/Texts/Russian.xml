@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Russian" nowhitespace="false" translatedname="Русский">
+  <!--
+    Machine-made draft translation of English.xml (same tags and [placeholders]). Corrections from native speakers are
+    welcome: open an issue or pull request on the mod's GitHub page.
+  -->
+
+  <!-- the Outfitting window -->
+  <outfitting.reason.cantlinkthat>это нельзя с ним связать</outfitting.reason.cantlinkthat>
+  <outfitting.reason.cantchangenow>[item] сейчас нельзя изменить</outfitting.reason.cantchangenow>
+  <outfitting.reason.refundcounted>возврат за него уже учтён при применении</outfitting.reason.refundcounted>
+  <outfitting.reason.limitreachedfor>лимит для «[item]» на этой подлодке исчерпан ([max])</outfitting.reason.limitreachedfor>
+  <outfitting.reason.notenoughmarks>не хватает кредитов (нужно [need], есть [have])</outfitting.reason.notenoughmarks>
+  <outfitting.reason.missingitem>[count]× [item]</outfitting.reason.missingitem>
+  <outfitting.reason.missing>не хватает: [items]</outfitting.reason.missing>
+  <outfitting.notice.overbudget>Планировка превышает бюджет.</outfitting.notice.overbudget>
+  <outfitting.notice.toomany>Слишком много: [items] ([count]). Лимит на этой подлодке: [max].</outfitting.notice.toomany>
+  <outfitting.notice.cantapply>Нельзя применить: [reason].</outfitting.notice.cantapply>
+  <outfitting.notice.limitreached>Лимит исчерпан: больше «[item]» на этой подлодке нельзя.</outfitting.notice.limitreached>
+  <outfitting.notice.cantlink>Нельзя связать: [reason].</outfitting.notice.cantlink>
+  <outfitting.notice.cantkeep>Нельзя оставить: [reason].</outfitting.notice.cantkeep>
+  <outfitting.notice.adminonly.cancel>Отменять применённые изменения может только администратор.</outfitting.notice.adminonly.cancel>
+  <outfitting.notice.adminonly.undo>Откатывать применённые изменения может только администратор.</outfitting.notice.adminonly.undo>
+  <outfitting.notice.adminonly.apply>В этой кампании применять изменения может только администратор.</outfitting.notice.adminonly.apply>
+  <outfitting.notice.adminonly.discard>В этой кампании сбрасывать планировку может только администратор.</outfitting.notice.adminonly.discard>
+  <outfitting.notice.adminonly.settings>Менять настройки кампании может только администратор.</outfitting.notice.adminonly.settings>
+  <outfitting.budget.structural>Конструкции</outfitting.budget.structural>
+  <outfitting.budget.amenities>Удобства</outfitting.budget.amenities>
+  <outfitting.budget.both>конструкций и удобств</outfitting.budget.both>
+  <outfitting.budget.structural.lower>конструкций</outfitting.budget.structural.lower>
+  <outfitting.budget.amenities.lower>удобств</outfitting.budget.amenities.lower>
+  <outfitting.texture.notgenerated>не создана</outfitting.texture.notgenerated>
+  <outfitting.title>Оснащение</outfitting.title>
+  <outfitting.display>Показ</outfitting.display>
+  <outfitting.display.focus>Выделить добавленное</outfitting.display.focus>
+  <outfitting.display.focus.tooltip>Затемнить всё, что добавлено не через Оснащение (живой вид).</outfitting.display.focus.tooltip>
+  <outfitting.display.hulls>Отсеки</outfitting.display.hulls>
+  <outfitting.display.hulls.tooltip>Показывать отсеки, как в окне предпросмотра подлодки.</outfitting.display.hulls.tooltip>
+  <outfitting.display.solid>Твёрдые области</outfitting.display.solid>
+  <outfitting.display.solid.tooltip>Всегда показывать хитбоксы твёрдых предметов (из списка твёрдых), которые ограничивающие предметы не могут перекрывать. Они также видны, пока вы ставите или перетаскиваете ограничивающий предмет.</outfitting.display.solid.tooltip>
+  <outfitting.overlaps>Перекрытия</outfitting.overlaps>
+  <outfitting.overlaps.tooltip>При выбранном предмете: показать, что он перекрывает, с глубиной слоя (Z) каждого и тем, спереди оно или сзади.</outfitting.overlaps.tooltip>
+  <outfitting.overlaps.group.tooltip>Показывать перекрывающиеся предметы группы: [group].</outfitting.overlaps.group.tooltip>
+  <outfitting.overlaps.nearby>Рядом</outfitting.overlaps.nearby>
+  <outfitting.overlaps.nearby.tooltip>Всё, что перекрывается в пределах ±[range] Z от выбранного предмета, из любой группы (включая стены и фон).</outfitting.overlaps.nearby.tooltip>
+  <outfitting.mode.tooltip>Когда вступают в силу применённые изменения и кто может их применять. Меняется в «Настройки → Кампания».</outfitting.mode.tooltip>
+  <outfitting.settings.tooltip>Настройки: ваш вид и настройки Оснащения для этой кампании.</outfitting.settings.tooltip>
+  <outfitting.drawer.hint>ПКМ: прекратить установку</outfitting.drawer.hint>
+  <outfitting.drawer.filter>Фильтр</outfitting.drawer.filter>
+  <outfitting.drawer.filter.tooltip>Поиск предметов для установки по названию, идентификатору или категории.</outfitting.drawer.filter.tooltip>
+  <outfitting.budget>Бюджет</outfitting.budget>
+  <outfitting.changelist>Список изменений</outfitting.changelist>
+  <outfitting.apply>Применить</outfitting.apply>
+  <outfitting.discard>Сбросить</outfitting.discard>
+  <outfitting.mode.immediate>«Применить» устанавливает изменения сразу</outfitting.mode.immediate>
+  <outfitting.mode.departure>Применённые изменения ждут отплытия</outfitting.mode.departure>
+  <outfitting.mode.adminonly>применять могут только администраторы</outfitting.mode.adminonly>
+  <outfitting.mode.others.one>здесь ещё 1 игрок</outfitting.mode.others.one>
+  <outfitting.mode.others.many>здесь ещё игроков: [count]</outfitting.mode.others.many>
+  <outfitting.apply.count>Применить ([count])</outfitting.apply.count>
+  <outfitting.apply.tooltip.adminonly>В этой кампании применять изменения может только администратор («Настройки → Кампания»). Планировать вы всё равно можете.</outfitting.apply.tooltip.adminonly>
+  <outfitting.apply.tooltip.nothing>Нечего применять: сначала разместите, переместите или отметьте предметы.</outfitting.apply.tooltip.nothing>
+  <outfitting.apply.tooltip.blocked>Запланированных предметов, нарушающих правило размещения (отмечены «ЗАБЛОКИРОВАНО»): [count]. Переместите их или отключите «Правила размещения» (Настройки).</outfitting.apply.tooltip.blocked>
+  <outfitting.apply.tooltip.overbudget>Планировка превышает бюджет [budget]. Уберите что-нибудь или отключите «Правила размещения» (Настройки).</outfitting.apply.tooltip.overbudget>
+  <outfitting.apply.tooltip.cantpay>Нечем оплатить планировку: [reason]. Кредиты берутся из банка, материалы — из вашего инвентаря и хранилищ подлодки.</outfitting.apply.tooltip.cantpay>
+  <outfitting.apply.tooltip.toomany>Слишком много: [items] ([count]). Лимит на этой подлодке: [max]. Уберите лишнее.</outfitting.apply.tooltip.toomany>
+  <outfitting.apply.tooltip.immediate>Установить запланированные изменения сейчас (жёлтые / голубые / розовые).</outfitting.apply.tooltip.immediate>
+  <outfitting.apply.tooltip.departure>Закрепить запланированные изменения; они будут установлены при отплытии подлодки.</outfitting.apply.tooltip.departure>
+  <outfitting.discard.tooltip>Отменить всё запланированное, что ещё не применено.</outfitting.discard.tooltip>
+  <outfitting.discard.tooltip.adminonly>В этой кампании сбрасывать изменения может только администратор.</outfitting.discard.tooltip.adminonly>
+  <outfitting.bill.costs>Стоимость</outfitting.bill.costs>
+  <outfitting.bill.returns>Возврат</outfitting.bill.returns>
+  <outfitting.bill.costs.tooltip>Стоимость: списывается при нажатии «Применить» за новые запланированные предметы (за вычетом того, что вернут удаления). Кредиты — из банка кампании, материалы — из вашего инвентаря и хранилищ подлодки. Красным — не хватает (есть/нужно).</outfitting.bill.costs.tooltip>
+  <outfitting.bill.marks.line>[name]: [amount] (в банке: [bank])</outfitting.bill.marks.line>
+  <outfitting.bill.material.line>[item]: [need] (есть [have])</outfitting.bill.material.line>
+  <outfitting.bill.returns.tooltip>Возврат: то, что удаления вернут сверх стоимости («Возврат за установку»: [marks]% кредитов, [materials]% материалов). Кредиты — в банк, материалы — вам (или в груз подлодки).</outfitting.bill.returns.tooltip>
+  <outfitting.label.storage>Хранение</outfitting.label.storage>
+  <outfitting.label.functional>Функциональное</outfitting.label.functional>
+  <outfitting.label.decorative>Декор</outfitting.label.decorative>
+  <outfitting.state.draft>запланировано (не применено)</outfitting.state.draft>
+  <outfitting.state.installing>устанавливается…</outfitting.state.installing>
+  <outfitting.state.pending>ожидает · при отплытии</outfitting.state.pending>
+  <outfitting.state.installed>установлено</outfitting.state.installed>
+  <outfitting.state.changedraft>изменено (не применено)</outfitting.state.changedraft>
+  <outfitting.state.changing>меняется…</outfitting.state.changing>
+  <outfitting.state.pendingchange>изменение · при отплытии</outfitting.state.pendingchange>
+  <outfitting.state.removaldraft>к удалению (не применено)</outfitting.state.removaldraft>
+  <outfitting.state.removing>удаляется…</outfitting.state.removing>
+  <outfitting.state.pendingremoval>удаление · при отплытии</outfitting.state.pendingremoval>
+  <outfitting.state.missing>отсутствует (предмета нет)</outfitting.state.missing>
+  <outfitting.blocked.outside>ЗАБЛОКИРОВАНО: вне отсеков</outfitting.blocked.outside>
+  <outfitting.blocked.overlaps>ЗАБЛОКИРОВАНО: перекрывает твёрдое</outfitting.blocked.overlaps>
+  <outfitting.changelist.empty>(пока ничего не добавлено)</outfitting.changelist.empty>
+  <outfitting.hint.move>Перемещение: перетаскивание / стрелки (Shift ×10)</outfitting.hint.move>
+  <outfitting.hint.mirror>Ctrl+N: отразить</outfitting.hint.mirror>
+  <outfitting.selection.none>Выберите предмет на виде или в списке.</outfitting.selection.none>
+  <outfitting.action.removefromlayout>Убрать из планировки</outfitting.action.removefromlayout>
+  <outfitting.action.removefromlayout.tooltip>Удалить этот запланированный предмет.</outfitting.action.removefromlayout.tooltip>
+  <outfitting.action.cancelplacement>Отменить установку</outfitting.action.cancelplacement>
+  <outfitting.action.cancelplacement.tooltip>Не устанавливать этот предмет (оплата возвращается).</outfitting.action.cancelplacement.tooltip>
+  <outfitting.action.markforremoval>Пометить на удаление</outfitting.action.markforremoval>
+  <outfitting.action.markforremoval.tooltip>Убрать этот предмет (после «Применить»). Содержимое выпадает, а не удаляется.</outfitting.action.markforremoval.tooltip>
+  <outfitting.action.revert>Откатить изменения</outfitting.action.revert>
+  <outfitting.action.revert.tooltip.notinstalled>Вернуть к применённому размещению.</outfitting.action.revert.tooltip.notinstalled>
+  <outfitting.action.revert.tooltip>Забыть изменения; предмет останется как есть.</outfitting.action.revert.tooltip>
+  <outfitting.action.markforremoval.tooltip.changed>Забыть изменения и убрать этот предмет (после «Применить»).</outfitting.action.markforremoval.tooltip.changed>
+  <outfitting.action.keep>Оставить</outfitting.action.keep>
+  <outfitting.action.keep.tooltip>Не удалять этот предмет.</outfitting.action.keep.tooltip>
+  <outfitting.action.keep.pending>Оставить (отменить удаление)</outfitting.action.keep.pending>
+  <outfitting.action.forget>Забыть</outfitting.action.forget>
+  <outfitting.action.forget.tooltip>Убрать эту запись из списка изменений.</outfitting.action.forget.tooltip>
+  <outfitting.depth>Глубина слоя</outfitting.depth>
+  <outfitting.depth.tooltip>Порядок отрисовки. Меньше — перед предметами с большим значением. Диапазон для предметов: [min]–[max].</outfitting.depth.tooltip>
+  <outfitting.size>Размер, %</outfitting.size>
+  <outfitting.size.tooltip.fixed>Размер этого предмета менять нельзя ([size]% от обычного).</outfitting.size.tooltip.fixed>
+  <outfitting.size.tooltip>Размер относительно обычного размера предмета ([min]–[max]%).</outfitting.size.tooltip>
+  <outfitting.hint.controls>ЛКМ: поставить / выбрать, затем перетащить выбранный предмет · стрелки: сдвинуть (Shift ×10)</outfitting.hint.controls>
+  <outfitting.hint.controls.mirror>Ctrl+N: отразить (как в редакторе подлодки)</outfitting.hint.controls.mirror>
+  <outfitting.hint.controls.view>ПКМ: прекратить установку · колесо: масштаб · средняя кнопка: сдвиг вида · Esc: закрыть</outfitting.hint.controls.view>
+  <outfitting.reset.tooltip>Вернуть к стандартным для предмета: [what].</outfitting.reset.tooltip>
+  <outfitting.reset.tooltip.atdefaults>Уже стандартные для предмета: [what].</outfitting.reset.tooltip.atdefaults>
+  <outfitting.reset.part.depth>глубина слоя</outfitting.reset.part.depth>
+  <outfitting.reset.part.size>размер</outfitting.reset.part.size>
+  <outfitting.reset.part.rotation>вращение</outfitting.reset.part.rotation>
+  <outfitting.reset.part.colour>цвет</outfitting.reset.part.colour>
+  <outfitting.rotation.tooltip>Поворачивает предмет, в градусах от −180 до 180, как в редакторе подлодки. Кнопки +/−: 0,1 (Shift: 1).</outfitting.rotation.tooltip>
+  <outfitting.view.drawerror>ошибка отрисовки: [error]</outfitting.view.drawerror>
+  <outfitting.texture.generating>создаётся…</outfitting.texture.generating>
+  <outfitting.texture.ready>готова за [ms] мс ([width]×[height])</outfitting.texture.ready>
+  <outfitting.texture.failed>не удалась при [width]×[height]: [error]</outfitting.texture.failed>
+  <outfitting.texture.status>Текстура: [status]</outfitting.texture.status>
+  <outfitting.notice.heldbyother>[player] сейчас двигает этот предмет.</outfitting.notice.heldbyother>
+  <outfitting.notice.cantplace>Сюда нельзя поставить: [reason].</outfitting.notice.cantplace>
+  <outfitting.notice.notenoughbudget>Нельзя поставить: не хватает бюджета [budget].</outfitting.notice.notenoughbudget>
+  <outfitting.budget.tooltip>[class], уровень [tier], улучшение «Вместимость оснащения»: уровень [level].</outfitting.budget.tooltip>
+  <outfitting.budget.tooltip.bars>Полосы: насыщенный цвет — занято, светлее — в планировке, серый — предмет, который вы ставите (красный, если не помещается).</outfitting.budget.tooltip.bars>
+  <outfitting.notice.cantdrop>Сюда нельзя опустить: [reason].</outfitting.notice.cantdrop>
+  <outfitting.notice.cantmove>Дальше сдвинуть нельзя: [reason].</outfitting.notice.cantmove>
+  <outfitting.notice.cantmirror>Этот предмет нельзя отразить.</outfitting.notice.cantmirror>
+  <outfitting.view.nosub>Подлодка не загружена</outfitting.view.nosub>
+  <outfitting.cursor.cantplace>Сюда нельзя поставить: [reason]</outfitting.cursor.cantplace>
+  <outfitting.cursor.notenoughbudget>Не хватает бюджета [budget]</outfitting.cursor.notenoughbudget>
+  <outfitting.cursor.limitreached>Лимит на этой подлодке исчерпан</outfitting.cursor.limitreached>
+  <outfitting.overlap.samez>тот же Z</outfitting.overlap.samez>
+  <outfitting.overlap.infront>спереди</outfitting.overlap.infront>
+  <outfitting.overlap.behind>сзади</outfitting.overlap.behind>
+  <outfitting.presence.moving>[player] (двигает)</outfitting.presence.moving>
+  <outfitting.room.outside>(вне отсеков)</outfitting.room.outside>
+  <outfitting.budget.noclass>Без класса</outfitting.budget.noclass>
+  <outfitting.settings.title>Настройки оснащения</outfitting.settings.title>
+  <outfitting.settings.view>Вид</outfitting.settings.view>
+  <outfitting.settings.view.note>только для вас, во всех кампаниях</outfitting.settings.view.note>
+  <outfitting.settings.textureview>Вид текстурой</outfitting.settings.textureview>
+  <outfitting.settings.textureview.tooltip>Выкл. (по умолчанию): живой вид — подлодка как есть, чёткая при любом масштабе. Вкл.: отрисованное изображение подлодки, как в окне предпросмотра игры.</outfitting.settings.textureview.tooltip>
+  <outfitting.settings.textureresolution>Разрешение текстуры</outfitting.settings.textureresolution>
+  <outfitting.settings.textureresolution.tooltip>Разрешение вида текстурой (создаётся заново). 8192 поддерживается не всеми видеокартами.</outfitting.settings.textureresolution.tooltip>
+  <outfitting.settings.itemsize>Размер карточек</outfitting.settings.itemsize>
+  <outfitting.settings.itemsize.tooltip>Насколько крупные карточки предметов на панели (сама панель не меняет размер).</outfitting.settings.itemsize.tooltip>
+  <outfitting.settings.listtext>Текст списка изменений</outfitting.settings.listtext>
+  <outfitting.settings.listtext.tooltip>Размер текста записей в списке изменений.</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.campaign>Кампания</outfitting.settings.campaign>
+  <outfitting.settings.campaign.note>только администратор, сохраняется с кампанией</outfitting.settings.campaign.note>
+  <outfitting.settings.campaign.note.readonly>задаёт администратор кампании, только просмотр</outfitting.settings.campaign.note.readonly>
+  <outfitting.settings.rules>Правила размещения</outfitting.settings.rules>
+  <outfitting.settings.rules.tooltip>Вкл. (по умолчанию): ограничивающие предметы не могут перекрывать твёрдые, предметы должны быть внутри отсеков подлодки («Зона размещения»), бюджет нельзя превысить. Нарушение правила: туда нельзя поставить или опустить предмет, «Применить» недоступно. Выкл.: можно всё.</outfitting.settings.rules.tooltip>
+  <outfitting.settings.departure>Изменения только при отплытии</outfitting.settings.departure>
+  <outfitting.settings.departure.tooltip>Выкл. (по умолчанию): «Применить» устанавливает изменения сразу. Вкл.: применённые изменения ждут и устанавливаются при отплытии подлодки.</outfitting.settings.departure.tooltip>
+  <outfitting.settings.adminonly>Применяют только администраторы</outfitting.settings.adminonly>
+  <outfitting.settings.adminonly.tooltip>Вкл. (по умолчанию): планировать может кто угодно, но нажимать «Применить» / «Сбросить» может только администратор (хост или игрок с разрешением «Управлять кампанией»). Выкл.: может любой. В одиночной игре администратор — вы.</outfitting.settings.adminonly.tooltip>
+  <outfitting.settings.doors>Не загораживать двери</outfitting.settings.doors>
+  <outfitting.settings.doors.tooltip>Вкл. (по умолчанию): двери и люки считаются твёрдыми в полный размер, поэтому ограничивающие предметы (шкафчики, шкафы…) нельзя ставить на них или вплотную к ним. Выкл.: учитывается только список твёрдых. Нужны включённые «Правила размещения».</outfitting.settings.doors.tooltip>
+  <outfitting.settings.refunds>Возврат за установку</outfitting.settings.refunds>
+  <outfitting.settings.refunds.tooltip>Вкл. (по умолчанию): удаление установленного предмета возвращает часть его стоимости (два процента ниже): кредиты — в банк, материалы — тому, кто применяет (или в груз подлодки при отплытии, если не помещаются). Учитывается при «Применить», в счёт стоимости новых предметов. Отмена применённого предмета до его установки всегда возвращает всё.</outfitting.settings.refunds.tooltip>
+  <outfitting.settings.refundmarks>Возврат кредитов, %</outfitting.settings.refundmarks>
+  <outfitting.settings.refundmarks.tooltip>Какая часть кредитов, уплаченных за предмет, возвращается при его удалении (по умолчанию 50 %). С округлением вниз.</outfitting.settings.refundmarks.tooltip>
+  <outfitting.settings.refundmaterials>Возврат материалов, %</outfitting.settings.refundmaterials>
+  <outfitting.settings.refundmaterials.tooltip>Какая часть материалов, уплаченных за предмет, возвращается при его удалении (по умолчанию 100 %). С округлением вниз.</outfitting.settings.refundmaterials.tooltip>
+  <outfitting.settings.area>Зона размещения</outfitting.settings.area>
+  <outfitting.settings.area.tooltip>Где можно ставить предметы (правило; «Правила размещения» отключают правила). «В одном отсеке» — весь предмет внутри одного отсека.</outfitting.settings.area.tooltip>
+  <outfitting.settings.area.anywhere>Где угодно</outfitting.settings.area.anywhere>
+  <outfitting.settings.area.rooms>Внутри отсеков</outfitting.settings.area.rooms>
+  <outfitting.settings.area.oneroom>В одном отсеке</outfitting.settings.area.oneroom>
+  <outfitting.settings.hitbox.tooltip>Какого размера считаются другие твёрдые предметы при проверке перекрытий, в % от их размера (по умолчанию 90 %, чтобы предметы можно было придвинуть чуть ближе). Предметы со своим размером хитбокса (например, вентили, реактор) используют его.</outfitting.settings.hitbox.tooltip>
+  <outfitting.settings.hitbox>Хитбокс твёрдых, %</outfitting.settings.hitbox>
+  <outfitting.settings.budget.tooltip>Сколько помещается на подлодке: готовый вариант или «Свой», чтобы задать числа самому.</outfitting.settings.budget.tooltip>
+  <outfitting.settings.budget.custom>Свой</outfitting.settings.budget.custom>
+  <outfitting.settings.budget.capacity>Вместимость</outfitting.settings.budget.capacity>
+  <outfitting.settings.budget.pertier>За уровень выше 1</outfitting.settings.budget.pertier>
+  <outfitting.settings.budget.perupgrade>За уровень улучшения</outfitting.settings.budget.perupgrade>
+  <outfitting.settings.resetview>Сбросить вид</outfitting.settings.resetview>
+  <outfitting.settings.resetview.tooltip>Вернуть ваши настройки вида к стандартным.</outfitting.settings.resetview.tooltip>
+  <outfitting.settings.resetcampaign>Сбросить кампанию</outfitting.settings.resetcampaign>
+  <outfitting.settings.resetcampaign.tooltip>Вернуть настройки этой кампании к стандартным.</outfitting.settings.resetcampaign.tooltip>
+  <outfitting.size.small>Мелкий</outfitting.size.small>
+  <outfitting.size.medium>Средний</outfitting.size.medium>
+  <outfitting.size.large>Крупный</outfitting.size.large>
+  <outfitting.settings.budget.custom.tooltip>Свой бюджет: [structural] (слева) и [amenities] (справа).</outfitting.settings.budget.custom.tooltip>
+  <outfitting.preset.tight>Скромный</outfitting.preset.tight>
+  <outfitting.preset.standard>Стандартный</outfitting.preset.standard>
+  <outfitting.preset.generous>Щедрый</outfitting.preset.generous>
+  <outfitting.tip.free>Бесплатно</outfitting.tip.free>
+  <outfitting.tip.limitreached>Лимит исчерпан: [count] из [max] на этой подлодке</outfitting.tip.limitreached>
+  <outfitting.tip.limited>Лимит: [count] из [max] на этой подлодке</outfitting.tip.limited>
+  <outfitting.tip.sharedlimitreached>Общий лимит исчерпан: [count] из [max] на этой подлодке</outfitting.tip.sharedlimitreached>
+  <outfitting.tip.sharedlimit>Общий лимит: [count] из [max] на этой подлодке</outfitting.tip.sharedlimit>
+  <outfitting.tip.restrictive>Не перекрывает твёрдые предметы, внутри отсеков</outfitting.tip.restrictive>
+  <outfitting.tip.unrestrictive>Может перекрывать что угодно, внутри отсеков</outfitting.tip.unrestrictive>
+  <outfitting.tip.free.placement>Без правил размещения</outfitting.tip.free.placement>
+  <outfitting.tip.size.fixed>Фиксированный размер ([size]%)</outfitting.tip.size.fixed>
+  <outfitting.tip.size>Размер [min]–[max]%</outfitting.tip.size>
+  <outfitting.tip.colorable>Можно выбрать цвет</outfitting.tip.colorable>
+  <outfitting.tip.rotatable>Можно вращать</outfitting.tip.rotatable>
+  <outfitting.tip.linkable>Можно связывать (Пробел + щелчок, когда выбран)</outfitting.tip.linkable>
+  <outfitting.tip.sharedwith>Общий лимит с: [items]</outfitting.tip.sharedwith>
+  <outfitting.tip.paidatapply>Оплата при «Применить»: кредиты из банка, материалы у вас и на подлодке.</outfitting.tip.paidatapply>
+  <outfitting.tip.holdfordetails>Удерживайте [key] для подробностей</outfitting.tip.holdfordetails>
+  <outfitting.colour.tooltip>Цвет предмета (как цвет спрайта в редакторе подлодки). Щёлкните по образцу, чтобы открыть палитру.</outfitting.colour.tooltip>
+  <outfitting.colour>Цвет</outfitting.colour>
+  <outfitting.colour.pick>Выбрать цвет</outfitting.colour.pick>
+  <outfitting.colour.title>Цвет: [item]</outfitting.colour.title>
+  <outfitting.colour.hue>Тон</outfitting.colour.hue>
+  <outfitting.colour.saturation>Насыщенность</outfitting.colour.saturation>
+  <outfitting.colour.value>Яркость</outfitting.colour.value>
+  <outfitting.link.hint>Пробел + щелчок по сиреневому предмету: связать / развязать</outfitting.link.hint>
+  <outfitting.link.click.unlink>Щелчок: развязать с «[item]»</outfitting.link.click.unlink>
+  <outfitting.link.click.link>Щелчок: связать с «[item]»</outfitting.link.click.link>
+  <outfitting.link.click>Щёлкните по сиреневому предмету, чтобы связать или развязать</outfitting.link.click>
+  <outfitting.links.one>1 связь</outfitting.links.one>
+  <outfitting.links.many>связей: [count]</outfitting.links.many>
+  <outfitting.overlap.group.outfitting>Предметы оснащения</outfitting.overlap.group.outfitting>
+  <outfitting.overlap.group.machines>Механизмы</outfitting.overlap.group.machines>
+  <outfitting.overlap.group.storage>Хранение</outfitting.overlap.group.storage>
+  <outfitting.overlap.group.electrical>Электрика</outfitting.overlap.group.electrical>
+  <outfitting.overlap.group.decorative>Декор</outfitting.overlap.group.decorative>
+  <outfitting.overlap.group.other>Прочие предметы</outfitting.overlap.group.other>
+  <outfitting.overlap.group.walls>Стены</outfitting.overlap.group.walls>
+  <outfitting.overlap.group.background>Фон</outfitting.overlap.group.background>
+  <outfitting.problem.overlaps>он перекроет твёрдый предмет</outfitting.problem.overlaps>
+  <outfitting.problem.oneroom>он должен быть внутри одного отсека</outfitting.problem.oneroom>
+  <outfitting.problem.rooms>он должен быть внутри отсеков подлодки</outfitting.problem.rooms>
+  <outfitting.button.tooltip>Оснащение: расставьте шкафчики, хранилища и обстановку на этой подлодке.</outfitting.button.tooltip>
+
+  <!-- the library's items and upgrade (names the game looks up itself) -->
+  <EntityName.outfitting_graffiti_fish>Граффити: Рыба</EntityName.outfitting_graffiti_fish>
+  <EntityDescription.outfitting_graffiti_fish>Нарисованная краской рыба. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_fish>
+  <EntityName.outfitting_graffiti_splatter>Граффити: Клякса</EntityName.outfitting_graffiti_splatter>
+  <EntityDescription.outfitting_graffiti_splatter>Брызги краски. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_splatter>
+  <EntityName.outfitting_graffiti_star>Граффити: Звезда</EntityName.outfitting_graffiti_star>
+  <EntityDescription.outfitting_graffiti_star>Нарисованная краской звезда. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_star>
+  <EntityName.outfitting_graffiti_face>Граффити: Рожица</EntityName.outfitting_graffiti_face>
+  <EntityDescription.outfitting_graffiti_face>Нарисованная краской одуревшая рожица. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_face>
+  <EntityName.outfitting_graffiti_resistance>Граффити: Сопротивление</EntityName.outfitting_graffiti_resistance>
+  <EntityDescription.outfitting_graffiti_resistance>Поднятый кулак. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_resistance>
+  <EntityName.outfitting_graffiti_husk>Граффити: Хаск</EntityName.outfitting_graffiti_husk>
+  <EntityDescription.outfitting_graffiti_husk>Череп, поражённый хаском. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_husk>
+  <EntityName.outfitting_graffiti_clown>Граффити: Клоун</EntityName.outfitting_graffiti_clown>
+  <EntityDescription.outfitting_graffiti_clown>Хонк. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_clown>
+  <UpgradeCategory.outfitting>Оснащение</UpgradeCategory.outfitting>
+  <UpgradeName.outfitting_capacity>Вместимость оснащения</UpgradeName.outfitting_capacity>
+  <UpgradeDescription.outfitting_capacity>Больше места для оснащения: увеличивает бюджеты конструкций и удобств подлодки.</UpgradeDescription.outfitting_capacity>
+
+</infotexts>

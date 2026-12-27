@@ -9,7 +9,7 @@ namespace ShipOutfitting.Outfitting;
 internal enum HullRule { Off, InsideHulls, SingleHull }
 
 /// <summary>
-/// Outfitting campaign settings (Settings → Campaign): stored in the campaign save (inside the &lt;BeanOutfitting&gt;
+/// Outfitting campaign settings (Settings → Campaign): stored in the campaign save (inside the &lt;Outfitting&gt;
 /// element, see OutfittingLedger). A new campaign starts with the defaults. Only an admin can change them; everyone else
 /// sees them read-only (see CanManage). Per-player view settings are separate (OutfittingViewSettings).
 ///

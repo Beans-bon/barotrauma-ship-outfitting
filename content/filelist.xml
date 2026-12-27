@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<ContentPackage name="%ModName%" modversion="1.1.0">
+<ContentPackage name="%ModName%" modversion="1.2.0">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
   <!-- Outfitting base catalog (budget presets, solid list), read by the plugin itself -->
   <Other file="%ModDir%/Content/OutfittingCatalog.xml" />
@@ -9,4 +9,8 @@
   <UIStyle file="%ModDir%/Content/OutfittingStyle.xml" />
   <!-- the library's own placeables: colourable graffiti (vanilla art, referenced) -->
   <Item file="%ModDir%/Content/OutfittingItems.xml" />
+  <!-- texts: the window, the items' and the upgrade's names (English is the fallback; Russian and Chinese are drafts) -->
+  <Text file="%ModDir%/Content/Texts/English.xml" />
+  <Text file="%ModDir%/Content/Texts/Russian.xml" />
+  <Text file="%ModDir%/Content/Texts/SimplifiedChinese.xml" />
 </ContentPackage>

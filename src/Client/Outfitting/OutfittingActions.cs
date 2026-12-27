@@ -48,9 +48,9 @@ internal static class OutfittingActions
 
     /// <summary>Move / re-layer / resize. Shown at once; online, sent throttled (immediately if sendNow).</summary>
     public static void Edit(OutfittingLedger.Placement p, Submarine sub, Vector2? localPosition = null, float? depth = null,
-        float? scaleFactor = null, bool sendNow = false, Color? color = null, bool? flippedX = null)
+        float? scaleFactor = null, bool sendNow = false, Color? color = null, bool? flippedX = null, float? rotation = null)
     {
-        OutfittingLedger.Edit(p, sub, localPosition, depth, scaleFactor, color, flippedX);
+        OutfittingLedger.Edit(p, sub, localPosition, depth, scaleFactor, color, flippedX, rotation);
         if (!Online) { return; }
         keepLocal[p.Id] = Now + KeepLocalFor;
         dirty.Add(p.Id);
@@ -82,7 +82,7 @@ internal static class OutfittingActions
         lastSent[id] = Now;
         keepLocal[id] = Now + KeepLocalFor;
         OutfittingNet.Send(OutfittingOp.Edit, recordId: id, position: p.SubFilePosition, depth: p.Depth, scale: p.ScaleFactor,
-            color: p.SpriteColor, flippedX: p.FlippedX);
+            color: p.SpriteColor, flippedX: p.FlippedX, rotation: p.Rotation);
     }
 
     private static void FlushAll()

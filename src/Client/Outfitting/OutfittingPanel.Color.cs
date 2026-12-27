@@ -35,13 +35,13 @@ internal sealed partial class OutfittingPanel
             Stretch = true,
             RelativeSpacing = 0.01f
         };
-        const string toolTip = "The item's colour (like the sub editor's sprite colour). Click the swatch for a colour picker.";
-        new GUITextBlock(new RectTransform(new Vector2(0.2f, 1f), row.RectTransform), "Colour", font: GUIStyle.Font) { ToolTip = toolTip };
+        string toolTip = T("colour.tooltip");
+        new GUITextBlock(new RectTransform(new Vector2(0.2f, 1f), row.RectTransform), T("colour"), font: GUIStyle.Font) { ToolTip = toolTip, AutoScaleHorizontal = true };
 
         var swatchBack = new GUIFrame(new RectTransform(new Vector2(0.1f, 1f), row.RectTransform), style: null, color: Color.Black);
         colorSwatch = new GUIButton(new RectTransform(new Vector2(0.85f, 0.85f), swatchBack.RectTransform, Anchor.Center), style: null)
         {
-            ToolTip = "Pick a colour",
+            ToolTip = T("colour.pick"),
             OnClicked = (_, _) =>
             {
                 if (FindRecord(selectedPlacementId) is { IsEditable: true } p) { OpenColorPicker(p); }
@@ -107,7 +107,7 @@ internal sealed partial class OutfittingPanel
             Color = Color.White // the style's frame is slightly see-through
         };
         var content = new GUILayoutGroup(new RectTransform(new Vector2(0.92f, 0.86f), colorDialog.RectTransform, Anchor.Center)) { RelativeSpacing = 0.03f };
-        new GUITextBlock(new RectTransform(new Vector2(1f, 0.1f), content.RectTransform), $"Colour: {OutfittingLedger.DisplayName(p)}",
+        new GUITextBlock(new RectTransform(new Vector2(1f, 0.1f), content.RectTransform), T("colour.title", ("item", OutfittingLedger.DisplayName(p))),
             font: GUIStyle.SubHeadingFont, textAlignment: Alignment.TopCenter);
 
         var colorLayout = new GUILayoutGroup(new RectTransform(new Vector2(1f, 0.68f), content.RectTransform), isHorizontal: true) { RelativeSpacing = 0.03f };
@@ -149,9 +149,9 @@ internal sealed partial class OutfittingPanel
             };
             return (bar, field);
         }
-        var (hueBar, hueField) = Slider("H", "Hue", picker.SelectedHue / 360f);
-        var (satBar, satField) = Slider("S", "Saturation", picker.SelectedSaturation);
-        var (valueBar, valueField) = Slider("V", "Value", picker.SelectedValue);
+        var (hueBar, hueField) = Slider("H", T("colour.hue"), picker.SelectedHue / 360f);
+        var (satBar, satField) = Slider("S", T("colour.saturation"), picker.SelectedSaturation);
+        var (valueBar, valueField) = Slider("V", T("colour.value"), picker.SelectedValue);
 
         var info = new GUILayoutGroup(new RectTransform(new Vector2(1f, 0.3f), sliders.RectTransform), isHorizontal: true, childAnchor: Anchor.CenterLeft)
         {

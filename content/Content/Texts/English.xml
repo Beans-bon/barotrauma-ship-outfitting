@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <!--
+    ShipOutfitting's texts. The window's texts are tags outfitting.<key>; [name] parts are filled in by the mod (keep them
+    as they are, anywhere in the sentence). A language without a text falls back to this English one, as the game's own
+    texts do. To add a language: copy this file, translate the texts, set language="..." to the game's name for it (as in
+    Barotrauma/Content/Texts/<Language>/*.xml), and list it in filelist.xml as <Text file="%ModDir%/Content/Texts/<File>.xml" />.
+    A translation mod can do the same from its own package, without changing this one.
+  -->
+
+  <!-- the Outfitting window -->
+  <outfitting.reason.cantlinkthat>it can't be linked to that</outfitting.reason.cantlinkthat>
+  <outfitting.reason.cantchangenow>[item] can't be changed right now</outfitting.reason.cantchangenow>
+  <outfitting.reason.refundcounted>its refund was already counted at Apply</outfitting.reason.refundcounted>
+  <outfitting.reason.limitreachedfor>the limit for [item] on this sub is reached ([max])</outfitting.reason.limitreachedfor>
+  <outfitting.reason.notenoughmarks>not enough marks (need [need], have [have])</outfitting.reason.notenoughmarks>
+  <outfitting.reason.missingitem>[count]× [item]</outfitting.reason.missingitem>
+  <outfitting.reason.missing>missing [items]</outfitting.reason.missing>
+  <outfitting.notice.overbudget>The layout goes over the budget.</outfitting.notice.overbudget>
+  <outfitting.notice.toomany>Too many [items] ([count]): the limit on this sub is [max].</outfitting.notice.toomany>
+  <outfitting.notice.cantapply>Can't apply: [reason].</outfitting.notice.cantapply>
+  <outfitting.notice.limitreached>Limit reached: no more [item] on this sub.</outfitting.notice.limitreached>
+  <outfitting.notice.cantlink>Can't link: [reason].</outfitting.notice.cantlink>
+  <outfitting.notice.cantkeep>Can't keep it: [reason].</outfitting.notice.cantkeep>
+  <outfitting.notice.adminonly.cancel>Only an admin can cancel applied changes.</outfitting.notice.adminonly.cancel>
+  <outfitting.notice.adminonly.undo>Only an admin can undo applied changes.</outfitting.notice.adminonly.undo>
+  <outfitting.notice.adminonly.apply>Only an admin can apply changes in this campaign.</outfitting.notice.adminonly.apply>
+  <outfitting.notice.adminonly.discard>Only an admin can discard the layout in this campaign.</outfitting.notice.adminonly.discard>
+  <outfitting.notice.adminonly.settings>Only an admin can change the campaign settings.</outfitting.notice.adminonly.settings>
+  <outfitting.budget.structural>Structural</outfitting.budget.structural>
+  <outfitting.budget.amenities>Amenities</outfitting.budget.amenities>
+  <outfitting.budget.both>structural and amenities</outfitting.budget.both>
+  <outfitting.budget.structural.lower>structural</outfitting.budget.structural.lower>
+  <outfitting.budget.amenities.lower>amenities</outfitting.budget.amenities.lower>
+  <outfitting.texture.notgenerated>not generated</outfitting.texture.notgenerated>
+  <outfitting.title>Outfitting</outfitting.title>
+  <outfitting.display>Display</outfitting.display>
+  <outfitting.display.focus>Focus tracked</outfitting.display.focus>
+  <outfitting.display.focus.tooltip>Dim everything that wasn't added by Outfitting (live view).</outfitting.display.focus.tooltip>
+  <outfitting.display.hulls>Hulls</outfitting.display.hulls>
+  <outfitting.display.hulls.tooltip>Show rooms like the submarine preview window.</outfitting.display.hulls.tooltip>
+  <outfitting.display.solid>Solid areas</outfitting.display.solid>
+  <outfitting.display.solid.tooltip>Always show the hitboxes of solid items (the solid list) that restrictive items can't overlap. They're also shown while placing or dragging a restrictive item.</outfitting.display.solid.tooltip>
+  <outfitting.overlaps>Overlaps</outfitting.overlaps>
+  <outfitting.overlaps.tooltip>With an item selected: show what it overlaps, with each one's layer depth (Z) and whether it's in front or behind.</outfitting.overlaps.tooltip>
+  <outfitting.overlaps.group.tooltip>Show overlapping items of this group: [group].</outfitting.overlaps.group.tooltip>
+  <outfitting.overlaps.nearby>Nearby</outfitting.overlaps.nearby>
+  <outfitting.overlaps.nearby.tooltip>Everything overlapping within ±[range] Z of the selected item, whatever its group (incl. walls and background).</outfitting.overlaps.nearby.tooltip>
+  <outfitting.mode.tooltip>When applied changes take effect, and who can apply them. Change it in Settings → Campaign.</outfitting.mode.tooltip>
+  <outfitting.settings.tooltip>Settings: your view, and this campaign's Outfitting settings.</outfitting.settings.tooltip>
+  <outfitting.drawer.hint>Right-click: stop placing</outfitting.drawer.hint>
+  <outfitting.drawer.filter>Filter</outfitting.drawer.filter>
+  <outfitting.drawer.filter.tooltip>Search the placeable items by name, identifier or category.</outfitting.drawer.filter.tooltip>
+  <outfitting.budget>Budget</outfitting.budget>
+  <outfitting.changelist>Change list</outfitting.changelist>
+  <outfitting.apply>Apply</outfitting.apply>
+  <outfitting.discard>Discard</outfitting.discard>
+  <outfitting.mode.immediate>Apply installs changes right away</outfitting.mode.immediate>
+  <outfitting.mode.departure>Applied changes wait for departure</outfitting.mode.departure>
+  <outfitting.mode.adminonly>only admins can apply</outfitting.mode.adminonly>
+  <outfitting.mode.others.one>1 other here</outfitting.mode.others.one>
+  <outfitting.mode.others.many>[count] others here</outfitting.mode.others.many>
+  <outfitting.apply.count>Apply ([count])</outfitting.apply.count>
+  <outfitting.apply.tooltip.adminonly>Only an admin can apply changes in this campaign (Settings → Campaign). You can still lay them out.</outfitting.apply.tooltip.adminonly>
+  <outfitting.apply.tooltip.nothing>Nothing to apply: lay out, move or mark items first.</outfitting.apply.tooltip.nothing>
+  <outfitting.apply.tooltip.blocked>[count] laid-out item(s) break a placement rule (marked BLOCKED). Move them, or switch off Placement rules (Settings).</outfitting.apply.tooltip.blocked>
+  <outfitting.apply.tooltip.overbudget>The layout goes over the [budget] budget. Remove something, or switch off Placement rules (Settings).</outfitting.apply.tooltip.overbudget>
+  <outfitting.apply.tooltip.cantpay>Can't pay for the layout: [reason]. Marks come from the bank; materials from your inventory and the sub's storage.</outfitting.apply.tooltip.cantpay>
+  <outfitting.apply.tooltip.toomany>Too many [items] ([count]): the limit on this sub is [max]. Remove some.</outfitting.apply.tooltip.toomany>
+  <outfitting.apply.tooltip.immediate>Install the laid-out changes now (yellow / light blue / light pink).</outfitting.apply.tooltip.immediate>
+  <outfitting.apply.tooltip.departure>Lock in the laid-out changes; they're installed when the sub departs.</outfitting.apply.tooltip.departure>
+  <outfitting.discard.tooltip>Undo everything laid out that isn't applied yet.</outfitting.discard.tooltip>
+  <outfitting.discard.tooltip.adminonly>Only an admin can discard changes in this campaign.</outfitting.discard.tooltip.adminonly>
+  <outfitting.bill.costs>Apply costs</outfitting.bill.costs>
+  <outfitting.bill.returns>Returns</outfitting.bill.returns>
+  <outfitting.bill.costs.tooltip>Apply costs: taken when Apply is pressed, for the newly laid-out items (minus what the removals give back). Marks from the campaign bank, materials from your inventory and the sub's storage. Red = not enough (have/need).</outfitting.bill.costs.tooltip>
+  <outfitting.bill.marks.line>[name]: [amount] (bank: [bank])</outfitting.bill.marks.line>
+  <outfitting.bill.material.line>[item]: [need] (have [have])</outfitting.bill.material.line>
+  <outfitting.bill.returns.tooltip>Returns: what the removals give back beyond the costs (Refundable installs: [marks]% of the marks, [materials]% of the materials paid). Marks to the bank, materials to you (or the sub's cargo).</outfitting.bill.returns.tooltip>
+  <outfitting.label.storage>Storage</outfitting.label.storage>
+  <outfitting.label.functional>Functional</outfitting.label.functional>
+  <outfitting.label.decorative>Decorative</outfitting.label.decorative>
+  <outfitting.state.draft>laid out (not applied)</outfitting.state.draft>
+  <outfitting.state.installing>installing…</outfitting.state.installing>
+  <outfitting.state.pending>pending · on departure</outfitting.state.pending>
+  <outfitting.state.installed>installed</outfitting.state.installed>
+  <outfitting.state.changedraft>changed (not applied)</outfitting.state.changedraft>
+  <outfitting.state.changing>changing…</outfitting.state.changing>
+  <outfitting.state.pendingchange>change · on departure</outfitting.state.pendingchange>
+  <outfitting.state.removaldraft>to remove (not applied)</outfitting.state.removaldraft>
+  <outfitting.state.removing>removing…</outfitting.state.removing>
+  <outfitting.state.pendingremoval>removal · on departure</outfitting.state.pendingremoval>
+  <outfitting.state.missing>missing (item gone)</outfitting.state.missing>
+  <outfitting.blocked.outside>BLOCKED: outside rooms</outfitting.blocked.outside>
+  <outfitting.blocked.overlaps>BLOCKED: overlaps solid</outfitting.blocked.overlaps>
+  <outfitting.changelist.empty>(nothing added yet)</outfitting.changelist.empty>
+  <outfitting.hint.move>Move: drag / arrow keys (Shift ×10)</outfitting.hint.move>
+  <outfitting.hint.mirror>Ctrl+N: mirror</outfitting.hint.mirror>
+  <outfitting.selection.none>Select an item in the view or the list.</outfitting.selection.none>
+  <outfitting.action.removefromlayout>Remove from layout</outfitting.action.removefromlayout>
+  <outfitting.action.removefromlayout.tooltip>Delete this laid-out item.</outfitting.action.removefromlayout.tooltip>
+  <outfitting.action.cancelplacement>Cancel placement</outfitting.action.cancelplacement>
+  <outfitting.action.cancelplacement.tooltip>Don't install this item (what was paid is refunded).</outfitting.action.cancelplacement.tooltip>
+  <outfitting.action.markforremoval>Mark for removal</outfitting.action.markforremoval>
+  <outfitting.action.markforremoval.tooltip>Remove this item (after Apply). Its contents are dropped, not deleted.</outfitting.action.markforremoval.tooltip>
+  <outfitting.action.revert>Revert changes</outfitting.action.revert>
+  <outfitting.action.revert.tooltip.notinstalled>Back to the applied placement.</outfitting.action.revert.tooltip.notinstalled>
+  <outfitting.action.revert.tooltip>Forget the changes; the item stays as it is.</outfitting.action.revert.tooltip>
+  <outfitting.action.markforremoval.tooltip.changed>Forget the changes and remove this item (after Apply).</outfitting.action.markforremoval.tooltip.changed>
+  <outfitting.action.keep>Keep</outfitting.action.keep>
+  <outfitting.action.keep.tooltip>Don't remove this item.</outfitting.action.keep.tooltip>
+  <outfitting.action.keep.pending>Keep (cancel removal)</outfitting.action.keep.pending>
+  <outfitting.action.forget>Forget</outfitting.action.forget>
+  <outfitting.action.forget.tooltip>Remove this entry from the change list.</outfitting.action.forget.tooltip>
+  <outfitting.depth>Layer depth</outfitting.depth>
+  <outfitting.depth.tooltip>Draw order. Lower = in front of items with a higher value. Item range [min]–[max].</outfitting.depth.tooltip>
+  <outfitting.size>Size %</outfitting.size>
+  <outfitting.size.tooltip.fixed>This item can't be resized ([size]% of its normal size).</outfitting.size.tooltip.fixed>
+  <outfitting.size.tooltip>Size relative to the item's normal size ([min]–[max]%).</outfitting.size.tooltip>
+  <outfitting.hint.controls>Left-click: place / select, then drag the selected item · arrow keys: nudge (Shift ×10)</outfitting.hint.controls>
+  <outfitting.hint.controls.mirror>Ctrl+N: mirror (as in the sub editor)</outfitting.hint.controls.mirror>
+  <outfitting.hint.controls.view>right-click: stop placing · wheel: zoom · middle-drag: pan · Esc: close</outfitting.hint.controls.view>
+  <outfitting.reset.tooltip>Back to the item's defaults: [what].</outfitting.reset.tooltip>
+  <outfitting.reset.tooltip.atdefaults>Already the item's defaults: [what].</outfitting.reset.tooltip.atdefaults>
+  <outfitting.reset.part.depth>layer depth</outfitting.reset.part.depth>
+  <outfitting.reset.part.size>size</outfitting.reset.part.size>
+  <outfitting.reset.part.rotation>rotation</outfitting.reset.part.rotation>
+  <outfitting.reset.part.colour>colour</outfitting.reset.part.colour>
+  <outfitting.rotation.tooltip>Turns the item, in degrees from −180 to 180, as in the sub editor. +/− buttons: 0.1 (Shift: 1).</outfitting.rotation.tooltip>
+  <outfitting.view.drawerror>draw error: [error]</outfitting.view.drawerror>
+  <outfitting.texture.generating>generating…</outfitting.texture.generating>
+  <outfitting.texture.ready>ready in [ms] ms ([width]×[height])</outfitting.texture.ready>
+  <outfitting.texture.failed>failed at [width]×[height]: [error]</outfitting.texture.failed>
+  <outfitting.texture.status>Texture: [status]</outfitting.texture.status>
+  <outfitting.notice.heldbyother>[player] is moving that one.</outfitting.notice.heldbyother>
+  <outfitting.notice.cantplace>Can't place here: [reason].</outfitting.notice.cantplace>
+  <outfitting.notice.notenoughbudget>Can't place it: not enough [budget] budget.</outfitting.notice.notenoughbudget>
+  <outfitting.budget.tooltip>[class], tier [tier], Outfitting capacity upgrade level [level].</outfitting.budget.tooltip>
+  <outfitting.budget.tooltip.bars>Bars: full colour = in use, lighter = queued by the layout, grey = the item you're placing (red if it doesn't fit).</outfitting.budget.tooltip.bars>
+  <outfitting.notice.cantdrop>Can't drop it there: [reason].</outfitting.notice.cantdrop>
+  <outfitting.notice.cantmove>Can't move further: [reason].</outfitting.notice.cantmove>
+  <outfitting.notice.cantmirror>This item can't be mirrored.</outfitting.notice.cantmirror>
+  <outfitting.view.nosub>No submarine loaded</outfitting.view.nosub>
+  <outfitting.cursor.cantplace>Can't place here: [reason]</outfitting.cursor.cantplace>
+  <outfitting.cursor.notenoughbudget>Not enough [budget] budget</outfitting.cursor.notenoughbudget>
+  <outfitting.cursor.limitreached>Limit reached on this sub</outfitting.cursor.limitreached>
+  <outfitting.overlap.samez>same Z</outfitting.overlap.samez>
+  <outfitting.overlap.infront>in front</outfitting.overlap.infront>
+  <outfitting.overlap.behind>behind</outfitting.overlap.behind>
+  <outfitting.presence.moving>[player] (moving)</outfitting.presence.moving>
+  <outfitting.room.outside>(outside rooms)</outfitting.room.outside>
+  <outfitting.budget.noclass>No sub class</outfitting.budget.noclass>
+  <outfitting.settings.title>Outfitting settings</outfitting.settings.title>
+  <outfitting.settings.view>View</outfitting.settings.view>
+  <outfitting.settings.view.note>just for you, in every campaign</outfitting.settings.view.note>
+  <outfitting.settings.textureview>Use texture view</outfitting.settings.textureview>
+  <outfitting.settings.textureview.tooltip>Off (default): the live view, the sub as it is now, sharp at any zoom. On: a rendered image of the sub, like the vanilla preview window.</outfitting.settings.textureview.tooltip>
+  <outfitting.settings.textureresolution>Texture resolution</outfitting.settings.textureresolution>
+  <outfitting.settings.textureresolution.tooltip>Resolution of the texture view (regenerates). 8192 may not be supported by every GPU.</outfitting.settings.textureresolution.tooltip>
+  <outfitting.settings.itemsize>Item size</outfitting.settings.itemsize>
+  <outfitting.settings.itemsize.tooltip>How big the item tiles in the drawer are (the drawer itself keeps its size).</outfitting.settings.itemsize.tooltip>
+  <outfitting.settings.listtext>Change list text</outfitting.settings.listtext>
+  <outfitting.settings.listtext.tooltip>Text size of the change list entries.</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.campaign>Campaign</outfitting.settings.campaign>
+  <outfitting.settings.campaign.note>admin only, saved with the campaign</outfitting.settings.campaign.note>
+  <outfitting.settings.campaign.note.readonly>set by the campaign's admin, read-only</outfitting.settings.campaign.note.readonly>
+  <outfitting.settings.rules>Placement rules</outfitting.settings.rules>
+  <outfitting.settings.rules.tooltip>On (default): restrictive items can't overlap solid items, items must be inside the sub's rooms (Placement area), and the budget can't be exceeded. Breaking a rule: can't place or drop there, and Apply is disabled. Off: anything goes.</outfitting.settings.rules.tooltip>
+  <outfitting.settings.departure>Changes on departure only</outfitting.settings.departure>
+  <outfitting.settings.departure.tooltip>Off (default): Apply installs the changes right away. On: applied changes wait and are installed when the sub departs.</outfitting.settings.departure.tooltip>
+  <outfitting.settings.adminonly>Only admins can apply</outfitting.settings.adminonly>
+  <outfitting.settings.adminonly.tooltip>On (default): anyone can lay out changes, but only an admin (the host, or anyone with the Manage campaign permission) can press Apply / Discard. Off: anyone can. In single player you're the admin.</outfitting.settings.adminonly.tooltip>
+  <outfitting.settings.doors>Keep clear of doors</outfitting.settings.doors>
+  <outfitting.settings.doors.tooltip>On (default): doors and hatches count as solid at their full size, so restrictive items (lockers, cabinets…) can't be placed over or squeezed against them. Off: only the solid list counts. Needs Placement rules on.</outfitting.settings.doors.tooltip>
+  <outfitting.settings.refunds>Refundable installs</outfitting.settings.refunds>
+  <outfitting.settings.refunds.tooltip>On (default): removing an installed item gives back part of what it cost (the two percentages below): marks to the bank, materials to whoever applies (or to the sub on departure if they don't fit). It's counted at Apply, against what the new items cost. Cancelling an applied item before it's installed always refunds it in full.</outfitting.settings.refunds.tooltip>
+  <outfitting.settings.refundmarks>Marks returned %</outfitting.settings.refundmarks>
+  <outfitting.settings.refundmarks.tooltip>How much of the marks paid for an item come back when it's removed (default 50 %). Rounded down.</outfitting.settings.refundmarks.tooltip>
+  <outfitting.settings.refundmaterials>Materials returned %</outfitting.settings.refundmaterials>
+  <outfitting.settings.refundmaterials.tooltip>How much of the materials paid for an item come back when it's removed (default 100 %). Rounded down.</outfitting.settings.refundmaterials.tooltip>
+  <outfitting.settings.area>Placement area</outfitting.settings.area>
+  <outfitting.settings.area.tooltip>Where items may be placed (a rule; "Placement rules" switches the rules off). "Inside one room" = the whole item within a single hull.</outfitting.settings.area.tooltip>
+  <outfitting.settings.area.anywhere>Anywhere</outfitting.settings.area.anywhere>
+  <outfitting.settings.area.rooms>Inside rooms</outfitting.settings.area.rooms>
+  <outfitting.settings.area.oneroom>Inside one room</outfitting.settings.area.oneroom>
+  <outfitting.settings.hitbox.tooltip>How big other solid items count when checking overlaps, in % of their size (default 90 %, so items can be nudged a little closer). Items with their own hitbox size (e.g. valves, the reactor) use that instead.</outfitting.settings.hitbox.tooltip>
+  <outfitting.settings.hitbox>Solid hitbox size %</outfitting.settings.hitbox>
+  <outfitting.settings.budget.tooltip>How much fits on a sub: a preset, or Custom to set the numbers yourself.</outfitting.settings.budget.tooltip>
+  <outfitting.settings.budget.custom>Custom</outfitting.settings.budget.custom>
+  <outfitting.settings.budget.capacity>Capacity</outfitting.settings.budget.capacity>
+  <outfitting.settings.budget.pertier>Per tier above 1</outfitting.settings.budget.pertier>
+  <outfitting.settings.budget.perupgrade>Per upgrade level</outfitting.settings.budget.perupgrade>
+  <outfitting.settings.resetview>Reset view</outfitting.settings.resetview>
+  <outfitting.settings.resetview.tooltip>Your view settings back to their defaults.</outfitting.settings.resetview.tooltip>
+  <outfitting.settings.resetcampaign>Reset campaign</outfitting.settings.resetcampaign>
+  <outfitting.settings.resetcampaign.tooltip>This campaign's settings back to their defaults.</outfitting.settings.resetcampaign.tooltip>
+  <outfitting.size.small>Small</outfitting.size.small>
+  <outfitting.size.medium>Medium</outfitting.size.medium>
+  <outfitting.size.large>Large</outfitting.size.large>
+  <outfitting.settings.budget.custom.tooltip>Custom budget: [structural] (left) and [amenities] (right).</outfitting.settings.budget.custom.tooltip>
+  <outfitting.preset.tight>Tight</outfitting.preset.tight>
+  <outfitting.preset.standard>Standard</outfitting.preset.standard>
+  <outfitting.preset.generous>Generous</outfitting.preset.generous>
+  <outfitting.tip.free>Free</outfitting.tip.free>
+  <outfitting.tip.limitreached>Limit reached: [count] of [max] on this sub</outfitting.tip.limitreached>
+  <outfitting.tip.limited>Limited: [count] of [max] on this sub</outfitting.tip.limited>
+  <outfitting.tip.sharedlimitreached>Shared limit reached: [count] of [max] on this sub</outfitting.tip.sharedlimitreached>
+  <outfitting.tip.sharedlimit>Shared limit: [count] of [max] on this sub</outfitting.tip.sharedlimit>
+  <outfitting.tip.restrictive>Keeps clear of solid items, inside rooms</outfitting.tip.restrictive>
+  <outfitting.tip.unrestrictive>May overlap anything, inside rooms</outfitting.tip.unrestrictive>
+  <outfitting.tip.free.placement>No placement rules</outfitting.tip.free.placement>
+  <outfitting.tip.size.fixed>Fixed size ([size]%)</outfitting.tip.size.fixed>
+  <outfitting.tip.size>Size [min]–[max]%</outfitting.tip.size>
+  <outfitting.tip.colorable>Colour can be picked</outfitting.tip.colorable>
+  <outfitting.tip.rotatable>Can be rotated</outfitting.tip.rotatable>
+  <outfitting.tip.linkable>Can be linked (Space + click when selected)</outfitting.tip.linkable>
+  <outfitting.tip.sharedwith>Limit shared with: [items]</outfitting.tip.sharedwith>
+  <outfitting.tip.paidatapply>Paid at Apply: marks from the bank, materials from you and the sub.</outfitting.tip.paidatapply>
+  <outfitting.tip.holdfordetails>Hold [key] for details</outfitting.tip.holdfordetails>
+  <outfitting.colour.tooltip>The item's colour (like the sub editor's sprite colour). Click the swatch for a colour picker.</outfitting.colour.tooltip>
+  <outfitting.colour>Colour</outfitting.colour>
+  <outfitting.colour.pick>Pick a colour</outfitting.colour.pick>
+  <outfitting.colour.title>Colour: [item]</outfitting.colour.title>
+  <outfitting.colour.hue>Hue</outfitting.colour.hue>
+  <outfitting.colour.saturation>Saturation</outfitting.colour.saturation>
+  <outfitting.colour.value>Value</outfitting.colour.value>
+  <outfitting.link.hint>Space + click a lavender item: link / unlink</outfitting.link.hint>
+  <outfitting.link.click.unlink>Click: unlink [item]</outfitting.link.click.unlink>
+  <outfitting.link.click.link>Click: link to [item]</outfitting.link.click.link>
+  <outfitting.link.click>Click a lavender item to link or unlink it</outfitting.link.click>
+  <outfitting.links.one>1 link</outfitting.links.one>
+  <outfitting.links.many>[count] links</outfitting.links.many>
+  <outfitting.overlap.group.outfitting>Outfitting items</outfitting.overlap.group.outfitting>
+  <outfitting.overlap.group.machines>Machines</outfitting.overlap.group.machines>
+  <outfitting.overlap.group.storage>Storage</outfitting.overlap.group.storage>
+  <outfitting.overlap.group.electrical>Electrical</outfitting.overlap.group.electrical>
+  <outfitting.overlap.group.decorative>Decorative</outfitting.overlap.group.decorative>
+  <outfitting.overlap.group.other>Other items</outfitting.overlap.group.other>
+  <outfitting.overlap.group.walls>Walls</outfitting.overlap.group.walls>
+  <outfitting.overlap.group.background>Background</outfitting.overlap.group.background>
+  <outfitting.problem.overlaps>it would overlap a solid item</outfitting.problem.overlaps>
+  <outfitting.problem.oneroom>it must be inside a single room</outfitting.problem.oneroom>
+  <outfitting.problem.rooms>it must be inside the sub's rooms</outfitting.problem.rooms>
+  <outfitting.button.tooltip>Outfitting: lay out lockers, storage and fittings on this sub.</outfitting.button.tooltip>
+
+  <!-- the library's items and upgrade (names the game looks up itself) -->
+  <EntityName.outfitting_graffiti_fish>Graffiti: Fish</EntityName.outfitting_graffiti_fish>
+  <EntityDescription.outfitting_graffiti_fish>Spray-painted fish. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_fish>
+  <EntityName.outfitting_graffiti_splatter>Graffiti: Splatter</EntityName.outfitting_graffiti_splatter>
+  <EntityDescription.outfitting_graffiti_splatter>A spray-paint splatter. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_splatter>
+  <EntityName.outfitting_graffiti_star>Graffiti: Star</EntityName.outfitting_graffiti_star>
+  <EntityDescription.outfitting_graffiti_star>A spray-painted star. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_star>
+  <EntityName.outfitting_graffiti_face>Graffiti: Face</EntityName.outfitting_graffiti_face>
+  <EntityDescription.outfitting_graffiti_face>A dizzy spray-painted face. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_face>
+  <EntityName.outfitting_graffiti_resistance>Graffiti: Resistance</EntityName.outfitting_graffiti_resistance>
+  <EntityDescription.outfitting_graffiti_resistance>A raised fist. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_resistance>
+  <EntityName.outfitting_graffiti_husk>Graffiti: Husk</EntityName.outfitting_graffiti_husk>
+  <EntityDescription.outfitting_graffiti_husk>A husk-infested skull. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_husk>
+  <EntityName.outfitting_graffiti_clown>Graffiti: Clown</EntityName.outfitting_graffiti_clown>
+  <EntityDescription.outfitting_graffiti_clown>Honk. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_clown>
+  <UpgradeCategory.outfitting>Outfitting</UpgradeCategory.outfitting>
+  <UpgradeName.outfitting_capacity>Outfitting capacity</UpgradeName.outfitting_capacity>
+  <UpgradeDescription.outfitting_capacity>More room for outfitting: raises the sub's structural and amenities budgets.</UpgradeDescription.outfitting_capacity>
+
+</infotexts>
