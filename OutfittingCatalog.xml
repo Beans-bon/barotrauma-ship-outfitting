@@ -99,40 +99,45 @@
                  outfitting.features="decorative"
                  outfitting.cost="outfitting.amenities:20" />
 
-  <!-- storage (inventories), 3 structural -->
-  <OutfittingRef outfitting.ref="extinguisherbracket"
-                 outfitting.placement="restrictive"
-                 outfitting.solid="true"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5" />
-
   <!-- storage (inventories), 5 structural -->
   <OutfittingRef outfitting.ref="opdeco_medcompartment2"
                  outfitting.placement="restrictive"
                  outfitting.solid="true"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:5;outfitting.amenities:5" />
+                 outfitting.scale="0.9,1.25,1"
+                 outfitting.cost="outfitting.structural:5;outfitting.amenities:5;iron:1" />
 
   <!-- storage (inventories), 8 structural -->
   <OutfittingRef outfitting.ref="opdeco_medcompartment1,opdeco_trashcan"
                  outfitting.placement="restrictive"
                  outfitting.solid="true"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5" />
+                 outfitting.scale="0.9,1.25,1"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5;iron:1" />
 
   <!-- storage (inventories), 15 structural -->
-  <OutfittingRef outfitting.ref="opdeco_cabinetsdorm,opdeco_medcompartment3"
+  <OutfittingRef outfitting.ref="opdeco_cabinetsdorm,opdeco_medcompartment3,suppliescabinet"
                  outfitting.placement="restrictive"
                  outfitting.solid="true"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:15;outfitting.amenities:5" />
+                 outfitting.scale="0.9,1.25,1"
+                 outfitting.cost="outfitting.structural:15;outfitting.amenities:5;iron:2" />
 
-  <!-- weapon holder: one slot, priced like storage but not solid and free to overlap (hang it on other things) -->
+  <!-- weapon holder: one slot, priced like storage but not solid and free to overlap (hang it on other things); resizable 95-105 % so the weapon in it still fits -->
   <OutfittingRef outfitting.ref="weaponholder"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.solid="false"
-                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5;iron:1" />
+
+  <!-- fire extinguisher bracket: resizable 95-105 % so the extinguisher in it still fits -->
+  <OutfittingRef outfitting.ref="extinguisherbracket"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5;iron:1" />
 
   <!-- simple bed -->
   <OutfittingRef outfitting.ref="opdeco_prisonbed"

@@ -37,12 +37,45 @@
                  outfitting.features="decorative"
                  outfitting.cost="outfitting.amenities:6" />
 
-  <!-- trash can (Descendants; a variant of the vanilla one, same inventory), 8 structural -->
+  <!-- small storage (Descendants): trash can (a variant of the vanilla one), supplies cabinet, cabinets, 7 structural -->
   <OutfittingRef outfitting.ref="descendanttrashcan"
                  outfitting.placement="restrictive"
                  outfitting.solid="true"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5" />
+                 outfitting.scale="0.9,1.25,1"
+                 outfitting.cost="outfitting.structural:7;outfitting.amenities:10;outfitting.marks:25;aluminium:1;plastic:1" />
+
+  <!-- small storage (Descendants): trash can (a variant of the vanilla one), supplies cabinet, cabinets, 14 structural -->
+  <OutfittingRef outfitting.ref="descendantsuppliescabinet,descendantcabinet,descendantofficeshelf"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.9,1.25,1"
+                 outfitting.cost="outfitting.structural:14;outfitting.amenities:10;outfitting.marks:25;aluminium:1;plastic:1" />
+
+  <!-- fire extinguisher bracket (Descendants) -->
+  <OutfittingRef outfitting.ref="descendantextinguisherbracket"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:10;outfitting.marks:15;plastic:1" />
+
+  <!-- weapon rack (Descendants, 4 slots): may be placed over other things but is solid itself, with a small hitbox (60 %) since it is chunky -->
+  <OutfittingRef outfitting.ref="descendantweaponholder"
+                 outfitting.placement="unrestrictive"
+                 outfitting.solid="true"
+                 outfitting.hitbox="0.6"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.cost="outfitting.structural:9;outfitting.amenities:10;outfitting.marks:50;aluminium:1;plastic:1" />
+
+  <!-- sleeping pod (Descendants, the single one): the simple bed with the Descendants rule -->
+  <OutfittingRef outfitting.ref="descendantsleepingpod1"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:9;outfitting.amenities:25;aluminium:1;plastic:1" />
 
   <!-- dining table (Descendants) -->
   <OutfittingRef outfitting.ref="outfitting_descendantdiningtable"
