@@ -16,7 +16,7 @@
   <UpgradeCategory identifier="outfitting" items="navterminal,shuttlenavterminal" />
 
   <UpgradeModule identifier="outfitting_capacity" maxlevel="5" categories="outfitting">
-    <Price baseprice="1500" increaselow="+0%" increasehigh="+200%" />
+    <Price baseprice="1500" increaselow="+0%" increasehigh="+300%" />
     <MaxLevel tier="1" level="3" />
     <MaxLevel tier="2" level="3" />
     <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="128,0,128,128" origin="0.5,0.5" />

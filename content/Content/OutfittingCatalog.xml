@@ -19,17 +19,17 @@
     load order wins, attribute by attribute) or add presets.
   -->
   <OutfittingBudget outfitting.preset="tight"
-                    outfitting.capacity="outfitting.structural:100;outfitting.amenities:60"
-                    outfitting.tierbonus="outfitting.structural:35;outfitting.amenities:15"
-                    outfitting.upgradebonus="outfitting.structural:20;outfitting.amenities:10" />
+                    outfitting.capacity="outfitting.structural:115;outfitting.amenities:75"
+                    outfitting.tierbonus="outfitting.structural:20;outfitting.amenities:20"
+                    outfitting.upgradebonus="outfitting.structural:40;outfitting.amenities:10" />
   <OutfittingBudget outfitting.preset="standard"
                     outfitting.capacity="outfitting.structural:150;outfitting.amenities:100"
-                    outfitting.tierbonus="outfitting.structural:50;outfitting.amenities:25"
-                    outfitting.upgradebonus="outfitting.structural:25;outfitting.amenities:15" />
+                    outfitting.tierbonus="outfitting.structural:25;outfitting.amenities:25"
+                    outfitting.upgradebonus="outfitting.structural:50;outfitting.amenities:15" />
   <OutfittingBudget outfitting.preset="generous"
-                    outfitting.capacity="outfitting.structural:220;outfitting.amenities:150"
-                    outfitting.tierbonus="outfitting.structural:70;outfitting.amenities:35"
-                    outfitting.upgradebonus="outfitting.structural:35;outfitting.amenities:20" />
+                    outfitting.capacity="outfitting.structural:200;outfitting.amenities:135"
+                    outfitting.tierbonus="outfitting.structural:35;outfitting.amenities:35"
+                    outfitting.upgradebonus="outfitting.structural:65;outfitting.amenities:20" />
 
   <!--
     DRAWER FILTERS (after the vanilla category buttons, behind a divider): the features Storage / Functional / Decorative

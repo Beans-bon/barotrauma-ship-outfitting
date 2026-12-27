@@ -22,8 +22,8 @@ Every element and attribute, with example values:
   <!-- Budget preset. The campaign admin picks one in the Outfitting settings. -->
   <OutfittingBudget outfitting.preset="standard"
                     outfitting.capacity="outfitting.structural:150;outfitting.amenities:100"
-                    outfitting.tierbonus="outfitting.structural:50;outfitting.amenities:25"
-                    outfitting.upgradebonus="outfitting.structural:25;outfitting.amenities:15" />
+                    outfitting.tierbonus="outfitting.structural:25;outfitting.amenities:25"
+                    outfitting.upgradebonus="outfitting.structural:50;outfitting.amenities:15" />
 
   <!-- Icon of a drawer filter label (used by outfitting.labels below). -->
   <OutfittingLabel outfitting.name="Furniture" outfitting.icon="CategoryButton.Misc" />

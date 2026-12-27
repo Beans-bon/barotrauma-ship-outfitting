@@ -147,7 +147,7 @@ public readonly record struct OutfittingItemData(bool Solid, float? HitboxScale,
 public sealed record OutfittingBudgetConfig(Identifier Id, OutfittingCost Base, OutfittingCost PerTier, OutfittingCost PerUpgradeLevel)
 {
     public static readonly Identifier StandardId = "standard".ToIdentifier();
-    public static readonly OutfittingBudgetConfig Standard = new(StandardId, new OutfittingCost(150, 100), new OutfittingCost(50, 25), new OutfittingCost(25, 15));
+    public static readonly OutfittingBudgetConfig Standard = new(StandardId, new OutfittingCost(150, 100), new OutfittingCost(25, 25), new OutfittingCost(50, 15));
 
     /// <summary>"standard" → "Standard".</summary>
     public string DisplayName => Id.IsEmpty ? "?" : char.ToUpperInvariant(Id.Value[0]) + Id.Value[1..];
