@@ -10,57 +10,42 @@
     sprite rectangles and the faint white paint (spritecolor alpha 90) are the vanilla decals'.
 
     Static decoration like vanilla's op_ items: no body, not interactable. Depth 0.89: in front of the walls, behind other
-    items (the game keeps item depth at 0.9 or less). Outfitting data in the <Outfitting> component: may overlap anything
-    inside rooms, colourable, resizable 50–200 %, 5 amenities points.
+    items (the game keeps item depth at 0.9 or less). Their Outfitting data is in OutfittingCatalog.xml.
   -->
 
   <Item name="Graffiti: Fish" identifier="bean_graffiti_fish" description="Spray-painted fish. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="986,34,214,239" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Splatter" identifier="bean_graffiti_splatter" description="A spray-paint splatter. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1200,34,244,236" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Star" identifier="bean_graffiti_star" description="A spray-painted star. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1477,44,173,175" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Face" identifier="bean_graffiti_face" description="A dizzy spray-painted face. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1675,34,176,166" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Resistance" identifier="bean_graffiti_resistance" description="A raised fist. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1866,34,140,198" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Husk" identifier="bean_graffiti_husk" description="A husk-infested skull. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1250,299,175,163" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
   <Item name="Graffiti: Clown" identifier="bean_graffiti_clown" description="Honk. Pick its colour in the Outfitting window."
         category="Decorative" tags="decoration" noninteractable="true" scale="0.5" spritecolor="255,255,255,90">
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1489,287,205,181" depth="0.89" origin="0.5,0.5" />
-    <Outfitting outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
-                outfitting.cost="outfitting.amenities:5" />
   </Item>
 
 </Items>

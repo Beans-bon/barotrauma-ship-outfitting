@@ -7,8 +7,8 @@
   machines" rule: plenty of functional items, like pumps and vents, are fine to place over). Any mod can change it with
   its own catalog: outfitting.solid="true" adds, "false" removes (later in load order wins). Items are referenced by
   exact identifier only. These entries have no outfitting.placement, so they only describe the items; placeable items
-  come from other catalogs (e.g. ShipOutfittingVanilla) and from items' own <Outfitting> component (ShipOutfitting's own
-  graffiti in OutfittingItems.xml). Format: see OutfittingDefinitions.
+  come from other catalogs (e.g. ShipOutfittingVanilla), from outfitting.* attributes on items, and from the
+  graffiti entry below (ShipOutfitting's own items, OutfittingItems.xml). Format: see OutfittingDefinitions.
 -->
 <OutfittingCatalog>
 
@@ -40,6 +40,12 @@
   <OutfittingLabel outfitting.name="Storage" outfitting.icon="OutfittingIcon.Storage" />
   <OutfittingLabel outfitting.name="Functional" outfitting.icon="OutfittingIcon.Functional" />
   <OutfittingLabel outfitting.name="Decorative" outfitting.icon="OutfittingIcon.Decorative" />
+
+  <!-- ShipOutfitting's own placeables (OutfittingItems.xml): may overlap anything inside rooms, colourable,
+       resizable 50–200 %, 5 amenities points. -->
+  <OutfittingRef outfitting.ref="bean_graffiti_fish,bean_graffiti_splatter,bean_graffiti_star,bean_graffiti_face,bean_graffiti_resistance,bean_graffiti_husk,bean_graffiti_clown"
+                 outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.scale="0.5,2,1"
+                 outfitting.cost="outfitting.amenities:5" />
 
   <!-- Command -->
   <OutfittingRef outfitting.ref="navterminal,shuttlenavterminal,sonarmonitor,statusmonitor,surveillancecenter" outfitting.solid="true" />

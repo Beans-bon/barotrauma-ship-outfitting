@@ -38,7 +38,7 @@ internal readonly record struct ItemRules(OverlapGroup Group, bool Solid, Placem
 ///  - restrictive: may not overlap any *solid* item, and must be inside the sub's rooms.
 ///  - unrestrictive: must be inside the rooms only.   - free: no rules.
 /// Solid = outfitting.solid in the catalogs (ShipOutfitting's own base list + any mod's additions/removals, or an item's
-/// own <Outfitting> component). A placed item is solid only if it's on that list too. The *other* items' hitboxes
+/// own outfitting.* attributes). A placed item is solid only if it's on that list too. The *other* items' hitboxes
 /// are shrunk (their own Hitbox entry, else the campaign's hitbox size setting) so things can be nudged close; the item being
 /// placed keeps its full size (shrinking both would double the allowance). Items marked for removal don't count.
 /// Hulls: any rooms, or one single hull, per setting.

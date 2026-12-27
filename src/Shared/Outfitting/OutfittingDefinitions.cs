@@ -201,10 +201,12 @@ public sealed record OutfittingBudgetConfig(Identifier Id, OutfittingCost Base, 
 /// outfitting.cost.&lt;class&gt; (scout, attack, transport) replaces outfitting.cost completely on subs of that class.
 /// An entry with a placement other than none makes the item placeable; an entry without one only describes it.
 ///
-/// Item XML: a mod's own item can use the same attributes (except outfitting.ref) in its own &lt;Outfitting/&gt;
-/// component. The component makes the item placeable (restrictive) unless it says outfitting.placement="none".
+/// Item XML (optional, 1.1.0): a mod's own item can carry the same attributes (except outfitting.ref) directly on its
+/// &lt;Item&gt; element; the game ignores attributes it doesn't know. Same rule as a catalog entry: placeable only with an
+/// outfitting.placement. (The &lt;Outfitting/&gt; item component of 1.0.0 was removed: Lua can't add item components, and
+/// the catalog does the same job. A leftover one is reported in the game log.)
 ///
-/// Order: the item's own component first, then the catalogs in content package load order (and file order); for each
+/// Order: the item's own attributes first, then the catalogs in content package load order (and file order); for each
 /// item, the last matching entry wins, attribute by attribute (an entry only changes what it specifies). References to
 /// items that don't exist (mod not enabled), unknown attributes and bad values are skipped and listed in the game log
 /// (F3 console) whenever the catalogs are (re)loaded.
@@ -215,8 +217,8 @@ public static class OutfittingDefinitions
     public const string RefName = "OutfittingRef";
     public const string BudgetName = "OutfittingBudget";
     public const string LabelName = "OutfittingLabel";
-    /// <summary>The item component's element name (= its class name, ShipOutfitting.Components.Outfitting).</summary>
-    public const string ComponentName = "Outfitting";
+    /// <summary>The item component of 1.0.0 (removed in 1.1.0), only looked for to point leftovers at the new way.</summary>
+    private const string RemovedComponentName = "Outfitting";
 
     public const string Prefix = "outfitting.";
     /// <summary>outfitting.hitbox can go above 1 (bigger than the item, for small interactables like valves).</summary>
@@ -234,7 +236,7 @@ public static class OutfittingDefinitions
         { "Placeable", "NotPlaceable", "Solid", "NotSolid", "Hitbox", "Budget", "TierBonus", "UpgradeBonus" };
     private const string OldRootName = "ShipOutfitting";
 
-    /// <summary>The attributes of one &lt;OutfittingRef&gt; or &lt;Outfitting&gt; component, parsed once (null = not given).</summary>
+    /// <summary>The attributes of one &lt;OutfittingRef&gt; or one item's &lt;Item&gt; element, parsed once (null = not given).</summary>
     private sealed class Attributes
     {
         public HashSet<Identifier> Items = new();
@@ -276,7 +278,7 @@ public static class OutfittingDefinitions
     public static string? LabelIcon(string label) => labelIcons.TryGetValue(label, out string? icon) ? icon : null;
 
     private static readonly List<Attributes> entries = new();
-    private static readonly Dictionary<ItemPrefab, Attributes> components = new();
+    private static readonly Dictionary<ItemPrefab, Attributes> itemAttributes = new();
     private static readonly Dictionary<ItemPrefab, OutfittingItemData> resolved = new();
     private static readonly List<string> skipped = new();
     private static string signature = "";
@@ -294,7 +296,7 @@ public static class OutfittingDefinitions
         signature = newSignature;
 
         entries.Clear();
-        components.Clear();
+        itemAttributes.Clear();
         resolved.Clear();
         skipped.Clear();
         presets.Clear();
@@ -302,24 +304,24 @@ public static class OutfittingDefinitions
         labelIcons.Clear();
         int fileCount = 0;
 
-        // items' own <Outfitting> components
+        // items' own outfitting.* attributes on their <Item> element
         foreach (ItemPrefab prefab in ItemPrefab.Prefabs)
         {
-            foreach (XElement e in prefab.ConfigElement.Element.Elements())
+            XElement item = prefab.ConfigElement.Element;
+            string where = $"{prefab.ContentPackage?.Name ?? "?"}: item '{prefab.Identifier}'";
+            foreach (XElement e in item.Elements())
             {
                 string name = e.Name.LocalName;
-                string where = $"{prefab.ContentPackage?.Name ?? "?"}: item '{prefab.Identifier}'";
-                if (name.Equals(OldRootName, StringComparison.OrdinalIgnoreCase))
+                if (name.Equals(RemovedComponentName, StringComparison.OrdinalIgnoreCase) || name.Equals(OldRootName, StringComparison.OrdinalIgnoreCase))
                 {
-                    skipped.Add($"{where}: old component <{OldRootName}>, rename it to <{ComponentName}>");
-                    continue;
+                    skipped.Add($"{where}: the <{name}> component was removed in 1.1.0, not read. Move its outfitting.* attributes " +
+                                $"onto the <Item> element, or into an <{RefName}> in a catalog.");
                 }
-                if (!name.Equals(ComponentName, StringComparison.OrdinalIgnoreCase)) { continue; }
-                var attributes = ParseAttributes(e, where, isComponent: true);
-                attributes.Placeable ??= true; // the component makes its item placeable unless it says "none"
-                attributes.Source = prefab.ContentPackage?.Name ?? "item XML";
-                components[prefab] = attributes;
             }
+            if (!item.Attributes().Any(a => a.Name.LocalName.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase))) { continue; }
+            var attributes = ParseAttributes(item, where, onItem: true);
+            attributes.Source = prefab.ContentPackage?.Name ?? "item XML";
+            itemAttributes[prefab] = attributes;
         }
 
         // catalog files
@@ -351,7 +353,7 @@ public static class OutfittingDefinitions
                     continue;
                 }
 
-                var attributes = ParseAttributes(e, $"{source}: <{RefName}>", isComponent: false);
+                var attributes = ParseAttributes(e, $"{source}: <{RefName}>", onItem: false);
                 attributes.Source = source;
                 if (attributes.Items.Count > 0) { entries.Add(attributes); }
             }
@@ -360,7 +362,7 @@ public static class OutfittingDefinitions
 
         // what was left out, for catalog authors (the debug commands were removed, user decision 2026-12-26). A plain message,
         // not a warning: a compatibility catalog naming another mod's items is normal while that mod isn't enabled.
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: {fileCount} catalog file(s), {entries.Count} entries, {components.Count} item component(s)" +
+        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: {fileCount} catalog file(s), {entries.Count} entries, {itemAttributes.Count} item(s) with outfitting.* attributes" +
             (skipped.Count > 0 ? $", {skipped.Count} skipped:" : "."), Microsoft.Xna.Framework.Color.LightGray);
         foreach (string s in skipped) { Plugin.Log.NewMessage($"{Plugin.LogPrefix}   skipped: {s}", Microsoft.Xna.Framework.Color.LightGray); }
     }
@@ -401,7 +403,7 @@ public static class OutfittingDefinitions
             if (a.Colorable is bool c) { colorable = c; }
         }
 
-        if (components.TryGetValue(prefab, out var own)) { Apply(own); }
+        if (itemAttributes.TryGetValue(prefab, out var own)) { Apply(own); }
         foreach (Attributes entry in entries)
         {
             if (entry.Items.Contains(prefab.Identifier)) { Apply(entry); }
@@ -423,7 +425,8 @@ public static class OutfittingDefinitions
 
     // ── parsing ───────────────────────────────────────────────────────────────
 
-    private static Attributes ParseAttributes(XElement e, string where, bool isComponent)
+    /// <param name="onItem">true: an &lt;Item&gt; element (its other attributes are the game's; no outfitting.ref).</param>
+    private static Attributes ParseAttributes(XElement e, string where, bool onItem)
     {
         var a = new Attributes();
         foreach (XAttribute attribute in e.Attributes())
@@ -432,13 +435,13 @@ public static class OutfittingDefinitions
             string value = attribute.Value.Trim();
             if (!name.StartsWith(Prefix))
             {
-                // a component can carry the game's own component attributes; a reference has nothing else
-                if (!isComponent) { skipped.Add($"{where}: unknown attribute '{attribute.Name.LocalName}' (all attributes start with '{Prefix}')"); }
+                // an <Item> carries the game's own attributes; a reference has nothing else
+                if (!onItem) { skipped.Add($"{where}: unknown attribute '{attribute.Name.LocalName}' (all attributes start with '{Prefix}')"); }
                 continue;
             }
             switch (name)
             {
-                case "outfitting.ref" when !isComponent:
+                case "outfitting.ref" when !onItem:
                     foreach (string part in value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                     {
                         Identifier id = part.ToIdentifier();

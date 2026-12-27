@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<ContentPackage name="%ModName%" modversion="1.0.0">
+<ContentPackage name="%ModName%" modversion="1.1.0">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
   <!-- Outfitting base catalog (budget presets, solid list), read by the plugin itself -->
   <Other file="%ModDir%/Content/OutfittingCatalog.xml" />

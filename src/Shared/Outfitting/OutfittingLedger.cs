@@ -127,7 +127,7 @@ internal static class OutfittingLedger
     public static bool IsMirror => GameMain.NetworkMember is { IsClient: true };
 
     /// <summary>
-    /// Items that can be placed: those marked placeable in the catalogs or by an item's own &lt;Outfitting&gt; component
+    /// Items that can be placed: those marked placeable in the catalogs or by an item's own outfitting.* attributes
     /// (see OutfittingDefinitions).
     /// </summary>
     public static IReadOnlyList<Identifier> Placeables =>

@@ -6,7 +6,8 @@ which items can be placed comes from catalog files in other mods.
 
 ## Adding items
 
-Add an XML file to your mod and list it in your `filelist.xml`:
+Items are made placeable by a catalog: any XML file in your mod whose root element is `<OutfittingCatalog>`, listed in
+your `filelist.xml` as an `<Other>` file. The file name doesn't matter:
 
 ```xml
 <Other file="%ModDir%/OutfittingCatalog.xml" />
@@ -77,10 +78,18 @@ given; a new id adds a preset.
 | `outfitting.linkmax` | How many links it can have. | no limit |
 | `outfitting.description` | Replaces the item's description in the drawer tooltip. | the item's own |
 
-Your own items can carry the same attributes (without `outfitting.ref`) in an `<Outfitting ... />` component in the
-item's XML; the component alone makes the item placeable (`restrictive`). For each item, the component comes first,
-then catalogs in mod load order; the last value given for an attribute wins. Unknown items, attributes and bad values
-are listed in the game log (F3) when the catalogs load.
+Instead of a catalog entry, your own items can carry the same attributes (without `outfitting.ref`) directly on their
+`<Item>` element; the game ignores attributes it doesn't know:
+
+```xml
+<Item identifier="mycabinet" ... outfitting.placement="restrictive" outfitting.cost="outfitting.structural:25">
+```
+
+For each item, its own attributes come first, then catalogs in mod load order; the last value given for an attribute
+wins. Unknown items, attributes and bad values are listed in the game log (F3) when the catalogs load.
+
+(1.0.0 also had an `<Outfitting ... />` element inside `<Item>`. It was removed in 1.1.0; leftover ones are listed in
+the game log, and the game reports them as an unknown component.)
 
 ## Building
 
