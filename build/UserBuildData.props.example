@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    Optional. Copy to UserBuildData.props (same folder, not committed) to build somewhere other than out\, e.g. straight
+    into the game's LocalMods folder. The mod folder is created inside it as <ModDeployDir>\ShipOutfitting.
+  -->
+  <PropertyGroup>
+    <ModDeployDir>C:\Program Files (x86)\Steam\steamapps\common\Barotrauma\LocalMods</ModDeployDir>
+  </PropertyGroup>
+</Project>

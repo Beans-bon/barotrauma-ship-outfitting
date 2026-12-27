@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Applies to every project file in this folder. Their code is in ..\src, so nothing is picked up automatically (each
+    .props lists what it compiles), and each project gets its own obj\ and bin\ folder in the repo root (they would
+    otherwise share one and break each other when built together).
+  -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+</Project>

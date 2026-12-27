@@ -1,0 +1,21 @@
+# Build output
+out/
+obj/
+bin/
+tools/PluginToolbox/Build/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+
+# Local build settings (see UserBuildData.props.example)
+UserBuildData.props
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db

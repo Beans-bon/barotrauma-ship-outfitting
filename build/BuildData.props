@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- No spaces or special characters (periods are fine). Content mods that depend on this one use the same name. -->
+    <ModName>ShipOutfitting</ModName>
+    <RepositoryURL>https://github.com/Beans-bon/barotrauma-ship-outfitting</RepositoryURL>
+    <!-- Build against the publicized game assemblies (access to non-public members). Not used by this mod. -->
+    <UsePublicizedAssemblies>false</UsePublicizedAssemblies>
+  </PropertyGroup>
+
+  <!-- Optional local override of ModDeployDir (see UserBuildData.props.example); default: out\ in the repo root. -->
+  <Import Project="UserBuildData.props" Condition="Exists('$(MSBuildThisFileDirectory)UserBuildData.props')" />
+  <PropertyGroup>
+    <ModDeployDir Condition="'$(ModDeployDir)' == ''">$(MSBuildThisFileDirectory)..\out</ModDeployDir>
+  </PropertyGroup>
+</Project>

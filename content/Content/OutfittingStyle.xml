@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ShipOutfitting UI styles (a UIStyle file: adds styles next to vanilla's, overrides nothing).
+  Art: Content/UI/OutfittingUI.png (512 × 512, sourcerect = x,y,width,height in pixels from the top-left corner).
+
+  OutfittingButton: the "Outfitting" button in the upgrade store, in the status monitor buttons' style (an image
+  button with its own art per state, no text, full colour: the style colours are white). Three states stacked in the
+  sheet: normal (None), highlighted (Hover / HoverSelected / Selected), clicked (Pressed). All three rects must be the
+  same size; the code sizes the button by the art's aspect ratio (92 × 68 here).
+
+  OutfittingIcon.*: the drawer's own filter icons (Storage / Functional / Decorative), named by the base catalog's
+  <OutfittingLabel outfitting.icon="…"> entries. 64 × 64 cells with a margin, like vanilla's CategoryButton.* icons, in
+  light grey / white: the colours below tint them (idle green-grey, hover light grey, selected white).
+
+  The "Outfitting capacity" upgrade icon (128 × 128 at 128,0) is set in OutfittingUpgrades.xml.
+-->
+<style>
+  <OutfittingButton color="255,255,255,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255" disabledcolor="125,125,125,255" pressedcolor="255,255,255,255">
+    <Sprite name="OutfittingButton.None" texture="%ModDir%/Content/UI/OutfittingUI.png" state="None" sourcerect="258,14,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Hover" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Hover" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.HoverSelected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="HoverSelected" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Selected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Selected" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Pressed" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Pressed" sourcerect="258,198,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+  </OutfittingButton>
+
+  <OutfittingIcon.Storage color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingIcon.Storage" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="64,0,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingIcon.Storage>
+  <OutfittingIcon.Functional color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingIcon.Functional" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="0,64,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingIcon.Functional>
+  <OutfittingIcon.Decorative color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingIcon.Decorative" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="0,0,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingIcon.Decorative>
+</style>

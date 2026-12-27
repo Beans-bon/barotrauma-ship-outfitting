@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  ShipOutfitting: the "Outfitting capacity" upgrade in the vanilla upgrade store. Each level raises the sub's Outfitting
+  budgets by the outfitting.upgradebonus numbers of the budget preset in use (OutfittingCatalog.xml) (the plugin reads the level; the upgrade itself changes
+  nothing on any item).
+
+  The category targets the nav terminal only so the entry shows for every sub (vanilla shows a category when the sub has
+  items it applies to); the upgrade has no effect on the terminal. Icon: Content/UI/OutfittingUI.png.
+-->
+<UpgradeModules>
+  <UpgradeCategory identifier="so_outfitting" name="Outfitting" items="navterminal,shuttlenavterminal" />
+
+  <UpgradeModule identifier="so_outfittingcapacity" maxlevel="5" categories="so_outfitting"
+                 name="Outfitting capacity"
+                 description="More room for outfitting: raises the sub's structural and amenities budgets.">
+    <Price baseprice="1500" increaselow="+0%" increasehigh="+200%" />
+    <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
+  </UpgradeModule>
+</UpgradeModules>

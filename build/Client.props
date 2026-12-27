@@ -1,0 +1,34 @@
+<Project>
+  <!-- Common to the Windows / Linux / Mac client projects; each of those only sets its platform. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);CLIENT</DefineConstants>
+    <BuildTarget>Client</BuildTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <Import Project="BuildData.props" />
+  <Import Project="Shared.props" />
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)..\src\Client\**\*.cs" LinkBase="Client" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>$(ModName)</RootNamespace>
+    <AssemblyName>$(ModName)$(BuildTarget)</AssemblyName>
+  </PropertyGroup>
+
+  <!-- puts the dll into the mod folder: <ModDeployDir>\<ModName>\<Windows|Linux|Mac>\Client -->
+  <Target Name="CopyFiles" AfterTargets="Build">
+    <ItemGroup>
+      <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).deps.json" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).pdb" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModDeployDir)\$(ModName)\$(PlatformName)\$(BuildTarget)" />
+  </Target>
+</Project>

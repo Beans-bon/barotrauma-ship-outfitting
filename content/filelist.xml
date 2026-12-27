@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPackage name="%ModName%" modversion="1.0.0">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <!-- Outfitting base catalog (budget presets, solid list), read by the plugin itself -->
+  <Other file="%ModDir%/Content/OutfittingCatalog.xml" />
+  <!-- "Outfitting capacity" upgrade in the upgrade store (raises the budgets) -->
+  <UpgradeModules file="%ModDir%/Content/OutfittingUpgrades.xml" />
+  <!-- UI styles: the Outfitting button in the upgrade store and the drawer's filter icons (art: Content/UI/OutfittingUI.png) -->
+  <UIStyle file="%ModDir%/Content/OutfittingStyle.xml" />
+  <!-- the library's own placeables: colourable graffiti (vanilla art, referenced) -->
+  <Item file="%ModDir%/Content/OutfittingItems.xml" />
+</ContentPackage>

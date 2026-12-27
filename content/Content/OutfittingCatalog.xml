@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ShipOutfitting base catalog: the budget presets and the SOLID LIST (vanilla items that restrictive placements may not
+  overlap).
+
+  The solid list is an explicit list of the big functional fixtures and storage found on vanilla subs (no automatic "all
+  machines" rule: plenty of functional items, like pumps and vents, are fine to place over). Any mod can change it with
+  its own catalog: outfitting.solid="true" adds, "false" removes (later in load order wins). Items are referenced by
+  exact identifier only. These entries have no outfitting.placement, so they only describe the items; placeable items
+  come from other catalogs (e.g. ShipOutfittingVanilla) and from items' own <Outfitting> component (ShipOutfitting's own
+  graffiti in OutfittingItems.xml). Format: see OutfittingDefinitions.
+-->
+<OutfittingCatalog>
+
+  <!--
+    BUDGET PRESETS: every sub has a structural and an amenities budget (whole points). The campaign's admin picks a
+    preset in the Outfitting settings. Capacity = capacity + tierbonus × (tier − 1) + upgradebonus × (level of the
+    "Outfitting capacity" upgrade in the upgrade store). Starting numbers, to be tuned; any mod can change them (last in
+    load order wins, attribute by attribute) or add presets.
+  -->
+  <OutfittingBudget outfitting.preset="tight"
+                    outfitting.capacity="outfitting.structural:100;outfitting.amenities:60"
+                    outfitting.tierbonus="outfitting.structural:35;outfitting.amenities:15"
+                    outfitting.upgradebonus="outfitting.structural:20;outfitting.amenities:10" />
+  <OutfittingBudget outfitting.preset="standard"
+                    outfitting.capacity="outfitting.structural:150;outfitting.amenities:100"
+                    outfitting.tierbonus="outfitting.structural:50;outfitting.amenities:25"
+                    outfitting.upgradebonus="outfitting.structural:25;outfitting.amenities:15" />
+  <OutfittingBudget outfitting.preset="generous"
+                    outfitting.capacity="outfitting.structural:220;outfitting.amenities:150"
+                    outfitting.tierbonus="outfitting.structural:70;outfitting.amenities:35"
+                    outfitting.upgradebonus="outfitting.structural:35;outfitting.amenities:20" />
+
+  <!--
+    DRAWER FILTERS (after the vanilla category buttons, behind a divider): the features Storage / Functional / Decorative
+    (worked out from each item's components; outfitting.features="…" on an item replaces them), then any extra labels
+    (outfitting.labels="…"). The icon is the name of a UI style: ShipOutfitting's own OutfittingIcon.* (OutfittingStyle.xml)
+    or any vanilla one (see Content/UI/UIStyles.xml in the game); a label without an entry here gets the vanilla Misc icon.
+  -->
+  <OutfittingLabel outfitting.name="Storage" outfitting.icon="OutfittingIcon.Storage" />
+  <OutfittingLabel outfitting.name="Functional" outfitting.icon="OutfittingIcon.Functional" />
+  <OutfittingLabel outfitting.name="Decorative" outfitting.icon="OutfittingIcon.Decorative" />
+
+  <!-- Command -->
+  <OutfittingRef outfitting.ref="navterminal,shuttlenavterminal,sonarmonitor,statusmonitor,surveillancecenter" outfitting.solid="true" />
+
+  <!-- Power -->
+  <OutfittingRef outfitting.ref="battery,shuttlebattery,supercapacitor,ethanolpowergenerator" outfitting.solid="true" />
+
+  <!-- Engines, reactor, oxygen, fabrication -->
+  <OutfittingRef outfitting.ref="engine,largeengine,shuttleengine" outfitting.solid="true" />
+  <!-- the reactor's sprite/rect extends well past the machine itself, so its hitbox counts at 85% -->
+  <OutfittingRef outfitting.ref="reactor1" outfitting.solid="true" outfitting.hitbox="0.85" />
+  <OutfittingRef outfitting.ref="oxygenerator,shuttleoxygenerator" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="fabricator,deconstructor,medicalfabricator" outfitting.solid="true" />
+
+  <!-- Turret loaders and ammunition storage (inside the sub) -->
+  <OutfittingRef outfitting.ref="chaingunloader,coilgunloader,depthchargeloader,flakcannonloader,pulselaserloader,railgunloadersmall,blankloader" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="railgunloader,railgunloadersinglehorizontal,railgunloadersinglevertical" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="coilgunammoshelf,railgunshellrack,railgunshellrack3" outfitting.solid="true" />
+
+  <!-- Storage -->
+  <OutfittingRef outfitting.ref="steelcabinet,mediumsteelcabinet,mediumwindowedsteelcabinet,securesteelcabinet,suppliescabinet" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="medcabinet,toxcabinet,crateshelf,unitloaddevice" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="divingsuitlocker,divingsuitlocker2,oxygentankshelf,oxygentankshelf2" outfitting.solid="true" />
+
+  <!--
+    Small but important interactables: solid, with a hitbox BIGGER than the item (outfitting.hitbox above 1), so nothing
+    restrictive covers them and they stay easy to reach (user decision 2026-12-23).
+  -->
+  <OutfittingRef outfitting.ref="valve" outfitting.solid="true" outfitting.hitbox="1.1" />
+  <OutfittingRef outfitting.ref="pipeweakpoint1_water,pipeweakpoint2_water,wallpipeweakpoint" outfitting.solid="true" outfitting.hitbox="1.4" />
+  <OutfittingRef outfitting.ref="junctionbox" outfitting.solid="true" />
+  <!-- the loose vent: a working vent and a hidden stash (the "secret vent"), part of how the game is played (user decision 2026-12-23) -->
+  <OutfittingRef outfitting.ref="loosevent" outfitting.solid="true" outfitting.hitbox="0.9" />
+
+  <!--
+    Considered and left out on purpose (fine to place over, too small, or outside the hull). Add them in an entry with
+    outfitting.solid="true" to make them solid:
+      pump, smallpump, vent, intakevent,
+      periscope + railgun controllers, sonartransducer, searchlight,
+      turrets and hardpoints (outside the hull), depthchargetube,
+      powerdistributor, chargingdock,
+      extinguisherbracket, weaponholder, loosepanel, loosepanel2,
+      fisherworkstation, farmerworkstation, divergathererworkstation,
+      defensebotspawner, placeabledefensebotspawner, portablepump
+  -->
+
+</OutfittingCatalog>
