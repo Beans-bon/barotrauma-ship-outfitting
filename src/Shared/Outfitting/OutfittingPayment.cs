@@ -134,7 +134,7 @@ internal static class OutfittingPayment
         }
         if (!pay.IsEmpty)
         {
-            Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: paid {pay.Marks} mk" +
+            Plugin.Info($"{Plugin.LogPrefix} Outfitting: paid {pay.Marks} mk" +
                 string.Concat(pay.Materials.Select(m => $", {m.Value}× {m.Key.Identifier}")), Color.LightGreen);
         }
         return true;
@@ -163,7 +163,7 @@ internal static class OutfittingPayment
         }
         if (marks > 0 || materials.Any())
         {
-            Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: refunded {marks} mk" +
+            Plugin.Info($"{Plugin.LogPrefix} Outfitting: refunded {marks} mk" +
                 string.Concat(materials.Select(m => $", {m.Count}× {m.Item}")), Color.LightGreen);
         }
     }
@@ -186,7 +186,7 @@ internal static class OutfittingPayment
             .Select(p => new PurchasedItem(p.Prefab!, p.Count, buyerCharacterInfoId: 0))
             .ToList();
         CargoManager.DeliverItemsToSub(items, sub, cargo);
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: delivered refunded materials to the sub: " +
+        Plugin.Info($"{Plugin.LogPrefix} Outfitting: delivered refunded materials to the sub: " +
             string.Join(", ", pendingDeliveries.Select(p => $"{p.Count}× {p.Item}")), Color.LightGreen);
         pendingDeliveries.Clear();
     }

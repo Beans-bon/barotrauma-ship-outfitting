@@ -19,6 +19,18 @@ public partial class Plugin : IBarotraumaPlugin
 
     public static readonly IDebugConsole Log = PluginServiceProvider.GetService<IDebugConsole>();
 
+    /// <summary>
+    /// Whether <see cref="Info"/> writes to the console: the player's "Log messages" view setting on a client (set by
+    /// OutfittingUI.Init); off on a dedicated server. Warnings always show.
+    /// </summary>
+    public static Func<bool> InfoEnabled { get; set; } = static () => false;
+
+    /// <summary>A console message about what Outfitting does (catalogs, installs, payments); only if <see cref="InfoEnabled"/>.</summary>
+    public static void Info(string message, Color color)
+    {
+        if (InfoEnabled()) { Log.NewMessage(message, color); }
+    }
+
     public void Init()
     {
         Outfitting.OutfittingCore.Init(); // change list hooks + multiplayer networking (client and server)

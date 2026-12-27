@@ -155,6 +155,11 @@ internal sealed partial class OutfittingPanel : IDisposable
     // dragging the selected item
     private int? draggingId;
     private Vector2 dragOffset, dragStartLocal, dragStartFile;
+    /// <summary>Where (screen) the selected item was pressed, and whether it has been moved since (a press without moving = a click).</summary>
+    private Vector2 dragPressScreen;
+    private bool dragMoved;
+    /// <summary>Set on the frame a drag ends, so that release doesn't also count as a click on the view.</summary>
+    private bool dragEndedThisFrame;
 
     // arrow-key nudging (key repeat)
     private float nudgeRepeatTimer;
@@ -1517,17 +1522,30 @@ internal sealed partial class OutfittingPanel : IDisposable
         if (mode == ViewMode.Live && liveFitted) { liveCamLocal = RecordLocal(p); } // camera centre is stored sub-relative
     }
 
+    /// <summary>
+    /// The record under the cursor. Where several overlap, the one drawn in front wins (lower layer depth), and at the
+    /// same depth the newer one (higher id), as the player sees it (user request 2026-12-27; it used to prefer the
+    /// selected record, so a selected sign hid a label placed on top of it).
+    /// </summary>
+    /// <summary>Is the point inside the record's box?</summary>
+    private bool IsUnder(OutfittingLedger.Placement p, Vector2 local)
+    {
+        Vector2 size = RecordSize(p);
+        Vector2 centre = RecordLocal(p);
+        return Math.Abs(local.X - centre.X) <= size.X / 2f && Math.Abs(local.Y - centre.Y) <= size.Y / 2f;
+    }
+
     private OutfittingLedger.Placement? FindPlacementAt(Vector2 local)
     {
-        // prefer the selected record when several overlap, so a selected draft can always be grabbed
         OutfittingLedger.Placement? found = null;
+        float foundDepth = 0f;
         foreach (var p in Records)
         {
-            Vector2 size = RecordSize(p);
-            Vector2 centre = RecordLocal(p);
-            if (Math.Abs(local.X - centre.X) > size.X / 2f || Math.Abs(local.Y - centre.Y) > size.Y / 2f) { continue; }
-            if (p.Id == selectedPlacementId) { return p; }
-            found ??= p;
+            if (!IsUnder(p, local)) { continue; }
+            float depth = OutfittingLedger.EffectiveDepth(p);
+            bool inFront = found == null || depth < foundDepth - 0.00001f ||
+                           (Math.Abs(depth - foundDepth) <= 0.00001f && p.Id > found.Id);
+            if (inFront) { found = p; foundDepth = depth; }
         }
         return found;
     }
@@ -1988,17 +2006,20 @@ internal sealed partial class OutfittingPanel : IDisposable
                 Flash(T("notice.heldbyother", ("player", OutfittingPresence.ShortName(holder))));
             }
             else if (draggingId == null && selectedPlaceable == null && PlayerInput.PrimaryMouseButtonDown() &&
-                hoveredPlacementId is int pressedId && pressedId == selectedPlacementId &&
-                FindRecord(pressedId) is { IsEditable: true } grabbed && hoverLocal is Vector2 grab)
+                FindRecord(selectedPlacementId) is { IsEditable: true } grabbed && hoverLocal is Vector2 grab && IsUnder(grabbed, grab))
             {
-                // select first, then drag: pressing on the already-selected item picks it up
+                // select first, then drag: pressing on the already-selected item picks it up, even where another item is
+                // in front of it (user request 2026-12-27: select one behind from the change list, then move it). If it's
+                // released without moving, that was a click: UpdateDragging selects what's in front there instead.
                 // (a draft just moves; an installed item gets an unconfirmed change)
                 draggingId = grabbed.Id;
                 dragStartLocal = RecordLocal(grabbed);
                 dragStartFile = grabbed.SubFilePosition;
                 dragOffset = dragStartLocal - grab;
+                dragPressScreen = mouse;
+                dragMoved = false;
             }
-            else if (draggingId == null && PlayerInput.PrimaryMouseButtonClicked() && hoverLocal is Vector2 p)
+            else if (draggingId == null && !dragEndedThisFrame && PlayerInput.PrimaryMouseButtonClicked() && hoverLocal is Vector2 p)
             {
                 if (selectedPlaceable is Identifier id && sub != null)
                 {
@@ -2074,6 +2095,7 @@ internal sealed partial class OutfittingPanel : IDisposable
 
     private void UpdateDragging(Vector2? mouseLocal)
     {
+        dragEndedThisFrame = false;
         if (draggingId is not int id || sub == null) { return; }
         if (FindRecord(id) is not { IsEditable: true } p)
         {
@@ -2081,9 +2103,21 @@ internal sealed partial class OutfittingPanel : IDisposable
             return;
         }
         OutfittingPresence.LocalDraggingId = id;
-        if (mouseLocal is Vector2 m) { OutfittingActions.Edit(p, sub, localPosition: m + dragOffset); }
+        // it only starts moving once the mouse has gone a few pixels, so a click doesn't nudge it
+        if (!dragMoved && Vector2.Distance(PlayerInput.MousePosition, dragPressScreen) > GUI.IntScale(4)) { dragMoved = true; }
+        if (dragMoved && mouseLocal is Vector2 m) { OutfittingActions.Edit(p, sub, localPosition: m + dragOffset); }
+        if (!PlayerInput.PrimaryMouseButtonHeld() && !dragMoved)
+        {
+            // pressed and released without moving: a click, which picks what's in front there (if anything)
+            draggingId = null;
+            OutfittingPresence.LocalDraggingId = null;
+            dragEndedThisFrame = true;
+            if (hoveredPlacementId is int front) { SelectPlacement(front, focusCamera: false); }
+            return;
+        }
         if (!PlayerInput.PrimaryMouseButtonHeld())
         {
+            dragEndedThisFrame = true;
             // dropped: on a blocker it goes back to where it was picked up
             if (rulesEnabled && RecordProblemAt(p, RecordLocal(p)) is var dropProblem and not PlacementProblem.None)
             {
@@ -2711,6 +2745,8 @@ internal sealed partial class OutfittingPanel : IDisposable
             SizeNames, (int)OutfittingViewSettings.DrawerSize, index => OutfittingViewSettings.SetDrawerSize((UiSize)index));
         AddDropDownRow(list, T("settings.listtext"), T("settings.listtext.tooltip"),
             SizeNames, (int)OutfittingViewSettings.ListTextSize, index => OutfittingViewSettings.SetListTextSize((UiSize)index));
+        AddSwitchRow(list, T("settings.log"), T("settings.log.tooltip"),
+            OutfittingViewSettings.LogMessages, OutfittingViewSettings.SetLogMessages, enabled: true, adminOnly: false);
 
         // ── Campaign (admin) ──
         bool canManage = OutfittingSettings.CanManage;

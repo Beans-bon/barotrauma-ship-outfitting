@@ -10,9 +10,9 @@ internal enum ViewMode { Live, Texture }
 
 /// <summary>
 /// The player's own Outfitting view settings (Settings → View), the same in every campaign and never sent to anyone:
-/// view mode, texture size, drawer tile size, change-list text size, and the header dropdowns' choices (Display,
-/// Overlaps). Saved as OutfittingView.xml in the plugin's own save folder (ISettingsService.SaveFolder =
-/// &lt;game save folder&gt;/ModData/ShipOutfitting), written whenever something changes.
+/// view mode, texture size, drawer tile size, change-list text size, the header dropdowns' choices (Display,
+/// Overlaps) and whether Outfitting writes log messages to the console. Saved as OutfittingView.xml in
+/// &lt;game save folder&gt;/ModData/ShipOutfitting, written whenever something changes.
 /// </summary>
 internal static class OutfittingViewSettings
 {
@@ -36,6 +36,8 @@ internal static class OutfittingViewSettings
     /// <summary>Selected options of the header's Display / Overlaps dropdowns (their data values as text).</summary>
     public static IReadOnlyList<string> Display { get; private set; } = DefaultDisplay;
     public static IReadOnlyList<string> Overlaps { get; private set; } = DefaultOverlaps;
+    /// <summary>Write what Outfitting does to the debug console (Plugin.Info). Off by default (user request 2026-12-27: less console spam).</summary>
+    public static bool LogMessages { get; private set; }
 
     /// <summary>Bumped on every change, so the window can rebuild what depends on it.</summary>
     public static int Version { get; private set; }
@@ -46,7 +48,11 @@ internal static class OutfittingViewSettings
     {
         try
         {
-            filePath = Path.Combine(PluginServiceProvider.GetService<ISettingsService>().SaveFolder, FileName);
+            // Same folder the game's ISettingsService would give (<save folder>/ModData/ShipOutfitting), built here instead:
+            // asking for that service lists the mod under Settings → Mods, with an empty page since Outfitting registers no settings.
+            string folder = Path.Combine(SaveUtil.DefaultSaveFolder, "ModData", "ShipOutfitting");
+            Directory.CreateDirectory(folder);
+            filePath = Path.Combine(folder, FileName);
             if (!File.Exists(filePath)) { return; }
             XElement e = XDocument.Load(filePath).Root!;
             ViewMode = Enum.TryParse(e.GetAttributeString("viewmode", ""), true, out ViewMode m) ? m : ViewMode.Live;
@@ -56,6 +62,7 @@ internal static class OutfittingViewSettings
             bool current = e.GetAttributeInt("version", 1) >= FileVersion;
             Display = current && e.Attribute("display") is { } d0 ? SplitList(d0.Value) : DefaultDisplay;
             Overlaps = current && e.Attribute("overlaps") is { } o0 ? SplitList(o0.Value) : DefaultOverlaps;
+            LogMessages = e.GetAttributeBool("log", false);
             Version++;
         }
         catch (Exception ex)
@@ -70,6 +77,7 @@ internal static class OutfittingViewSettings
     public static void SetListTextSize(UiSize value) { ListTextSize = value; Changed(); }
     public static void SetDisplay(IEnumerable<string> values) { Display = values.ToList(); Changed(); }
     public static void SetOverlaps(IEnumerable<string> values) { Overlaps = values.ToList(); Changed(); }
+    public static void SetLogMessages(bool value) { LogMessages = value; Changed(); }
 
     public static void ResetToDefaults()
     {
@@ -79,6 +87,7 @@ internal static class OutfittingViewSettings
         ListTextSize = UiSize.Medium;
         Display = DefaultDisplay;
         Overlaps = DefaultOverlaps;
+        LogMessages = false;
         Changed();
     }
 
@@ -95,7 +104,8 @@ internal static class OutfittingViewSettings
                 new XAttribute("drawersize", DrawerSize.ToString()),
                 new XAttribute("listtextsize", ListTextSize.ToString()),
                 new XAttribute("display", string.Join(",", Display)),
-                new XAttribute("overlaps", string.Join(",", Overlaps)))).Save(filePath);
+                new XAttribute("overlaps", string.Join(",", Overlaps)),
+                new XAttribute("log", LogMessages))).Save(filePath);
         }
         catch (Exception ex)
         {

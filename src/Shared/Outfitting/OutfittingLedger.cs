@@ -742,7 +742,7 @@ internal static class OutfittingLedger
         SyncFromItem(p, item, sub);
         p.Links = OutfittingLinks.LiveLinks(p, item, sub); // whatever links it has stay (SyncLive would drop ones the record doesn't list)
         placements.Add(p);
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: adopted untracked tagged item {item.Prefab.Identifier}.", Color.Yellow);
+        Plugin.Info($"{Plugin.LogPrefix} Outfitting: adopted untracked tagged item {item.Prefab.Identifier}.", Color.Yellow);
     }
 
     // ── apply (install + change + remove) ─────────────────────────────────────
@@ -759,7 +759,7 @@ internal static class OutfittingLedger
         if (!departed && !ApplyImmediately) { return; } // apply on departure, not while docked
         if (!HasConfirmedChanges(sub)) { return; }
 
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Round started: applying Outfitting changes.", Color.LightGreen);
+        Plugin.Info($"{Plugin.LogPrefix} Round started: applying Outfitting changes.", Color.LightGreen);
         ApplyChanges(sub, recipient: null);
     }
 
@@ -842,7 +842,7 @@ internal static class OutfittingLedger
             OutfittingLinks.SyncLive(sub);
             Version++;
             SubContentVersion++;
-            Plugin.Log.NewMessage($"{Plugin.LogPrefix} Installed {item.Name} (room: {item.CurrentHull?.DisplayName.Value ?? "none"})", Color.LightGreen);
+            Plugin.Info($"{Plugin.LogPrefix} Installed {item.Name} (room: {item.CurrentHull?.DisplayName.Value ?? "none"})", Color.LightGreen);
         });
     }
 
@@ -859,7 +859,7 @@ internal static class OutfittingLedger
         OutfittingLinks.SyncLive(sub);
         Version++;
         SubContentVersion++;
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Changed {item.Name} (room: {item.CurrentHull?.DisplayName.Value ?? "none"})", Color.LightGreen);
+        Plugin.Info($"{Plugin.LogPrefix} Changed {item.Name} (room: {item.CurrentHull?.DisplayName.Value ?? "none"})", Color.LightGreen);
     }
 
     private static void Remove(Placement p, Character? recipient)
@@ -888,7 +888,7 @@ internal static class OutfittingLedger
             Forget(p);
             Version++;
             SubContentVersion++;
-            Plugin.Log.NewMessage($"{Plugin.LogPrefix} Removed {item.Name}.", Color.LightGreen);
+            Plugin.Info($"{Plugin.LogPrefix} Removed {item.Name}.", Color.LightGreen);
         });
     }
 
@@ -969,7 +969,7 @@ internal static class OutfittingLedger
                 RefundSettled = e.GetAttributeBool("refundsettled", false)
             });
         }
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: loaded {placements.Count} placement record(s).", Color.LightBlue);
+        Plugin.Info($"{Plugin.LogPrefix} Outfitting: loaded {placements.Count} placement record(s).", Color.LightBlue);
     }
 
     private static Look? LoadBaseline(XElement e)

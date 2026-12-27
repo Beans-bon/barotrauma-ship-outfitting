@@ -31,6 +31,7 @@ internal static class OutfittingUI
     public static void Init()
     {
         OutfittingViewSettings.Load();
+        Plugin.InfoEnabled = static () => OutfittingViewSettings.LogMessages;
         Hooks.RegisterHook<PluginCampaignDrawUIDelegate>(OnCampaignUICreated);
         Hooks.RegisterHook<PluginGameModeAddToGUIUpdateListDelegate>(OnAddToGUIUpdateList);
         Hooks.RegisterHook<PluginOnPreUpdateDelegate>(OnPreUpdate);

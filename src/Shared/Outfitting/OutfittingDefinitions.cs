@@ -303,7 +303,7 @@ public static class OutfittingDefinitions
     public static void Refresh(bool force = false)
     {
         var files = ContentPackageManager.EnabledPackages.All
-            .SelectMany(p => p.Files.OfType<OtherFile>())
+            .SelectMany(p => p.ActiveFiles.OfType<OtherFile>()) // ActiveFiles: includes <FileGroup>s whose conditionals are met (e.g. DLC-only files)
             .ToList();
         string newSignature = $"{ItemPrefab.Prefabs.Count()}|{string.Join("|", files.Select(f => f.Path.Value))}";
         if (!force && newSignature == signature) { return; }
@@ -376,9 +376,9 @@ public static class OutfittingDefinitions
 
         // what was left out, for catalog authors (the debug commands were removed, user decision 2026-12-26). A plain message,
         // not a warning: a compatibility catalog naming another mod's items is normal while that mod isn't enabled.
-        Plugin.Log.NewMessage($"{Plugin.LogPrefix} Outfitting: {fileCount} catalog file(s), {entries.Count} entries, {itemAttributes.Count} item(s) with outfitting.* attributes" +
+        Plugin.Info($"{Plugin.LogPrefix} Outfitting: {fileCount} catalog file(s), {entries.Count} entries, {itemAttributes.Count} item(s) with outfitting.* attributes" +
             (skipped.Count > 0 ? $", {skipped.Count} skipped:" : "."), Microsoft.Xna.Framework.Color.LightGray);
-        foreach (string s in skipped) { Plugin.Log.NewMessage($"{Plugin.LogPrefix}   skipped: {s}", Microsoft.Xna.Framework.Color.LightGray); }
+        foreach (string s in skipped) { Plugin.Info($"{Plugin.LogPrefix}   skipped: {s}", Microsoft.Xna.Framework.Color.LightGray); }
     }
 
     /// <summary>The combined Outfitting data for an item (not solid, not placeable, free if nothing mentions it).</summary>

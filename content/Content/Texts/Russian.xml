@@ -158,6 +158,8 @@
   <outfitting.settings.itemsize.tooltip>Насколько крупные карточки предметов на панели (сама панель не меняет размер).</outfitting.settings.itemsize.tooltip>
   <outfitting.settings.listtext>Текст списка изменений</outfitting.settings.listtext>
   <outfitting.settings.listtext.tooltip>Размер текста записей в списке изменений.</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.log>Сообщения в журнал</outfitting.settings.log>
+  <outfitting.settings.log.tooltip>Записывает действия оснащения (загрузка каталогов, установка предметов, оплата) в консоль отладки (F3). Только на этом компьютере; предупреждения показываются всегда.</outfitting.settings.log.tooltip>
   <outfitting.settings.campaign>Кампания</outfitting.settings.campaign>
   <outfitting.settings.campaign.note>только администратор, сохраняется с кампанией</outfitting.settings.campaign.note>
   <outfitting.settings.campaign.note.readonly>задаёт администратор кампании, только просмотр</outfitting.settings.campaign.note.readonly>

@@ -161,6 +161,8 @@
   <outfitting.settings.itemsize.tooltip>How big the item tiles in the drawer are (the drawer itself keeps its size).</outfitting.settings.itemsize.tooltip>
   <outfitting.settings.listtext>Change list text</outfitting.settings.listtext>
   <outfitting.settings.listtext.tooltip>Text size of the change list entries.</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.log>Log messages</outfitting.settings.log>
+  <outfitting.settings.log.tooltip>Writes what Outfitting does (catalogs loaded, items installed, payments) to the debug console (F3). Only on this computer; warnings always show.</outfitting.settings.log.tooltip>
   <outfitting.settings.campaign>Campaign</outfitting.settings.campaign>
   <outfitting.settings.campaign.note>admin only, saved with the campaign</outfitting.settings.campaign.note>
   <outfitting.settings.campaign.note.readonly>set by the campaign's admin, read-only</outfitting.settings.campaign.note.readonly>

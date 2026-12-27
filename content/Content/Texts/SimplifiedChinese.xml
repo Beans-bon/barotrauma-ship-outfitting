@@ -158,6 +158,8 @@
   <outfitting.settings.itemsize.tooltip>物品面板中卡片的大小（面板本身大小不变）。</outfitting.settings.itemsize.tooltip>
   <outfitting.settings.listtext>变更列表文字</outfitting.settings.listtext>
   <outfitting.settings.listtext.tooltip>变更列表条目的文字大小。</outfitting.settings.listtext.tooltip>
+  <outfitting.settings.log>日志消息</outfitting.settings.log>
+  <outfitting.settings.log.tooltip>将舾装的操作（载入目录、安装物品、付款）写入调试控制台（F3）。仅限本机；警告总会显示。</outfitting.settings.log.tooltip>
   <outfitting.settings.campaign>战役</outfitting.settings.campaign>
   <outfitting.settings.campaign.note>仅管理员，随战役保存</outfitting.settings.campaign.note>
   <outfitting.settings.campaign.note.readonly>由战役管理员设置，只读</outfitting.settings.campaign.note.readonly>
