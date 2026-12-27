@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ShipOutfittingVanillaBasic: what Outfitting may place from the Basic set (decorations, furniture, small storage).
+  ShipOutfittingVanillaBase: what Outfitting may place from the Base set (decorations, furniture, small storage).
   Format: see the ShipOutfitting README. Decorations may overlap other items (unrestrictive: inside rooms only); things
   with an inventory may not overlap solid items and are solid themselves. Size-based prices go by on-screen area.
 -->

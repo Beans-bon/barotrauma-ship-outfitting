@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ShipOutfittingVanillaBasic, Home & Harbor part: the DLC pieces Outfitting may place. Loaded only with the DLC enabled.
+  ShipOutfittingVanillaBase, Home & Harbor part: the DLC pieces Outfitting may place. Loaded only with the DLC enabled.
   Format: see the ShipOutfitting README.
 -->
 <OutfittingCatalog>

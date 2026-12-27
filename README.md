@@ -1,4 +1,4 @@
-# Ship Outfitting: Vanilla Basic
+# Ship Outfitting: Vanilla Base
 
 Companion mod for [Ship Outfitting](https://github.com/Beans-bon/barotrauma-ship-outfitting): makes vanilla decorations, furniture and small storage placeable in the Outfitting window.
 

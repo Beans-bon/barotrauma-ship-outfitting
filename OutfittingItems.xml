@@ -2,7 +2,7 @@
 <Items>
 
   <!--
-    ShipOutfittingVanillaBasic: item versions of vanilla wall decorations and furniture that the game has as structures
+    ShipOutfittingVanillaBase: item versions of vanilla wall decorations and furniture that the game has as structures
     (Outfitting places items). Each copy follows the game's own structure definition: it draws the vanilla art
     straight from the game's texture (referenced, not copied), at the same size, depth and colour, and takes the vanilla
     name and description by nameidentifier / descriptionidentifier (so every game language works). Static decoration

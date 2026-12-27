@@ -2,7 +2,7 @@
 <Items>
 
   <!--
-    ShipOutfittingVanillaBasic, Home & Harbor part: item versions of DLC structures, drawn from the DLC's own textures
+    ShipOutfittingVanillaBase, Home & Harbor part: item versions of DLC structures, drawn from the DLC's own textures
     (%ModDir:home_and_harbor%, the optional dependency in filelist.xml), same size, depth and names as the originals.
     filelist.xml loads this file only when the DLC is enabled.
   -->

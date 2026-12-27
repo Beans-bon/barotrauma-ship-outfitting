@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="ShipOutfittingVanillaBasic" modversion="0.2.0" corepackage="False" gameversion="1.15.33.2">
-  <!-- Ship Outfitting: Vanilla Basic. Needs ShipOutfitting enabled. Decorations, furniture and small storage for Outfitting:
+<contentpackage name="ShipOutfittingVanillaBase" modversion="0.2.0" corepackage="False" gameversion="1.15.33.2">
+  <!-- Ship Outfitting: Vanilla Base. Needs ShipOutfitting enabled. Decorations, furniture and small storage for Outfitting:
        item versions of vanilla wall decorations (vanilla art and names, referenced) + the catalog of what may be placed.
        The Home & Harbor pieces (HomeAndHarbor/) load only when that DLC is enabled; without it they are left out. -->
   <Dependency identifier="shipoutfitting" names="ShipOutfitting" />
   <Dependency identifier="home_and_harbor" SteamAppIds="3714450" isoptional="true" />
-  <Item file="%ModDir%/OutfittingBasicItems.xml" />
+  <Item file="%ModDir%/OutfittingItems.xml" />
   <Other file="%ModDir%/OutfittingCatalog.xml" />
   <FileGroup>
     <Conditional dependencies="home_and_harbor" />
