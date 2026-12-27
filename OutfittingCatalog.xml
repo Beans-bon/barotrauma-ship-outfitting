@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ShipOutfittingVanillaExt: vanilla storage and small electrical pieces for Outfitting.
+  Format: see the ShipOutfitting README. Storage and electrical pieces may not overlap solid items and are solid
+  themselves (unless noted). Prices: structural / amenities points, marks and materials paid at Apply; a class price
+  (outfitting.cost.<class>) replaces the whole list on that sub class. Items with the same outfitting.limitgroup share
+  their limit (Descendants versions share the regular one's).
+-->
+<OutfittingCatalog>
+
+  <!-- Medium Steel Cabinets (20 slots) -->
+  <OutfittingRef outfitting.ref="mediumsteelcabinet,mediumwindowedsteelcabinet"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="3"
+                 outfitting.limitgroup="mediumsteelcabinets"
+                 outfitting.cost="outfitting.structural:50;outfitting.marks:100;steel:2"
+                 outfitting.cost.scout="outfitting.structural:45;outfitting.marks:85;steel:2" />
+
+  <!-- Large Steel Cabinet (35 slots) -->
+  <OutfittingRef outfitting.ref="steelcabinet"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="largecabinets"
+                 outfitting.cost="outfitting.structural:75;outfitting.marks:150;steel:3"
+                 outfitting.cost.transport="outfitting.structural:70;outfitting.marks:130;steel:3" />
+
+  <!-- Medicine Cabinet (35 slots; takes any item, no lock) -->
+  <OutfittingRef outfitting.ref="medcabinet"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="largecabinets"
+                 outfitting.cost="outfitting.structural:80;outfitting.amenities:20;outfitting.marks:200;steel:2;aluminium:1"
+                 outfitting.cost.transport="outfitting.structural:70;outfitting.amenities:20;outfitting.marks:170;steel:2;aluminium:1" />
+
+  <!-- Secure Steel and Toxin Cabinets (20 slots in a tiny footprint; any crew ID card opens them) -->
+  <OutfittingRef outfitting.ref="securesteelcabinet,toxcabinet"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="securecabinets"
+                 outfitting.rotatable="true"
+                 outfitting.cost="outfitting.structural:60;outfitting.amenities:15;outfitting.marks:300;titaniumaluminiumalloy:2"
+                 outfitting.cost.attack="outfitting.structural:55;outfitting.amenities:15;outfitting.marks:255;titaniumaluminiumalloy:2" />
+
+  <!-- Ammunition Shelf (3 boxes); shares its limit with the railgun shell racks -->
+  <OutfittingRef outfitting.ref="coilgunammoshelf"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.limit.attack="4"
+                 outfitting.limitgroup="ammostorage"
+                 outfitting.cost="outfitting.structural:20;outfitting.marks:75;steel:1;iron:1"
+                 outfitting.cost.attack="outfitting.structural:15;outfitting.marks:65;steel:1;iron:1" />
+
+  <!-- Railgun Shell Rack (6 shells; the Descendants one holds 4) -->
+  <OutfittingRef outfitting.ref="railgunshellrack"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="ammostorage"
+                 outfitting.cost="outfitting.structural:35;outfitting.marks:125;steel:2"
+                 outfitting.cost.attack="outfitting.structural:25;outfitting.marks:105;steel:2" />
+
+  <!-- Crate Shelf (4 crates) -->
+  <OutfittingRef outfitting.ref="crateshelf"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.limit="1"
+                 outfitting.limit.transport="3"
+                 outfitting.limitgroup="crateshelves"
+                 outfitting.cost="outfitting.structural:35;outfitting.amenities:10;outfitting.marks:100;steel:2;titaniumaluminiumalloy:1"
+                 outfitting.cost.transport="outfitting.structural:25;outfitting.amenities:5;outfitting.marks:85;steel:2;titaniumaluminiumalloy:1" />
+
+  <!-- Diving Suit Locker -->
+  <OutfittingRef outfitting.ref="divingsuitlocker"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:15;outfitting.marks:50;plastic:1" />
+
+  <!-- Oxygen Tank Shelf (3 tanks) -->
+  <OutfittingRef outfitting.ref="oxygentankshelf2"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:10;outfitting.marks:25;iron:1" />
+
+  <!-- Junction Box -->
+  <OutfittingRef outfitting.ref="junctionbox"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="junctionboxes"
+                 outfitting.cost="outfitting.structural:10;outfitting.marks:100;copper:2;steel:1" />
+
+  <!-- Battery (3 cells) -->
+  <OutfittingRef outfitting.ref="battery"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.limit.scout="3"
+                 outfitting.limitgroup="batteries"
+                 outfitting.cost="outfitting.structural:20;outfitting.marks:150;copper:2;aluminium:2" />
+
+  <!-- Charging Dock (4 cells; the Descendants one holds 3); not solid, like vanilla's -->
+  <OutfittingRef outfitting.ref="chargingdock"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="false"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="chargingdocks"
+                 outfitting.cost="outfitting.structural:10;outfitting.marks:75;circuitbox:1;copper:2" />
+
+  <!-- Status Monitor -->
+  <OutfittingRef outfitting.ref="statusmonitor"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="statusmonitors"
+                 outfitting.cost="outfitting.structural:10;outfitting.marks:100;copper:2;plastic:1" />
+
+  <!-- Loose Panel: a hidden 1-slot stash; may be placed over other things -->
+  <OutfittingRef outfitting.ref="loosepanel,loosepanel2"
+                 outfitting.placement="unrestrictive"
+                 outfitting.solid="false"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.limitgroup="loosepanels"
+                 outfitting.cost="outfitting.structural:5;outfitting.marks:50;steel:1" />
+
+</OutfittingCatalog>
