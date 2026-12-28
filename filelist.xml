@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="ShipOutfittingVanillaExt" modversion="0.1.0" corepackage="False" gameversion="1.15.33.2">
-  <!-- Ship Outfitting: Vanilla Ext. Needs ShipOutfitting enabled. Vanilla storage (cabinets, lockers, racks, crate shelf)
-       and small electrical pieces (junction box, battery, charging dock, status monitor) for Outfitting.
-       The Descendants versions (HomeAndHarbor/) load only when the Home & Harbor DLC is enabled. -->
-  <Dependency identifier="shipoutfitting" names="ShipOutfitting" />
-  <Dependency identifier="home_and_harbor" SteamAppIds="3714450" isoptional="true" />
-  <Other file="%ModDir%/OutfittingCatalog.xml" />
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="ShipOutfittingVanillaExt" modversion="0.1.1" corepackage="False" steamworkshopid="3864547799" gameversion="1.15.41.0" AccentColor="{R:255 G:255 B:255 A:255}">
+  <Dependency identifier="shipoutfitting" names="ShipOutfitting,Ship Outfitting" ids="3864524536" SteamAppIds="" isoptional="False" order="None" />
+  <Dependency identifier="home_and_harbor" names="" ids="" SteamAppIds="3714450" isoptional="True" order="None" />
   <FileGroup>
-    <Conditional dependencies="home_and_harbor" />
+    <Conditional dependencies="home_and_harbor" operator="Or" />
     <Other file="%ModDir%/HomeAndHarbor/OutfittingCatalog.xml" />
   </FileGroup>
+  <Other file="%ModDir%/OutfittingCatalog.xml" />
 </contentpackage>
