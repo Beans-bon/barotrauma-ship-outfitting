@@ -9,33 +9,33 @@
   <OutfittingRef outfitting.ref="outfitting_descendantscable1,outfitting_descendantscable2,outfitting_descendantscable3,outfitting_descendantscable4,outfitting_descendantscable5,outfitting_descendantscable6,outfitting_descendantscable7,outfitting_descendantscable8,outfitting_descendantscable9,outfitting_descendantscable10"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:6" />
+                 outfitting.cost="outfitting.amenities:4" />
 
   <!-- posters (Descendants), small -->
   <OutfittingRef outfitting.ref="outfitting_descendantposter4,outfitting_descendantposter5,outfitting_descendantposter6,outfitting_descendantposter9"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:3" />
+                 outfitting.cost="outfitting.amenities:2" />
 
   <!-- posters (Descendants), normal size -->
   <OutfittingRef outfitting.ref="outfitting_descendantposter1,outfitting_descendantposter2,outfitting_descendantposter3,outfitting_descendantposter7,outfitting_descendantposter8,outfitting_descendantposter10"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- curtain, touch screens, boxes (Descendants), normal size -->
   <OutfittingRef outfitting.ref="descendantscurtain1,outfitting_descendantbox1,outfitting_descendantbox2"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- curtain, touch screens, boxes (Descendants), big -->
   <OutfittingRef outfitting.ref="descendanttouchscreen1,descendanttouchscreen2,descendanttouchscreen3"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:6" />
+                 outfitting.cost="outfitting.amenities:4" />
 
   <!-- small storage (Descendants): trash can (a variant of the vanilla one), supplies cabinet, cabinets, 7 structural -->
   <OutfittingRef outfitting.ref="descendanttrashcan"
@@ -43,7 +43,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.9,1.25,1"
-                 outfitting.cost="outfitting.structural:7;outfitting.amenities:10;outfitting.marks:25;aluminium:1;plastic:1" />
+                 outfitting.cost="outfitting.structural:7;outfitting.amenities:6;outfitting.marks:25;aluminium:1;plastic:1" />
 
   <!-- small storage (Descendants): trash can (a variant of the vanilla one), supplies cabinet, cabinets, 14 structural -->
   <OutfittingRef outfitting.ref="descendantsuppliescabinet,descendantcabinet,descendantofficeshelf"
@@ -51,7 +51,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.9,1.25,1"
-                 outfitting.cost="outfitting.structural:14;outfitting.amenities:10;outfitting.marks:25;aluminium:1;plastic:1" />
+                 outfitting.cost="outfitting.structural:14;outfitting.amenities:6;outfitting.marks:25;aluminium:1;plastic:1" />
 
   <!-- fire extinguisher bracket (Descendants) -->
   <OutfittingRef outfitting.ref="descendantextinguisherbracket"
@@ -59,7 +59,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.95,1.05,1"
-                 outfitting.cost="outfitting.structural:3;outfitting.amenities:10;outfitting.marks:15;plastic:1" />
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:6;outfitting.marks:15;plastic:1" />
 
   <!-- weapon rack (Descendants, 4 slots): may be placed over other things but is solid itself, with a small hitbox (60 %) since it is chunky -->
   <OutfittingRef outfitting.ref="descendantweaponholder"
@@ -69,36 +69,36 @@
                  outfitting.rotatable="true"
                  outfitting.scale="0.95,1.05,1"
                  outfitting.limit="2"
-                 outfitting.cost="outfitting.structural:9;outfitting.amenities:10;outfitting.marks:50;aluminium:1;plastic:1" />
+                 outfitting.cost="outfitting.structural:9;outfitting.amenities:6;outfitting.marks:50;aluminium:1;plastic:1" />
 
   <!-- sleeping pod (Descendants, the single one): the simple bed with the Descendants rule -->
   <OutfittingRef outfitting.ref="descendantsleepingpod1"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:9;outfitting.amenities:25;aluminium:1;plastic:1" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:9;outfitting.amenities:10;aluminium:1;plastic:1" />
 
   <!-- dining table (Descendants) -->
   <OutfittingRef outfitting.ref="outfitting_descendantdiningtable"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:15" />
+                 outfitting.cost="outfitting.amenities:10" />
 
   <!-- seats (Descendants) -->
   <OutfittingRef outfitting.ref="descendantdiningchair,descendantchair_interactable1"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:15" />
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.cost="outfitting.amenities:8" />
 
-  <!-- bunk (Descendants): one bed, like the simple bed -->
+  <!-- bunk (Descendants): one bed -->
   <OutfittingRef outfitting.ref="descendantbasicbunkbed"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:10;outfitting.amenities:20" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:12" />
 
   <!-- surgical bed (Descendants), like the hospital bed -->
   <OutfittingRef outfitting.ref="descendantchair_interactable2"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:20;outfitting.amenities:30" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:20;outfitting.amenities:12" />
 
 </OutfittingCatalog>

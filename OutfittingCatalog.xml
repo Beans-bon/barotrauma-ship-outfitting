@@ -12,92 +12,92 @@
                  outfitting.rotatable="true"
                  outfitting.colorable="true"
                  outfitting.scale="0.2,2,1"
-                 outfitting.cost="outfitting.amenities:3" />
+                 outfitting.cost="outfitting.amenities:2" />
 
   <!-- decorative wires -->
   <OutfittingRef outfitting.ref="outfitting_decowire1,outfitting_decowire2,outfitting_decowire3,outfitting_decowire4,outfitting_decowire5,outfitting_decowire6,outfitting_decowire7,outfitting_decowire8,outfitting_decowire9,outfitting_decowire10,outfitting_decowire11,outfitting_decowire13,outfitting_decowire14,outfitting_decowire15"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:6" />
+                 outfitting.cost="outfitting.amenities:4" />
 
   <!-- lightboxes -->
   <OutfittingRef outfitting.ref="op_lightbox1,op_lightbox2,op_lightbox3,op_lightbox4,op_lightbox5"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:10" />
+                 outfitting.cost="outfitting.amenities:6" />
 
   <!-- paintings -->
   <OutfittingRef outfitting.ref="op_painting1,op_painting2,op_inkpainting"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- posters, banners, advertisements and shop signs, normal size -->
   <OutfittingRef outfitting.ref="outfitting_bandposter1,outfitting_bandposter2,outfitting_bandposter3,outfitting_bandposter4,outfitting_op_cafeteriaposter1,outfitting_op_cafeteriaposter2,outfitting_op_gardenposter1,outfitting_op_gardenposter2,op_banner,op_clownshow1,op_clownshow2,op_clownshow3,op_clownshow4,op_clownposter1,op_clownposter2,op_huskposter1,op_huskposter2,op_huskposter3,op_circusposter.png,op_sepposter1,op_sepposter2,op_clownsign1,op_clownsign2,op_clownsign3,op_medicalstoresign"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- posters, banners, advertisements and shop signs, big -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_propagandaposter1,outfitting_opdeco_propagandaposter2,outfitting_opdeco_propagandaposter3,outfitting_opdeco_propagandaposter4,outfitting_opdeco_propagandaposter5,outfitting_opdeco_propagandaposter6,outfitting_opdeco_propagandaposter7,outfitting_opdeco_propagandaposter8,outfitting_opdeco_propagandaposter9,outfitting_op_propaposter,outfitting_advertisment,outfitting_opdeco_medicalposter1,outfitting_opdeco_medicalposter2,op_sepposter3,op_rippedposter,op_clownmarquee,op_storesign1.png,op_shipyardsign1.png,op_shipyardsign2.png"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:6" />
+                 outfitting.cost="outfitting.amenities:4" />
 
   <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, small -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_constructionsign2,outfitting_opdeco_nuclearsign,outfitting_opdeco_monitor01,outfitting_opdeco_monitor02,outfitting_opdeco_hrcalendar,op_wetsign,op_husklabel,shop_decoration11,shop_decoration22,shop_decoration07,shop_decoration08,shop_decoration09,opdeco_screen01,opdeco_screen02,opdeco_screen03,opdeco_screen04"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:3" />
+                 outfitting.cost="outfitting.amenities:2" />
 
   <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, normal size -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_construction_sign,outfitting_opdeco_construction_sign_3,outfitting_opdeco_construction_sign_5,outfitting_opdeco_construction_sign_7,outfitting_ersign,outfitting_opdeco_toolrack1,outfitting_opdeco_toolrack2,outfitting_ventconnectora1,outfitting_ventconnectora2,outfitting_ventconnectora3,outfitting_ventconnectora4,outfitting_ventconnectora5,outfitting_ventconnectora6,outfitting_ventconnectora7,outfitting_ventductfana,outfitting_opdeco_box1,outfitting_opdeco_box2,outfitting_opdeco_box3,outfitting_opdeco_box4,outfitting_opdeco_box5,outfitting_opdeco_hrheater,outfitting_decobarrier2,outfitting_opdeco_Target,op_storesign2.png,op_hologramdisplay1,op_hologramdisplay2,op_hologramdisplay3,op_hologramdisplay4,op_sephologram1,op_sephologram2,opdeco_medcurtain,opdeco_medcurtain2,op_plaque.png,discoball"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- signs, small decorations, monitors, holograms, curtains, vent pieces, boxes, shelves and the like, big -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_construction_sign_4,outfitting_opdeco_construction_sign_6,outfitting_opdeco_hrelectricpanel,outfitting_opdeco_ladder,outfitting_decobarrier1,outfitting_opdeco_computer,outfitting_opdeco_officeshelf1,outfitting_opdeco_officeshelf2,op_septacticalmap,trellis"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:6" />
+                 outfitting.cost="outfitting.amenities:4" />
 
   <!-- wall covers -->
   <OutfittingRef outfitting.ref="outfitting_outpostexteriordecal2,outfitting_outpostexteriordecal3"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:10" />
+                 outfitting.cost="outfitting.amenities:2" />
 
   <!-- seats -->
   <OutfittingRef outfitting.ref="opdeco_officechair,opdeco_chair1,opdeco_chair2,op_cafeteriachair,opdeco_wheelchair2,op_smallcouch,op_metalchair"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:15" />
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.cost="outfitting.amenities:8" />
 
   <!-- benches -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_hrbench,outfitting_opdeco_officebench,outfitting_opdeco_medbench,op_cafeteriabench"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:20" />
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.cost="outfitting.amenities:10" />
 
   <!-- tables -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_LargeTable,outfitting_opdeco_SmallTable,op_cafeteriatable"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
-                 outfitting.cost="outfitting.amenities:15" />
+                 outfitting.cost="outfitting.amenities:10" />
 
   <!-- medical monitors -->
   <OutfittingRef outfitting.ref="outfitting_opdeco_mountedmonitor2,outfitting_opdeco_mountedmonitor3,outfitting_opdeco_mountedmonitor4,opdeco_mountedmonitor1"
                  outfitting.placement="unrestrictive"
                  outfitting.rotatable="true"
                  outfitting.features="decorative"
-                 outfitting.cost="outfitting.amenities:20" />
+                 outfitting.cost="outfitting.amenities:8" />
 
   <!-- storage (inventories), 5 structural -->
   <OutfittingRef outfitting.ref="opdeco_medcompartment2"
@@ -105,7 +105,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.9,1.25,1"
-                 outfitting.cost="outfitting.structural:5;outfitting.amenities:5;iron:1" />
+                 outfitting.cost="outfitting.structural:5;outfitting.amenities:3;iron:1" />
 
   <!-- storage (inventories), 8 structural -->
   <OutfittingRef outfitting.ref="opdeco_medcompartment1,opdeco_trashcan"
@@ -113,7 +113,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.9,1.25,1"
-                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5;iron:1" />
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:3;iron:1" />
 
   <!-- storage (inventories), 15 structural -->
   <OutfittingRef outfitting.ref="opdeco_cabinetsdorm,opdeco_medcompartment3,suppliescabinet"
@@ -121,7 +121,7 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.9,1.25,1"
-                 outfitting.cost="outfitting.structural:15;outfitting.amenities:5;iron:2" />
+                 outfitting.cost="outfitting.structural:15;outfitting.amenities:3;iron:2" />
 
   <!-- weapon holder: one slot, priced like storage but not solid and free to overlap (hang it on other things); resizable 95-105 % so the weapon in it still fits -->
   <OutfittingRef outfitting.ref="weaponholder"
@@ -129,7 +129,7 @@
                  outfitting.rotatable="true"
                  outfitting.solid="false"
                  outfitting.scale="0.95,1.05,1"
-                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5;iron:1" />
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:3;iron:1" />
 
   <!-- fire extinguisher bracket: resizable 95-105 % so the extinguisher in it still fits -->
   <OutfittingRef outfitting.ref="extinguisherbracket"
@@ -137,18 +137,18 @@
                  outfitting.solid="true"
                  outfitting.rotatable="true"
                  outfitting.scale="0.95,1.05,1"
-                 outfitting.cost="outfitting.structural:3;outfitting.amenities:5;iron:1" />
+                 outfitting.cost="outfitting.structural:3;outfitting.amenities:3;iron:1" />
 
   <!-- simple bed -->
   <OutfittingRef outfitting.ref="opdeco_prisonbed"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:10;outfitting.amenities:20" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8" />
 
   <!-- hospital bed -->
   <OutfittingRef outfitting.ref="opdeco_hospitalbed"
                  outfitting.placement="unrestrictive"
-                 outfitting.rotatable="true"
-                 outfitting.cost="outfitting.structural:20;outfitting.amenities:30" />
+                 outfitting.scale="0.95,1.05,1"
+                 outfitting.cost="outfitting.structural:20;outfitting.amenities:12" />
 
 </OutfittingCatalog>
