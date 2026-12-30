@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ship Outfitting - Hungry Europans: makes Hungry Europans' fixtures placeable in the Outfitting window.
+  Catalog only: refers to the items by identifier and changes nothing about them.
+
+  Kitchen appliances (stove, oven, fryer, grill, sink, dishwasher, blender, cutting board, coffee machine) are left out
+  on purpose: Hungry Europans installs them into a kitchen counter with its own installation kits, so place a counter
+  and install them the Hungry Europans way. The chairs are left out too: Vanilla Base has seats, the cafeteria chair is
+  craftable, and Hungry Europans' chairs are meant to be carried around (Outfitting would lock them in place).
+
+  Prices: the materials are Hungry Europans' own crafting recipe for the item; marks go by how widely useful it is.
+
+  Many of these are attachable items: Outfitting attaches them where they're placed (needs Ship Outfitting 1.2.4),
+  and they can't be detached with a wrench while Outfitting manages them (move or remove them in the Outfitting window).
+-->
+<OutfittingCatalog>
+
+  <OutfittingLabel outfitting.name="Hungry Europans" outfitting.icon="CategoryButton.Misc" />
+
+  <!-- Kitchen: counters and storage -->
+  <OutfittingRef outfitting.ref="he-kitchencounter"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.limitgroup="hekitchencounters"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8;outfitting.marks:250;steel:6;titaniumaluminiumalloy:4" />
+
+  <OutfittingRef outfitting.ref="he-kitchencounter2"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.limitgroup="hekitchencounters"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8;outfitting.marks:250;steel:8;titaniumaluminiumalloy:4" />
+
+  <OutfittingRef outfitting.ref="he-refrigerator"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8;outfitting.marks:300;steel:8;titaniumaluminiumalloy:3;fpgacircuit:5" />
+
+  <OutfittingRef outfitting.ref="he-dishwashermobile"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5;outfitting.marks:200;steel:4;fpgacircuit:3;plastic:6" />
+
+  <!-- Brewing -->
+  <OutfittingRef outfitting.ref="he-brewkettle"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8;outfitting.marks:200;steel:8;titaniumaluminiumalloy:2;fpgacircuit:4" />
+
+  <OutfittingRef outfitting.ref="he-distiller"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:8;outfitting.marks:200;steel:8;titaniumaluminiumalloy:2;fpgacircuit:2" />
+
+  <OutfittingRef outfitting.ref="he-bottleprinter"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:8;outfitting.marks:200;steel:5;titaniumaluminiumalloy:2;fpgacircuit:3" />
+
+  <OutfittingRef outfitting.ref="he-refillstation"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:8;outfitting.marks:200;steel:2;titaniumaluminiumalloy:1;plastic:2" />
+
+  <OutfittingRef outfitting.ref="he-liquorcrateshelf"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="heliquorshelves"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:5;outfitting.marks:75;steel:6" />
+
+  <OutfittingRef outfitting.ref="he-liquorcrateshelfsmall"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.limitgroup="heliquorshelves"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:5;outfitting.amenities:5;outfitting.marks:75;steel:3" />
+
+  <OutfittingRef outfitting.ref="he-liquordisplayshelf"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.05,1"
+                 outfitting.limit="2"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:5;outfitting.amenities:8;outfitting.marks:75;he-glassfragments:4;steel:3" />
+
+  <!-- Dining -->
+  <OutfittingRef outfitting.ref="he-diningtable1,he-diningtable2,he-cafeteriatable"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.8,1.05,1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.amenities:8;outfitting.marks:75;iron:1" />
+
+  <OutfittingRef outfitting.ref="he-diningtable1large"
+                 outfitting.placement="unrestrictive"
+                 outfitting.rotatable="true"
+                 outfitting.scale="0.8,1.05,1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.amenities:8;outfitting.marks:100;iron:2" />
+
+
+  <!-- Other -->
+  <OutfittingRef outfitting.ref="he-toilet"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="2"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:8;outfitting.amenities:8;outfitting.marks:250;steel:5;aluminium:2" />
+
+  <OutfittingRef outfitting.ref="he-hydroponicplanter"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.8,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.labels="Hungry Europans"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:10;outfitting.marks:300;steel:6;titaniumaluminiumalloy:2;plastic:6;fpgacircuit:4" />
+
+</OutfittingCatalog>
