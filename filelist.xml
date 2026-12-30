@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="ShipOutfittingNeurotrauma" modversion="0.1.0" corepackage="False" gameversion="1.15.41.0">
+  <Dependency identifier="shipoutfitting" names="ShipOutfitting,Ship Outfitting" ids="3864524536" />
+  <Dependency identifier="neurotrauma" names="Neurotrauma CS" ids="3744761298" />
+  <Other file="%ModDir%/OutfittingCatalog.xml" />
+</contentpackage>

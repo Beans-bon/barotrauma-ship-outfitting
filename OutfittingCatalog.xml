@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ship Outfitting - Neurotrauma: makes Neurotrauma's operating table placeable in the Outfitting window.
+  Catalog only: refers to the item by identifier and changes nothing about it.
+  The beds Neurotrauma changes keep their vanilla identifiers, so Ship Outfitting: Vanilla Base already covers them.
+
+  The operating table is an attachable item: Outfitting attaches it where it's placed (needs Ship Outfitting 1.2.4).
+-->
+<OutfittingCatalog>
+
+  <OutfittingRef outfitting.ref="operatingtable"
+                 outfitting.placement="restrictive"
+                 outfitting.solid="true"
+                 outfitting.scale="0.9,1.1,1"
+                 outfitting.limit="1"
+                 outfitting.cost="outfitting.structural:10;outfitting.amenities:10;outfitting.marks:150;fpgacircuit:1;plastic:1;steel:1;aluminium:1" />
+
+</OutfittingCatalog>
