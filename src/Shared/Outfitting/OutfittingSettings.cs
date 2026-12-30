@@ -53,6 +53,11 @@ internal static class OutfittingSettings
     public static int RefundMaterialsPercent { get; private set; } = DefaultRefundMaterialsPercent;
     /// <summary>Doors and hatches count as solid at their full size, so restrictive items keep clear of them (2026-12-23; on by default).</summary>
     public static bool DoorsSolid { get; private set; } = true;
+    /// <summary>
+    /// "Remove any item": players can remove any of the sub's own items in the window, not just the ones a catalog marks
+    /// outfitting.removable (user request 2026-12-29; off by default). Wires, doors and docking ports never.
+    /// </summary>
+    public static bool RemoveAnyItem { get; private set; }
 
     /// <summary>Raised by the setters (a change made here, e.g. in the window), not by loading or a server sync.</summary>
     public static event Action? LocalChange;
@@ -90,6 +95,7 @@ internal static class OutfittingSettings
     public static void SetRefundMarksPercent(int value) { RefundMarksPercent = Math.Clamp(value, 0, 100); Changed(); }
     public static void SetRefundMaterialsPercent(int value) { RefundMaterialsPercent = Math.Clamp(value, 0, 100); Changed(); }
     public static void SetDoorsSolid(bool value) { DoorsSolid = value; Changed(); }
+    public static void SetRemoveAnyItem(bool value) { RemoveAnyItem = value; Changed(); }
 
     private static void Changed()
     {
@@ -110,6 +116,7 @@ internal static class OutfittingSettings
         RefundMarksPercent = DefaultRefundMarksPercent;
         RefundMaterialsPercent = DefaultRefundMaterialsPercent;
         DoorsSolid = true;
+        RemoveAnyItem = false;
         Version++;
     }
 
@@ -125,7 +132,7 @@ internal static class OutfittingSettings
     public static OutfittingSettingsData ToData() => new(
         ApplyOnDeparture, AdminOnlyApply, RulesEnabled, Refunds, RefundMarksPercent, RefundMaterialsPercent, DoorsSolid, (byte)HullRule, HitboxSizePercent, BudgetPreset,
         CustomBudget.Base.Structural, CustomBudget.Base.Amenities, CustomBudget.PerTier.Structural, CustomBudget.PerTier.Amenities,
-        CustomBudget.PerUpgradeLevel.Structural, CustomBudget.PerUpgradeLevel.Amenities);
+        CustomBudget.PerUpgradeLevel.Structural, CustomBudget.PerUpgradeLevel.Amenities, RemoveAnyItem);
 
     /// <summary>Takes settings from the network (a server sync on clients, an admin's request on the server). No LocalChange.</summary>
     public static void FromData(OutfittingSettingsData d)
@@ -138,6 +145,7 @@ internal static class OutfittingSettings
         RefundMarksPercent = Math.Clamp(d.RefundMarksPercent, 0, 100);
         RefundMaterialsPercent = Math.Clamp(d.RefundMaterialsPercent, 0, 100);
         DoorsSolid = d.DoorsSolid;
+        RemoveAnyItem = d.RemoveAnyItem;
         HullRule = Enum.IsDefined(typeof(HullRule), (int)d.HullRule) ? (HullRule)d.HullRule : DefaultHullRule;
         HitboxSizePercent = Math.Clamp(d.HitboxSizePercent, MinHitboxSizePercent, 100);
         BudgetPreset = d.BudgetPreset.IsEmpty ? OutfittingBudgetConfig.StandardId : d.BudgetPreset;
@@ -161,6 +169,7 @@ internal static class OutfittingSettings
         RefundMarksPercent = Math.Clamp(e.GetAttributeInt("refundmarkspercent", DefaultRefundMarksPercent), 0, 100);
         RefundMaterialsPercent = Math.Clamp(e.GetAttributeInt("refundmaterialspercent", DefaultRefundMaterialsPercent), 0, 100);
         DoorsSolid = e.GetAttributeBool("doorssolid", true);
+        RemoveAnyItem = e.GetAttributeBool("removeany", false);
         RulesEnabled = e.GetAttributeBool("rules", true);
         HullRule = Enum.TryParse(e.GetAttributeString("hullrule", DefaultHullRule.ToString()), ignoreCase: true, out HullRule rule) ? rule : DefaultHullRule;
         // older saves (M05 and before) stored the shrink instead: size = 100 − shrink
@@ -184,6 +193,7 @@ internal static class OutfittingSettings
         new XAttribute("refundmarkspercent", RefundMarksPercent.ToString(CultureInfo.InvariantCulture)),
         new XAttribute("refundmaterialspercent", RefundMaterialsPercent.ToString(CultureInfo.InvariantCulture)),
         new XAttribute("doorssolid", DoorsSolid),
+        new XAttribute("removeany", RemoveAnyItem),
         new XAttribute("rules", RulesEnabled),
         new XAttribute("hullrule", HullRule.ToString()),
         new XAttribute("hitboxsizepercent", HitboxSizePercent.ToString(CultureInfo.InvariantCulture)),

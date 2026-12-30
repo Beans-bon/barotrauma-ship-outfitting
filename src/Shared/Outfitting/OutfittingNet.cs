@@ -25,7 +25,9 @@ public enum OutfittingNetHeader
 // Must stay int-backed: the game's network serializer reads enum ranges with Cast<int>() and crashes on byte enums.
 public enum OutfittingOp
 {
-    RequestSync, AddDraft, Edit, Discard, MarkForRemoval, CancelRemoval, Revert, ResetLook, Apply, DiscardAll, SetSettings, ToggleLink
+    RequestSync, AddDraft, Edit, Discard, MarkForRemoval, CancelRemoval, Revert, ResetLook, Apply, DiscardAll, SetSettings, ToggleLink,
+    /// <summary>Mark one of the sub's own items for removal; RecordId = the item's entity id.</summary>
+    RemoveOriginal
 }
 
 [NetworkSerialize]
@@ -45,7 +47,8 @@ public readonly record struct OutfittingSettingsData(
     int CustomTierStructural,
     int CustomTierAmenities,
     int CustomUpgradeStructural,
-    int CustomUpgradeAmenities) : INetSerializableStruct;
+    int CustomUpgradeAmenities,
+    bool RemoveAnyItem) : INetSerializableStruct;
 
 [NetworkSerialize]
 public readonly record struct OutfittingRecordData(
@@ -81,7 +84,8 @@ public readonly record struct OutfittingRecordData(
     bool FlippedX,
     bool BaseFlippedX,
     float Rotation,
-    float BaseRotation) : INetSerializableStruct;
+    float BaseRotation,
+    bool Original) : INetSerializableStruct;
 
 [NetworkSerialize]
 public readonly record struct OutfittingSyncData(
@@ -182,7 +186,7 @@ internal static class OutfittingNet
             p.LiveItem is { Removed: false } item ? item.ID : (ushort)0, p.Queued, p.LastEditor, p.CreatorId, p.Nonce, p.PaidMarks,
             OutfittingPayment.FormatItemList(p.PaidMaterials), p.RefundSettled, p.Links, b?.Links ?? "",
             p.SpriteColor.HasValue, p.SpriteColor?.PackedValue ?? 0u, b?.SpriteColor.HasValue ?? false, b?.SpriteColor?.PackedValue ?? 0u,
-            p.FlippedX, b?.FlippedX ?? false, p.Rotation, b?.Rotation ?? 0f);
+            p.FlippedX, b?.FlippedX ?? false, p.Rotation, b?.Rotation ?? 0f, p.Original);
     }
 
     private static OutfittingLedger.Placement FromData(OutfittingRecordData d) => new()
@@ -195,6 +199,7 @@ internal static class OutfittingNet
         ScaleFactor = d.Scale,
         State = (OutfittingLedger.State)d.State,
         Adopted = d.Adopted,
+        Original = d.Original,
         Baseline = d.HasBaseline
             ? new OutfittingLedger.Look(d.BasePosition, d.BaseHasDepth ? d.BaseDepth : null, d.BaseScale, (OutfittingLedger.State)d.BaseState, d.BaseLinks ?? "",
                 d.BaseHasColor ? new Color { PackedValue = d.BaseColor } : null, d.BaseFlippedX, d.BaseRotation)
@@ -286,6 +291,17 @@ internal static class OutfittingNet
                 added.CreatorId = client.SessionId;
                 added.Nonce = r.Nonce;
                 break;
+            case OutfittingOp.RemoveOriginal:
+                // laying out is open to everyone, as marking a placed item for removal
+                if (r.RecordId is <= 0 or > ushort.MaxValue || Entity.FindEntityByID((ushort)r.RecordId) is not Item original) { return; }
+                if (OutfittingLedger.MarkOriginalForRemoval(original, sub) is not { } marked)
+                {
+                    Notice(client, OutfittingText.Msg("notice.cantremovethat", ("item", OutfittingText.Item(original.Prefab.Identifier))));
+                    return;
+                }
+                marked.CreatorId = client.SessionId;
+                marked.Nonce = r.Nonce;
+                break;
             case OutfittingOp.Edit when p != null:
                 OutfittingLedger.Edit(p, sub, local, r.HasDepth ? r.Depth : null, r.HasScale ? r.Scale : null,
                     r.HasColor ? new Color { PackedValue = r.Color } : null, r.HasFlip ? r.FlippedX : null, r.HasRotation ? r.Rotation : null);
@@ -374,6 +390,8 @@ internal static class OutfittingNet
         EnforceLooks();
     }
 
+    private static float lockTimer;
+
     private static float lookTimer;
 
     /// <summary>Client, every frame: twice a second, finds items that arrived after their sync and gives them their look.</summary>
@@ -383,6 +401,16 @@ internal static class OutfittingNet
         lookTimer -= deltaTime;
         if (lookTimer > 0f) { return; }
         lookTimer = 0.5f;
+        // attachable items stay locked (the game's flag isn't synced, and a newly joined client's items start unlocked)
+        lockTimer -= 0.5f;
+        if (lockTimer <= 0f && Submarine.MainSub is { Info: not null } lockSub)
+        {
+            lockTimer = 2f;
+            foreach (var p in OutfittingLedger.PlacedFor(lockSub))
+            {
+                if (p.LiveItem is { Removed: false } locked) { OutfittingLedger.LockAttachment(locked); }
+            }
+        }
         bool found = false;
         foreach (var p in OutfittingLedger.All)
         {
@@ -403,9 +431,11 @@ internal static class OutfittingNet
     private static void EnforceLooks()
     {
         if (Submarine.MainSub is not { Info: not null } sub) { return; }
-        foreach (var p in OutfittingLedger.ForSub(sub))
+        foreach (var p in OutfittingLedger.PlacedFor(sub))
         {
-            if (p.LiveItem is not { Removed: false } item || OutfittingActions.KeepLocalLook(p.Id)) { continue; }
+            if (p.LiveItem is not { Removed: false } item) { continue; }
+            OutfittingLedger.LockAttachment(item);
+            if (OutfittingActions.KeepLocalLook(p.Id)) { continue; }
             if (p.State is OutfittingLedger.State.Installed or OutfittingLedger.State.RemovalDraft or OutfittingLedger.State.PendingRemoval)
             {
                 OutfittingLedger.ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, p.Rotation, sub);
@@ -416,6 +446,7 @@ internal static class OutfittingNet
             }
         }
         OutfittingLinks.SyncLive(sub);
+        OutfittingLedger.FollowRemovedOriginals(sub);
     }
 #endif
 }

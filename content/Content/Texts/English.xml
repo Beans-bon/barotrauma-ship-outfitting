@@ -244,6 +244,28 @@
   <outfitting.problem.oneroom>it must be inside a single room</outfitting.problem.oneroom>
   <outfitting.problem.rooms>it must be inside the sub's rooms</outfitting.problem.rooms>
   <outfitting.button.tooltip>Outfitting: lay out lockers, storage and fittings on this sub.</outfitting.button.tooltip>
+  <outfitting.notice.cantremovethat>[item] can't be removed.</outfitting.notice.cantremovethat>
+  <outfitting.removemode.tooltip>Remove items: click an item to remove it. Works on items placed with Outfitting and on some of the sub's own items (beds, small storage, curtains, seats). Right-click or click this button again to stop.</outfitting.removemode.tooltip>
+  <outfitting.removemode.nothing>Nothing here can be removed.</outfitting.removemode.nothing>
+  <outfitting.removemode.cursor>Remove [item]</outfitting.removemode.cursor>
+  <outfitting.removemode.cursor.nothing>Nothing to remove here</outfitting.removemode.cursor.nothing>
+  <outfitting.state.original.draft>to remove (not applied)</outfitting.state.original.draft>
+  <outfitting.state.original.removing>removing…</outfitting.state.original.removing>
+  <outfitting.state.original.pending>removal … on departure</outfitting.state.original.pending>
+  <outfitting.state.original.removed>removed</outfitting.state.original.removed>
+  <outfitting.state.original.restoredraft>to restore (not applied)</outfitting.state.original.restoredraft>
+  <outfitting.state.original.restoring>restoring…</outfitting.state.original.restoring>
+  <outfitting.state.original.pendingrestore>restore … on departure</outfitting.state.original.pendingrestore>
+  <outfitting.changelist.original>sub's own item</outfitting.changelist.original>
+  <outfitting.action.original.keep>Keep</outfitting.action.original.keep>
+  <outfitting.action.original.keep.tooltip>Don't remove this item.</outfitting.action.original.keep.tooltip>
+  <outfitting.action.original.restore>Restore</outfitting.action.original.restore>
+  <outfitting.action.original.restore.tooltip>Put this item back where it was (after Apply).</outfitting.action.original.restore.tooltip>
+  <outfitting.action.original.keepremoved>Keep removed</outfitting.action.original.keepremoved>
+  <outfitting.action.original.keepremoved.tooltip>Don't restore this item.</outfitting.action.original.keepremoved.tooltip>
+  <outfitting.selection.original.hint>One of the sub's own items. Removing it switches it off (its contents are dropped first); it can be restored any time. Nothing is paid or given back.</outfitting.selection.original.hint>
+  <outfitting.settings.removeany>Remove any item</outfitting.settings.removeany>
+  <outfitting.settings.removeany.tooltip>On: players can remove any of the sub's own items (except wires, doors and docking ports). Off (default): only the items the catalogs allow (beds, small storage, curtains, seats).</outfitting.settings.removeany.tooltip>
 
   <!-- the library's items and upgrade (names the game looks up itself) -->
   <EntityName.outfitting_graffiti_fish>Graffiti: Fish</EntityName.outfitting_graffiti_fish>
@@ -260,6 +282,14 @@
   <EntityDescription.outfitting_graffiti_husk>A husk-infested skull. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_husk>
   <EntityName.outfitting_graffiti_clown>Graffiti: Clown</EntityName.outfitting_graffiti_clown>
   <EntityDescription.outfitting_graffiti_clown>Honk. Pick its colour in the Outfitting window.</EntityDescription.outfitting_graffiti_clown>
+  <EntityName.outfitting_poster_rats>Rats, Rats</EntityName.outfitting_poster_rats>
+  <EntityDescription.outfitting_poster_rats>Rats, rats, rats, rats, rats, rats, rats, rats, rats, rats.</EntityDescription.outfitting_poster_rats>
+  <EntityName.outfitting_painting_donkmother>Praise the Donkmother</EntityName.outfitting_painting_donkmother>
+  <EntityDescription.outfitting_painting_donkmother>A devoted follower performing his sacred duties. By Patches.</EntityDescription.outfitting_painting_donkmother>
+  <EntityName.outfitting_painting_dawey>Da Wey</EntityName.outfitting_painting_dawey>
+  <EntityDescription.outfitting_painting_dawey>Tchk tchk tchk tchk tchk tchk.</EntityDescription.outfitting_painting_dawey>
+  <EntityName.outfitting_poster_dugongdays>Dugong Days</EntityName.outfitting_poster_dugongdays>
+  <EntityDescription.outfitting_poster_dugongdays>Featuring: Undocking • Last Living Assistant • Clowns With Guns • O Great Abyss • Dirty Harpoon • Feel Good Morphine • El Mudraptor • Every Beacon We Reach Is Empty • Ballast Flora Has Come • Out of Radio Range • Husk Bite • FLARE • Fire Coming Out of the Junction Box • Don't Get Lost in Ruins • Dugong Days</EntityDescription.outfitting_poster_dugongdays>
   <UpgradeCategory.outfitting>Outfitting</UpgradeCategory.outfitting>
   <UpgradeName.outfitting_capacity>Outfitting capacity</UpgradeName.outfitting_capacity>
   <UpgradeDescription.outfitting_capacity>More room for outfitting: raises the sub's structural and amenities budgets.</UpgradeDescription.outfitting_capacity>

@@ -49,4 +49,29 @@
     <Sprite texture="Content/Map/Outposts/Art/GenericAssets2.png" sourcerect="1489,287,205,181" depth="0.89" origin="0.5,0.5" />
   </Item>
 
+  <!--
+    Meme posters and paintings (user's own art, on the library's UI sheet). The sprite rectangles are the art plus 2 px of
+    clear space on every side, so scaling never picks up a neighbour on the sheet.
+  -->
+
+  <Item name="Rats, Rats" identifier="outfitting_poster_rats" description="Rats, rats, rats, rats, rats, rats, rats, rats, rats, rats."
+        category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="102,326,100,124" depth="0.89" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="Praise the Donkmother" identifier="outfitting_painting_donkmother" description="A devoted follower performing his sacred duties. By Patches."
+        category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="96,133,143,181" depth="0.89" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="Da Wey" identifier="outfitting_painting_dawey" description="Tchk tchk tchk tchk tchk tchk."
+        category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="358,6,148,148" depth="0.89" origin="0.5,0.5" />
+  </Item>
+
+  <Item name="Dugong Days" identifier="outfitting_poster_dugongdays" description="Featuring: Undocking • Last Living Assistant • Clowns With Guns • O Great Abyss • Dirty Harpoon • Feel Good Morphine • El Mudraptor • Every Beacon We Reach Is Empty • Ballast Flora Has Come • Out of Radio Range • Husk Bite • FLARE • Fire Coming Out of the Junction Box • Don't Get Lost in Ruins • Dugong Days"
+        category="Decorative" tags="decoration" noninteractable="true" scale="0.5">
+    <Sprite texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="244,244,264,264" depth="0.89" origin="0.5,0.5" />
+  </Item>
+
 </Items>

@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<ContentPackage name="%ModName%" modversion="1.2.3" steamworkshopid="3864524536">
+<ContentPackage name="%ModName%" modversion="1.3.0" steamworkshopid="3864524536">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <!-- the Home & Harbor DLC (optional): its pieces of the base catalog load only when it's enabled -->
+  <Dependency identifier="home_and_harbor" SteamAppIds="3714450" isoptional="true" />
   <!-- Outfitting base catalog (budget presets, solid list), read by the plugin itself -->
   <Other file="%ModDir%/Content/OutfittingCatalog.xml" />
+  <FileGroup>
+    <Conditional dependencies="home_and_harbor" />
+    <Other file="%ModDir%/Content/HomeAndHarbor/OutfittingCatalog.xml" />
+  </FileGroup>
   <!-- "Outfitting capacity" upgrade in the upgrade store (raises the budgets) -->
   <UpgradeModules file="%ModDir%/Content/OutfittingUpgrades.xml" />
   <!-- UI styles: the Outfitting button in the upgrade store and the drawer's filter icons (art: Content/UI/OutfittingUI.png) -->

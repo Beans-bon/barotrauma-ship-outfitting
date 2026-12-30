@@ -168,7 +168,7 @@ internal static class OutfittingLinks
             list.Add(new Partner(key, StateOf(p, key), p));
         }
         string self = KeyOf(p);
-        foreach (Placement q in OutfittingLedger.ForSub(sub))
+        foreach (Placement q in OutfittingLedger.PlacedFor(sub))
         {
             if (q == p || !(Contains(q.Links, self) || Contains(AppliedLinks(q), self))) { continue; }
             list.Add(new Partner(KeyOf(q), StateOf(q, self), q));
@@ -180,7 +180,7 @@ internal static class OutfittingLinks
     private static int CountLinks(string key, Item? item, Submarine sub)
     {
         int count = 0;
-        foreach (Placement q in OutfittingLedger.ForSub(sub))
+        foreach (Placement q in OutfittingLedger.PlacedFor(sub))
         {
             if (IsGone(q)) { continue; }
             if (KeyOf(q) == key) { count += Parse(q.Links).Count; }
@@ -216,7 +216,7 @@ internal static class OutfittingLinks
             return MaxLinks(other) is not int otherMax || CountLinks(key, item, sub) < otherMax;
         }
 
-        foreach (Placement q in OutfittingLedger.ForSub(sub))
+        foreach (Placement q in OutfittingLedger.PlacedFor(sub))
         {
             if (q == p || IsGone(q) || OutfittingLedger.FindPrefab(q.Item) is not { } other || !PairAllowed(prefab, other)) { continue; }
             string key = KeyOf(q);
@@ -226,7 +226,7 @@ internal static class OutfittingLinks
         }
         foreach (Item item in sub.GetItems(alsoFromConnectedSubs: false))
         {
-            if (item.Removed || item.ParentInventory != null || item.HiddenInGame || OutfittingLedger.IsTracked(item)) { continue; }
+            if (item.Removed || item.ParentInventory != null || item.IsHidden || OutfittingLedger.IsTracked(item)) { continue; }
             if (!PairAllowed(prefab, item.Prefab)) { continue; }
             string key = KeyOf(item, sub);
             if (!seen.Add(key)) { continue; }
@@ -266,7 +266,7 @@ internal static class OutfittingLinks
     public static void SyncLive(Submarine sub)
     {
         if (sub.Removed || sub.Info == null) { return; }
-        var records = OutfittingLedger.ForSub(sub).Where(p => p.LiveItem is { Removed: false }).ToList();
+        var records = OutfittingLedger.PlacedFor(sub).Where(p => p.LiveItem is { Removed: false }).ToList();
         if (records.Count == 0) { return; }
 
         var items = sub.GetItems(alsoFromConnectedSubs: true);

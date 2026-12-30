@@ -47,6 +47,7 @@ Every element and attribute, with example values:
                  outfitting.rotatable="false"
                  outfitting.linkable="true"
                  outfitting.linkmax="1"
+                 outfitting.removable="false"
                  outfitting.description="A cabinet bolted to the floor." />
 
 </OutfittingCatalog>
@@ -82,6 +83,7 @@ translated if a text file has `outfitting.label.<name>` (see Languages).
 | `outfitting.rotatable` | Players can rotate the item, like the sub editor's Rotation field. Meant for decorations; leave it off for lockers, chairs and other items people use. Only works for items without a physics body that the game lets you rotate in the sub editor. | `false` |
 | `outfitting.linkable` | Players can link the placed item to other items (what it links to follows the game's own link rules). | the item's `linkable` |
 | `outfitting.linkmax` | How many links it can have. | no limit |
+| `outfitting.removable` | Players may remove this item where it's one of the sub's own items (not placed with Outfitting). Removing switches it off (contents dropped first); it stays in the change list and can be restored. Nothing is paid or refunded. The campaign setting *Remove any item* allows every item except wires, doors and docking ports. | `false` |
 | `outfitting.description` | Replaces the item's description in the drawer tooltip: the text itself, or a text tag from a text file (see Languages). | the item's own |
 
 Instead of a catalog entry, your own items can carry the same attributes (without `outfitting.ref`) directly on their
@@ -93,6 +95,9 @@ Instead of a catalog entry, your own items can carry the same attributes (withou
 
 For each item, its own attributes come first, then catalogs in mod load order; the last value given for an attribute
 wins. Unknown items, attributes and bad values are listed in the game log (F3) when the catalogs load.
+
+Items that can be attached to walls (Holdable `attachable="true"`) are attached where they're placed and can't be
+detached with tools while Outfitting manages them; removing them in the Outfitting window is the way to take them off.
 
 (1.0.0 also had an `<Outfitting ... />` element inside `<Item>`. It was removed in 1.1.0; leftover ones are listed in
 the game log, and the game reports them as an unknown component.)

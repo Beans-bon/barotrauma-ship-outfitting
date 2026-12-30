@@ -241,6 +241,28 @@
   <outfitting.problem.oneroom>必须位于单个房间内</outfitting.problem.oneroom>
   <outfitting.problem.rooms>必须位于潜艇的房间内</outfitting.problem.rooms>
   <outfitting.button.tooltip>舾装：在这艘潜艇上布置储物柜、储物设施和其他设施。</outfitting.button.tooltip>
+  <outfitting.notice.cantremovethat>无法移除[item]。</outfitting.notice.cantremovethat>
+  <outfitting.removemode.tooltip>移除物品：点击物品即可移除。适用于通过舾装放置的物品，以及潜艇自带的部分物品（床、小型储物、帘子、座椅）。右键或再次点击此按钮退出。</outfitting.removemode.tooltip>
+  <outfitting.removemode.nothing>这里没有可移除的物品。</outfitting.removemode.nothing>
+  <outfitting.removemode.cursor>移除[item]</outfitting.removemode.cursor>
+  <outfitting.removemode.cursor.nothing>这里没有可移除的物品</outfitting.removemode.cursor.nothing>
+  <outfitting.state.original.draft>待移除（未应用）</outfitting.state.original.draft>
+  <outfitting.state.original.removing>正在移除…</outfitting.state.original.removing>
+  <outfitting.state.original.pending>移除 … 离港时</outfitting.state.original.pending>
+  <outfitting.state.original.removed>已移除</outfitting.state.original.removed>
+  <outfitting.state.original.restoredraft>待恢复（未应用）</outfitting.state.original.restoredraft>
+  <outfitting.state.original.restoring>正在恢复…</outfitting.state.original.restoring>
+  <outfitting.state.original.pendingrestore>恢复 … 离港时</outfitting.state.original.pendingrestore>
+  <outfitting.changelist.original>潜艇自带物品</outfitting.changelist.original>
+  <outfitting.action.original.keep>保留</outfitting.action.original.keep>
+  <outfitting.action.original.keep.tooltip>不移除此物品。</outfitting.action.original.keep.tooltip>
+  <outfitting.action.original.restore>恢复</outfitting.action.original.restore>
+  <outfitting.action.original.restore.tooltip>将此物品放回原处（应用后）。</outfitting.action.original.restore.tooltip>
+  <outfitting.action.original.keepremoved>保持移除</outfitting.action.original.keepremoved>
+  <outfitting.action.original.keepremoved.tooltip>不恢复此物品。</outfitting.action.original.keepremoved.tooltip>
+  <outfitting.selection.original.hint>潜艇自带的物品。移除会将其关闭（其中的物品会先掉落）；随时可以恢复。不收取也不退还任何费用。</outfitting.selection.original.hint>
+  <outfitting.settings.removeany>允许移除任何物品</outfitting.settings.removeany>
+  <outfitting.settings.removeany.tooltip>开：玩家可以移除潜艇自带的任何物品（电线、门和对接口除外）。关（默认）：只能移除目录允许的物品（床、小型储物、帘子、座椅）。</outfitting.settings.removeany.tooltip>
 
   <!-- the library's items and upgrade (names the game looks up itself) -->
   <EntityName.outfitting_graffiti_fish>涂鸦：鱼</EntityName.outfitting_graffiti_fish>
@@ -257,6 +279,14 @@
   <EntityDescription.outfitting_graffiti_husk>被画皮感染的头骨。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_husk>
   <EntityName.outfitting_graffiti_clown>涂鸦：小丑</EntityName.outfitting_graffiti_clown>
   <EntityDescription.outfitting_graffiti_clown>嘀嘀。可在舾装窗口中选择颜色。</EntityDescription.outfitting_graffiti_clown>
+  <EntityName.outfitting_poster_rats>老鼠，老鼠</EntityName.outfitting_poster_rats>
+  <EntityDescription.outfitting_poster_rats>老鼠，老鼠，老鼠，老鼠，老鼠，老鼠，老鼠，老鼠，老鼠，老鼠。</EntityDescription.outfitting_poster_rats>
+  <EntityName.outfitting_painting_donkmother>赞美驴母</EntityName.outfitting_painting_donkmother>
+  <EntityDescription.outfitting_painting_donkmother>一位虔诚的信徒正在履行他神圣的职责。作者：Patches。</EntityDescription.outfitting_painting_donkmother>
+  <EntityName.outfitting_painting_dawey>Da Wey</EntityName.outfitting_painting_dawey>
+  <EntityDescription.outfitting_painting_dawey>Tchk tchk tchk tchk tchk tchk.</EntityDescription.outfitting_painting_dawey>
+  <EntityName.outfitting_poster_dugongdays>Dugong Days</EntityName.outfitting_poster_dugongdays>
+  <EntityDescription.outfitting_poster_dugongdays>曲目：Undocking • Last Living Assistant • Clowns With Guns • O Great Abyss • Dirty Harpoon • Feel Good Morphine • El Mudraptor • Every Beacon We Reach Is Empty • Ballast Flora Has Come • Out of Radio Range • Husk Bite • FLARE • Fire Coming Out of the Junction Box • Don't Get Lost in Ruins • Dugong Days</EntityDescription.outfitting_poster_dugongdays>
   <UpgradeCategory.outfitting>舾装</UpgradeCategory.outfitting>
   <UpgradeName.outfitting_capacity>舾装容量</UpgradeName.outfitting_capacity>
   <UpgradeDescription.outfitting_capacity>更多舾装空间：提高潜艇的结构和便利设施预算。</UpgradeDescription.outfitting_capacity>

@@ -12,15 +12,19 @@
   <OutfittingLabel outfitting.icon="…"> entries. 64 × 64 cells with a margin, like vanilla's CategoryButton.* icons, in
   light grey / white: the colours below tint them (idle green-grey, hover light grey, selected white).
 
+  OutfittingIcon.TrashDark / OutfittingIcon.Trash: the remove mode button's icon (64 × 64): dark on the light button
+  while idle, light on the maroon button while remove mode is on (drawn by the code; the style colours are white).
+  OutfittingCursor.Trash: the small trash can (32 × 32) drawn next to the mouse pointer in remove mode.
+
   The "Outfitting capacity" upgrade icon (128 × 128 at 128,0) is set in OutfittingUpgrades.xml.
 -->
 <style>
   <OutfittingButton color="255,255,255,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255" disabledcolor="125,125,125,255" pressedcolor="255,255,255,255">
-    <Sprite name="OutfittingButton.None" texture="%ModDir%/Content/UI/OutfittingUI.png" state="None" sourcerect="258,14,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
-    <Sprite name="OutfittingButton.Hover" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Hover" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
-    <Sprite name="OutfittingButton.HoverSelected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="HoverSelected" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
-    <Sprite name="OutfittingButton.Selected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Selected" sourcerect="258,110,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
-    <Sprite name="OutfittingButton.Pressed" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Pressed" sourcerect="258,198,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.None" texture="%ModDir%/Content/UI/OutfittingUI.png" state="None" sourcerect="258,6,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Hover" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Hover" sourcerect="258,86,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.HoverSelected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="HoverSelected" sourcerect="258,86,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Selected" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Selected" sourcerect="258,86,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
+    <Sprite name="OutfittingButton.Pressed" texture="%ModDir%/Content/UI/OutfittingUI.png" state="Pressed" sourcerect="258,166,92,68" maintainaspectratio="true" tile="false" origin="0.5,0.5"/>
   </OutfittingButton>
 
   <OutfittingIcon.Storage color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
@@ -32,4 +36,14 @@
   <OutfittingIcon.Decorative color="169,212,187,255" hovercolor="220,220,220,255" selectedcolor="255,255,255,255" pressedcolor="100,100,100,255" disabledcolor="125,125,125,125">
     <Sprite name="OutfittingIcon.Decorative" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="0,0,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
   </OutfittingIcon.Decorative>
+
+  <OutfittingIcon.Trash color="255,255,255,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255" pressedcolor="255,255,255,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingIcon.Trash" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="64,64,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingIcon.Trash>
+  <OutfittingIcon.TrashDark color="255,255,255,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255" pressedcolor="255,255,255,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingIcon.TrashDark" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="0,128,64,64" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingIcon.TrashDark>
+  <OutfittingCursor.Trash color="255,255,255,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255" pressedcolor="255,255,255,255" disabledcolor="125,125,125,125">
+    <Sprite name="OutfittingCursor.Trash" texture="%ModDir%/Content/UI/OutfittingUI.png" sourcerect="64,128,32,32" tile="false" maintainaspectratio="true" origin="0.5,0.5"/>
+  </OutfittingCursor.Trash>
 </style>

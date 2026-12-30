@@ -115,6 +115,13 @@ internal static class OutfittingActions
         OutfittingNet.Send(OutfittingOp.MarkForRemoval, recordId: p.Id);
     }
 
+    /// <summary>Marks one of the sub's own items for removal (a draft). Online: a request, shown with the next sync.</summary>
+    public static void RemoveOriginal(Item item, Submarine sub)
+    {
+        if (!Online) { OutfittingLedger.MarkOriginalForRemoval(item, sub); return; }
+        OutfittingNet.Send(OutfittingOp.RemoveOriginal, recordId: item.ID, nonce: ++nonce);
+    }
+
     public static void CancelRemoval(OutfittingLedger.Placement p, Submarine sub)
     {
         if (!Online) { OutfittingLedger.CancelRemoval(p, sub); return; }

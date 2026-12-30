@@ -181,6 +181,22 @@ internal sealed partial class OutfittingPanel : IDisposable
     private float textureZoom = 1f;
     private Vector2 texturePan;
 
+    // remove mode (user request 2026-12-29): the trash button at the view's bottom-left switches it on; a click then
+    // removes what's under the cursor: an Outfitting-placed item (as its own Remove action would) or one of the sub's
+    // own items that may be removed (outfitting.removable in a catalog, or the "Remove any item" campaign setting)
+    private static readonly Color OriginalColor = new Color(170, 170, 180);
+    private static readonly Color RemoveModeColor = new Color(255, 95, 75);
+    private static readonly Color RemovedPreviewColor = new Color(255, 150, 150, 170);
+    private readonly GUIButton removeButton;
+    private Color removeIdleColor, removeIdleHoverColor;
+    private static readonly Color RemoveActiveColor = new Color(150, 45, 50);      // maroon while remove mode is on
+    private static readonly Color RemoveActiveHoverColor = new Color(175, 55, 60);
+    private bool removeMode;
+    private OutfittingLedger.Placement? removeHoverRecord;
+    private Item? removeHoverItem;
+    private readonly List<Item> removableOriginals = new();
+    private float removableRefreshTimer;
+
     public OutfittingPanel(Action onClose)
     {
         this.onClose = onClose;
@@ -355,6 +371,18 @@ internal sealed partial class OutfittingPanel : IDisposable
             ToolTip = TextManager.Get("items"),
             OnClicked = (_, _) => { drawerOpen = !drawerOpen; return true; }
         };
+        // trash button: the view's bottom-right corner, riding on the drawer's top edge like the toggle (user requests
+        // 2026-12-29/30): the same button art as Close / Apply (GUIButtonFreeScale = GUIButton without its fixed height),
+        // a bit taller than wide, with the trash icon from our sheet; maroon while remove mode is on
+        removeButton = new GUIButton(new RectTransform(new Point(GUI.IntScale(40), GUI.IntScale(44)), viewArea.RectTransform, Anchor.BottomRight, Pivot.BottomRight, isFixedSize: true),
+            style: "GUIButtonFreeScale")
+        {
+            ToolTip = T("removemode.tooltip"),
+            OnClicked = (_, _) => { SetRemoveMode(!removeMode); return true; }
+        };
+        removeIdleColor = removeButton.Color;
+        removeIdleHoverColor = removeButton.HoverColor;
+        new GUICustomComponent(new RectTransform(Vector2.One, removeButton.RectTransform), (sb, c) => DrawTrashIcon(sb, c.Rect)) { CanBeFocused = false };
         RebuildItemDrawer();
         UpdateDrawerSlide(1f);
 
@@ -886,6 +914,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         drawer.Visible = drawerOpenState > 0f;
         // on the drawer's visible top edge (the frame's bottom spill is below the view)
         drawerToggle.RectTransform.AbsoluteOffset = new Point(0, (int)((height - DrawerSpill) * drawerOpenState));
+        removeButton.RectTransform.AbsoluteOffset = new Point(GUI.IntScale(12), (int)((height - DrawerSpill) * drawerOpenState) + GUI.IntScale(10));
+        removeButton.Color = removeMode ? RemoveActiveColor : removeIdleColor;
+        removeButton.HoverColor = removeMode ? RemoveActiveHoverColor : removeIdleHoverColor;
         foreach (GUIComponent child in drawerToggle.Children)
         {
             // the style's arrow points up: open = flipped (points down, "close it"), closed = points up ("pull it up")
@@ -1070,6 +1101,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             Flash(OutfittingText.Show(OutfittingText.Msg("notice.limitreached", ("item", OutfittingText.Item(wanted)))));
             return;
         }
+        if (id != null) { removeMode = false; }
         selectedPlaceable = id;
         foreach (GUIButton tile in itemList.Content.GetAllChildren<GUIButton>())
         {
@@ -1108,6 +1140,25 @@ internal sealed partial class OutfittingPanel : IDisposable
         State.RemovalDraft => RemovalDraftColor,
         State.PendingRemoval => RemovalColor,
         _ => MissingColor
+    };
+
+    /// <summary>The sub's own items in the change list are greyed out, tinted by what happens to them (going / coming back).</summary>
+    private static Color StateColor(OutfittingLedger.Placement p) => !p.Original || p.State == State.Missing ? StateColor(p.State) : p.State switch
+    {
+        State.Draft => RemovalDraftColor,
+        State.Pending => RemovalColor,
+        State.RemovalDraft or State.PendingRemoval => Color.Lerp(OriginalColor, InstalledColor, 0.45f),
+        _ => OriginalColor
+    };
+
+    private static string StateText(OutfittingLedger.Placement p) => !p.Original ? StateText(p.State) : p.State switch
+    {
+        State.Draft => T("state.original.draft"),
+        State.Pending => OutfittingLedger.ApplyImmediately ? T("state.original.removing") : T("state.original.pending"),
+        State.Installed => T("state.original.removed"),
+        State.RemovalDraft => T("state.original.restoredraft"),
+        State.PendingRemoval => OutfittingLedger.ApplyImmediately ? T("state.original.restoring") : T("state.original.pendingrestore"),
+        _ => T("state.missing")
     };
 
     private static string StateText(State state) => state switch
@@ -1165,12 +1216,12 @@ internal sealed partial class OutfittingPanel : IDisposable
         };
         foreach (var p in Records.OrderBy(p => p.Id))
         {
-            Color color = StateColor(p.State);
+            Color color = StateColor(p);
             // a third line with an accent strip: what a laid-out item costs (amber, paid at Apply), or what removing an item
             // gives back ("Refundable installs", green)
-            bool returns = p.State == State.RemovalDraft;
+            bool returns = p.State == State.RemovalDraft && !p.Original;
             List<CostPart> costParts =
-                p.State == State.Draft ? PriceParts(OutfittingBudget.PriceOf(p.Item, sub)) :
+                p.State == State.Draft && !p.Original ? PriceParts(OutfittingBudget.PriceOf(p.Item, sub)) :
                 returns ? ReturnParts(OutfittingLedger.RefundShare(p)) : new();
             int costHeight = costParts.Count > 0 ? (int)(detailFont.LineHeight * 1.25f) : 0;
             int margin = (int)(height * 0.05f);
@@ -1178,6 +1229,12 @@ internal sealed partial class OutfittingPanel : IDisposable
             {
                 UserData = p.Id
             };
+            if (p.Original)
+            {
+                // the sub's own items: greyed out, so they don't read as Outfitting items (user request 2026-12-29)
+                entry.Color *= 0.55f;
+                entry.HoverColor *= 0.7f;
+            }
             var padded = new GUIFrame(new RectTransform(new Point((int)(width * 0.96f), height - 2 * margin), entry.RectTransform, Anchor.TopCenter, isFixedSize: true)
                 { AbsoluteOffset = new Point(0, margin) }, style: null) { CanBeFocused = false };
             if (costHeight > 0)
@@ -1189,16 +1246,16 @@ internal sealed partial class OutfittingPanel : IDisposable
                     { AbsoluteOffset = new Point(0, margin) }, (sb, c) => DrawCostParts(sb, c.Rect, costParts, costFont)) { CanBeFocused = false };
             }
 
-            AddCell(padded, Anchor.TopLeft, OutfittingLedger.DisplayName(p), Color.White, Alignment.CenterLeft, nameFont);
+            AddCell(padded, Anchor.TopLeft, OutfittingLedger.DisplayName(p), p.Original ? OriginalColor : Color.White, Alignment.CenterLeft, nameFont);
             AddCell(padded, Anchor.TopRight, HullName(RecordLocal(p) + sub.Position), Color.LightGray, Alignment.CenterRight, detailFont);
             PlacementProblem problem = RecordProblem(p);
             bool blocked = problem != PlacementProblem.None;
             string blockedText = problem == PlacementProblem.OutsideHulls ? T("blocked.outside") : T("blocked.overlaps");
-            string status = StateText(p.State) +
+            string status = StateText(p) +
                 (OutfittingActions.Online && p.IsDraftChange && p.LastEditor.Length > 0 ? $" · {OutfittingPresence.ShortName(p.LastEditor)}" : "");
             AddCell(padded, Anchor.BottomLeft, blocked ? $"{status} · {blockedText}" : status,
                 blocked ? BlockedColor : color, Alignment.CenterLeft, detailFont);
-            AddCell(padded, Anchor.BottomRight, LookText(p) + LinkCountText(p), Color.LightGray, Alignment.CenterRight, detailFont);
+            AddCell(padded, Anchor.BottomRight, p.Original ? T("changelist.original") : LookText(p) + LinkCountText(p), Color.LightGray, Alignment.CenterRight, detailFont);
         }
         if (!Records.Any())
         {
@@ -1268,10 +1325,10 @@ internal sealed partial class OutfittingPanel : IDisposable
         // title: name (left), state (right, in its colour)
         // (an invisible frame: every RectTransform in the GUI tree needs a component, or AddToGUIUpdateList crashes)
         var title = new GUIFrame(Slot(SelTitleHeight), style: null) { CanBeFocused = false }.RectTransform;
-        string state = StateText(p.State);
+        string state = StateText(p);
         int stateWidth = (int)GUIStyle.SmallFont.MeasureString(state).X + GUI.IntScale(4);
         new GUITextBlock(new RectTransform(new Point(stateWidth, SelTitleHeight), title, Anchor.CenterRight, isFixedSize: true), state,
-            textColor: StateColor(p.State), font: GUIStyle.SmallFont, textAlignment: Alignment.CenterRight) { CanBeFocused = false };
+            textColor: StateColor(p), font: GUIStyle.SmallFont, textAlignment: Alignment.CenterRight) { CanBeFocused = false };
         string name = OutfittingLedger.DisplayName(p);
         int nameWidth = Math.Max(GUI.IntScale(40), width - stateWidth - GUI.IntScale(8));
         new GUITextBlock(new RectTransform(new Point(nameWidth, SelTitleHeight), title, Anchor.CenterLeft, isFixedSize: true),
@@ -1284,7 +1341,28 @@ internal sealed partial class OutfittingPanel : IDisposable
         var actions = new List<(string Kind, string Label, string ToolTip, Action Action)>();
         string keepProblem = p.State is State.RemovalDraft or State.PendingRemoval ? OutfittingLedger.CancelRemovalProblem(p, sub) : "";
         bool canUndoApplied = OutfittingSettings.CanApply; // undoing applied (paid / waiting) changes is the appliers' call
-        switch (p.State)
+        if (p.Original)
+        {
+            // one of the sub's own items: removing it switches it off, restoring switches it back on (nothing paid or refunded)
+            switch (p.State)
+            {
+                case State.Draft:
+                case State.Pending when !p.Queued && canUndoApplied:
+                    actions.Add(("", T("action.original.keep"), T("action.original.keep.tooltip"), () => OutfittingActions.Discard(p)));
+                    break;
+                case State.Installed:
+                    actions.Add(("", T("action.original.restore"), T("action.original.restore.tooltip"), () => OutfittingActions.MarkForRemoval(p, sub)));
+                    break;
+                case State.RemovalDraft:
+                case State.PendingRemoval when !p.Queued && canUndoApplied:
+                    actions.Add(("keep", T("action.original.keepremoved"), T("action.original.keepremoved.tooltip"), () => OutfittingActions.CancelRemoval(p, sub)));
+                    break;
+                case State.Missing when canUndoApplied:
+                    actions.Add(("", T("action.forget"), T("action.forget.tooltip"), () => OutfittingActions.Discard(p)));
+                    break;
+            }
+        }
+        else switch (p.State)
         {
             case State.Draft:
                 actions.Add(("", T("action.removefromlayout"), T("action.removefromlayout.tooltip"), () => OutfittingActions.Discard(p)));
@@ -1338,6 +1416,11 @@ internal sealed partial class OutfittingPanel : IDisposable
             y += SelGap;
         }
 
+        if (p.Original)
+        {
+            new GUITextBlock(Slot(TextPx(64)), T("selection.original.hint"), textColor: Color.Gray, font: GUIStyle.SmallFont, wrap: true) { CanBeFocused = false };
+            return;
+        }
         if (!p.IsEditable) { return; }
 
         depthInput = AddNumberRow(T("depth"), NumberType.Float,
@@ -1541,7 +1624,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         float foundDepth = 0f;
         foreach (var p in Records)
         {
-            if (!IsUnder(p, local)) { continue; }
+            if (p.Original || !IsUnder(p, local)) { continue; }
             float depth = OutfittingLedger.EffectiveDepth(p);
             bool inFront = found == null || depth < foundDepth - 0.00001f ||
                            (Math.Abs(depth - foundDepth) <= 0.00001f && p.Id > found.Id);
@@ -1673,6 +1756,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         foreach (var p in Records)
         {
             if (p.State is State.ChangeDraft or State.PendingChange && p.LiveItem is { } live) { hiddenItems.Add(live); }
+            // the sub's own items in the change list: a removed (switched off) one is just gone, a ghost while selected (below);
+            // one only marked for removal is still drawn, with the removal marks on top (DrawChangeListMarkers)
+            if (p.Original && p.IsSwitchedOff && p.LiveItem is { } own) { hiddenItems.Add(own); }
         }
         bool Drawn(MapEntity e) => IsDrawnEntity(e) && !(e is Item i && hiddenItems.Contains(i));
 
@@ -1703,6 +1789,21 @@ internal sealed partial class OutfittingPanel : IDisposable
             DrawWantedLooks(spriteBatch, back: false);
             End();
 
+            // the sub's own switched-off items in the change list: the selected / hovered one as a faded red ghost (what was
+            // there), ones being restored as a faded ghost
+            Begin(transform);
+            foreach (var p in Records)
+            {
+                if (!p.Original || !p.IsSwitchedOff || p.LiveItem is not { Removed: false } own) { continue; }
+                bool shown = p.Id == selectedPlacementId || p.Id == hoveredPlacementId;
+                bool restoring = p.State is State.RemovalDraft or State.PendingRemoval;
+                if (!shown && !restoring) { continue; }
+                Color tint = shown ? RemovedPreviewColor : Color.White * 0.6f;
+                if (own.DrawBelowWater) { own.Draw(spriteBatch, true, true, overrideColor: tint); }
+                if (own.DrawOverWater) { own.Draw(spriteBatch, true, false, overrideColor: tint); }
+            }
+            End();
+
             if (focusTracked)
             {
                 // dim everything, then draw our items again on top
@@ -1714,7 +1815,7 @@ internal sealed partial class OutfittingPanel : IDisposable
                 Begin(transform);
                 foreach (var p in Records)
                 {
-                    if (p.LiveItem is not { Removed: false } item || hiddenItems.Contains(item)) { continue; }
+                    if (p.Original || p.LiveItem is not { Removed: false } item || hiddenItems.Contains(item)) { continue; }
                     if (item.DrawBelowWater) { item.Draw(spriteBatch, true, true); }
                     if (item.DrawOverWater) { item.Draw(spriteBatch, true, false); }
                 }
@@ -1835,13 +1936,17 @@ internal sealed partial class OutfittingPanel : IDisposable
     /// </summary>
     private static void MatchInGameDrawOrder(XElement subElement)
     {
+        var drop = new List<XElement>();
         foreach (XElement e in subElement.Elements())
         {
             if (!e.Name.LocalName.Equals("Item", StringComparison.OrdinalIgnoreCase)) { continue; }
             int id = e.GetAttributeInt("ID", -1);
             if (id is < 0 or > ushort.MaxValue || Entity.FindEntityByID((ushort)id) is not Item item) { continue; }
+            // removed (switched off) items aren't drawn, as in the live view
+            if (item.IsHidden) { drop.Add(e); continue; }
             e.SetAttributeValue("spritedepth", item.GetDrawDepth().ToString("G", CultureInfo.InvariantCulture));
         }
+        foreach (XElement e in drop) { e.Remove(); }
     }
 
     // SubmarinePreview renders sprites at (x, -y) of sub-file coords; its camera is centred on P with zoom Z.
@@ -1981,6 +2086,7 @@ internal sealed partial class OutfittingPanel : IDisposable
             hoveredPlacementId = listId;
         }
 
+        if (removeMode) { UpdateRemoveTarget(deltaTime); }
         UpdateLinks(deltaTime, selected);
         UpdateDragging(mouseLocal);
         UpdateNudge(deltaTime);
@@ -1992,10 +2098,15 @@ internal sealed partial class OutfittingPanel : IDisposable
             if (PlayerInput.SecondaryMouseButtonClicked())
             {
                 if (draggingId != null) { CancelDrag(); }
+                else if (removeMode) { SetRemoveMode(false); }
                 else { BackToSelectMode(); }
             }
 
-            if (linkMode)
+            if (removeMode)
+            {
+                if (PlayerInput.PrimaryMouseButtonClicked()) { RemoveUnderCursor(); }
+            }
+            else if (linkMode)
             {
                 // Space held with a linkable item selected: clicks link / unlink instead of selecting or dragging
                 HandleLinkClick(selected);
@@ -2090,6 +2201,186 @@ internal sealed partial class OutfittingPanel : IDisposable
                                        T("budget.tooltip.bars");
             }
             RefreshActions();
+        }
+    }
+
+    // ── remove mode ───────────────────────────────────────────────────────────
+
+    private void SetRemoveMode(bool on)
+    {
+        if (on && sub == null) { return; }
+        removeMode = on;
+        removeHoverRecord = null;
+        removeHoverItem = null;
+        if (!on) { return; }
+        if (selectedPlaceable != null) { SelectPlaceable(null); }
+        if (draggingId != null) { CancelDrag(); }
+        removableRefreshTimer = 0f;
+    }
+
+    /// <summary>Can remove mode remove this Outfitting record? The same rules as its own Remove / Cancel actions.</summary>
+    private static bool CanRemoveRecord(OutfittingLedger.Placement p) =>
+        !p.Original && !p.Queued && p.State switch
+        {
+            State.Draft or State.Installed => true,
+            State.ChangeDraft => !OutfittingLedger.IsNotInstalledYet(p) || OutfittingSettings.CanApply,
+            State.Pending or State.PendingChange => OutfittingSettings.CanApply,
+            _ => false
+        };
+
+    private static Vector2 ItemBounds(Item item) =>
+        OutfittingSpatial.RotatedBounds(new Vector2(item.Rect.Width, item.Rect.Height), item.RotationRad);
+
+    private static bool IsUnderItem(Item item, Vector2 local)
+    {
+        Vector2 size = ItemBounds(item);
+        return Math.Abs(local.X - item.Position.X) <= size.X / 2f && Math.Abs(local.Y - item.Position.Y) <= size.Y / 2f;
+    }
+
+    /// <summary>What a click would remove: the front-most removable record or removable item of the sub under the cursor.</summary>
+    private void UpdateRemoveTarget(float deltaTime)
+    {
+        removeHoverRecord = null;
+        removeHoverItem = null;
+        if (sub == null) { return; }
+        removableRefreshTimer -= deltaTime;
+        if (removableRefreshTimer <= 0f)
+        {
+            // not every frame: it looks through the sub's items
+            removableRefreshTimer = 0.5f;
+            removableOriginals.Clear();
+            foreach (Item item in Item.ItemList)
+            {
+                if (item.Submarine == sub && OutfittingLedger.CanRemoveOriginal(item, sub)) { removableOriginals.Add(item); }
+            }
+        }
+        if (hoverLocal is not Vector2 local) { return; }
+        float best = float.MaxValue;
+        foreach (var p in Records)
+        {
+            if (!CanRemoveRecord(p) || !IsUnder(p, local)) { continue; }
+            float depth = OutfittingLedger.EffectiveDepth(p);
+            if (removeHoverRecord == null || depth < best - 0.00001f || (Math.Abs(depth - best) <= 0.00001f && p.Id > removeHoverRecord.Id))
+            {
+                removeHoverRecord = p;
+                best = depth;
+            }
+        }
+        foreach (Item item in removableOriginals)
+        {
+            if (item.Removed || !IsUnderItem(item, local)) { continue; }
+            float depth = item.GetDrawDepth();
+            if (depth < best - 0.00001f)
+            {
+                removeHoverItem = item;
+                removeHoverRecord = null;
+                best = depth;
+            }
+        }
+    }
+
+    private void RemoveUnderCursor()
+    {
+        if (sub == null) { return; }
+        if (removeHoverRecord is { } p)
+        {
+            if (OutfittingLedger.IsNotInstalledYet(p)) { OutfittingActions.Discard(p); }
+            else { OutfittingActions.MarkForRemoval(p, sub); }
+        }
+        else if (removeHoverItem is { } item && OutfittingLedger.CanRemoveOriginal(item, sub))
+        {
+            OutfittingActions.RemoveOriginal(item, sub);
+        }
+        else
+        {
+            Flash(T("removemode.nothing"));
+        }
+        removableRefreshTimer = 0f;
+    }
+
+    /// <summary>
+    /// Remove mode: what can be removed is tinted red with an outline (the solid areas aren't shown meanwhile, so the two
+    /// don't mix up), the target under the cursor stronger, with its name by the pointer.
+    /// </summary>
+    private void DrawRemoveMode(SpriteBatch spriteBatch, Rectangle view)
+    {
+        foreach (Item item in removableOriginals)
+        {
+            if (item.Removed || item == removeHoverItem) { continue; }
+            if (LocalRectToScreen(item.Position, ItemBounds(item)) is not Rectangle r) { continue; }
+            Rectangle fill = Rectangle.Intersect(r, view);
+            if (fill.Width > 0 && fill.Height > 0) { GUI.DrawRectangle(spriteBatch, fill, RemoveModeColor * 0.14f, isFilled: true); }
+            DrawOutline(spriteBatch, view, r, RemoveModeColor * 0.75f, 2);
+        }
+        string? name = null;
+        Rectangle? target = null;
+        if (removeHoverRecord is { } p)
+        {
+            target = LocalRectToScreen(RecordLocal(p), RecordSize(p));
+            name = OutfittingLedger.DisplayName(p);
+        }
+        else if (removeHoverItem is { Removed: false } item)
+        {
+            target = LocalRectToScreen(item.Position, ItemBounds(item));
+            name = item.Name;
+        }
+        if (target is Rectangle t)
+        {
+            Rectangle fill = Rectangle.Intersect(t, view);
+            if (fill.Width > 0 && fill.Height > 0) { GUI.DrawRectangle(spriteBatch, fill, RemoveModeColor * 0.3f, isFilled: true); }
+            DrawOutline(spriteBatch, view, t, RemoveModeColor, 4);
+        }
+        if (hoverLocal != null)
+        {
+            // a small trash can beside the pointer (not replacing it), then what a click would remove (nothing when there's nothing)
+            int icon = GUI.IntScale(22); // the sheet's 32 × 32 cell, art fills about 20 × 23 of it
+            Vector2 at = PlayerInput.MousePosition + new Vector2(GUI.IntScale(6), GUI.IntScale(20)); // under the pointer's tail
+            bool drawn = DrawStyleSprite(spriteBatch, "OutfittingCursor.Trash", new Rectangle((int)at.X, (int)at.Y, icon, icon), Color.White);
+            if (name != null)
+            {
+                Vector2 textAt = drawn ? at + new Vector2(icon + GUI.IntScale(6), (icon - GUIStyle.SmallFont.LineHeight) / 2f) : at;
+                GUI.DrawString(spriteBatch, textAt, T("removemode.cursor", ("item", name)), RemoveModeColor, Color.Black * 0.75f, 3, GUIStyle.SmallFont);
+            }
+        }
+    }
+
+    /// <summary>A style's sprite drawn into a rectangle (keeps its aspect ratio), tinted; false if the style isn't there.</summary>
+    private static bool DrawStyleSprite(SpriteBatch spriteBatch, string styleName, Rectangle rect, Color color)
+    {
+        if (GUIStyle.GetComponentStyle(styleName) is not { } style ||
+            !style.Sprites.TryGetValue(GUIComponent.ComponentState.None, out var sprites) || sprites.Count == 0) { return false; }
+        foreach (UISprite sprite in sprites) { sprite.Draw(spriteBatch, rect, color); }
+        return true;
+    }
+
+    /// <summary>
+    /// The trash button's icon from our sheet: the dark one on the light button (idle), the light one, slightly tinted, on
+    /// the maroon button while remove mode is on. If the styles are missing, a trash can drawn with lines.
+    /// </summary>
+    private void DrawTrashIcon(SpriteBatch spriteBatch, Rectangle rect)
+    {
+        bool hover = GUI.MouseOn == removeButton;
+        Color color = removeMode ? (hover ? new Color(255, 245, 235) : new Color(235, 225, 210)) : Color.White;
+        int iconSize = (int)(Math.Min(rect.Width, rect.Height) * 0.7f);
+        var iconRect = new Rectangle(rect.Center.X - iconSize / 2, rect.Center.Y - iconSize / 2, iconSize, iconSize);
+        if (DrawStyleSprite(spriteBatch, removeMode ? "OutfittingIcon.Trash" : "OutfittingIcon.TrashDark", iconRect, color)) { return; }
+        float s = Math.Min(rect.Width, rect.Height) * 0.62f;
+        Vector2 c = rect.Center.ToVector2();
+        float w = Math.Max(2f, s / 11f);
+        float lidY = c.Y - s * 0.3f, bodyTop = lidY + w * 1.6f, bottom = c.Y + s * 0.45f;
+        // handle + lid
+        GUI.DrawRectangle(spriteBatch, new Vector2(c.X - s * 0.14f, lidY - s * 0.14f), new Vector2(s * 0.28f, s * 0.14f), color, isFilled: false, thickness: w * 0.8f);
+        GUI.DrawRectangle(spriteBatch, new Vector2(c.X - s * 0.44f, lidY), new Vector2(s * 0.88f, w), color, isFilled: true);
+        // can
+        Vector2 tl = new(c.X - s * 0.34f, bodyTop), tr = new(c.X + s * 0.34f, bodyTop), bl = new(c.X - s * 0.26f, bottom), br = new(c.X + s * 0.26f, bottom);
+        GUI.DrawLine(spriteBatch, tl, bl, color, width: w);
+        GUI.DrawLine(spriteBatch, tr, br, color, width: w);
+        GUI.DrawLine(spriteBatch, bl - new Vector2(w / 2f, 0f), br + new Vector2(w / 2f, 0f), color, width: w);
+        // ribs
+        for (int i = -1; i <= 1; i++)
+        {
+            float x = c.X + i * s * 0.13f;
+            GUI.DrawLine(spriteBatch, new Vector2(x, bodyTop + s * 0.1f), new Vector2(x, bottom - s * 0.1f), color, width: w * 0.8f);
         }
     }
 
@@ -2260,7 +2551,7 @@ internal sealed partial class OutfittingPanel : IDisposable
         bool placingRestrictive = selectedPlaceable is Identifier placing && OutfittingLedger.FindPrefab(placing) is { } placingPrefab &&
                                   OutfittingSpatial.Classify(placingPrefab).Mode == PlacementMode.Restrictive;
         bool draggingRestrictive = FindRecord(draggingId) is { } dragged && IsRestrictive(dragged);
-        if (rulesEnabled && (showBlockers || placingRestrictive || draggingRestrictive)) { DrawBlockingAreas(spriteBatch, view); }
+        if (rulesEnabled && !removeMode && (showBlockers || placingRestrictive || draggingRestrictive)) { DrawBlockingAreas(spriteBatch, view); }
 
         DrawChangeListMarkers(spriteBatch, view);
         DrawLinks(spriteBatch, view);
@@ -2285,6 +2576,8 @@ internal sealed partial class OutfittingPanel : IDisposable
                     BlockedColor, Color.Black * 0.75f, 3, GUIStyle.SmallFont);
             }
         }
+
+        if (removeMode) { DrawRemoveMode(spriteBatch, view); }
 
         // last, so the overlap keywords are on top of everything else
         if (ShowOverlaps) { DrawOverlaps(spriteBatch, view); }
@@ -2325,7 +2618,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         foreach (var p in Records)
         {
             bool emphasised = p.Id == selectedPlacementId || p.Id == hoveredPlacementId || p.Id == draggingId;
-            Color color = StateColor(p.State);
+            // the sub's own items: marked / being restored ones are marked like any change; a removed one is just gone (unless selected / hovered)
+            if (p.Original && !emphasised && p.State is State.Installed or State.Missing) { continue; }
+            Color color = StateColor(p);
             Vector2 local = RecordLocal(p);
 
             // live view draws wanted looks depth-sorted inside the sub (DrawWantedLooks); the texture can't, so ghost on top
@@ -2373,7 +2668,7 @@ internal sealed partial class OutfittingPanel : IDisposable
                     GUI.DrawLine(spriteBatch, new Vector2(r.Left, r.Top), new Vector2(r.Right, r.Bottom), color, width: 3);
                     GUI.DrawLine(spriteBatch, new Vector2(r.Right, r.Top), new Vector2(r.Left, r.Bottom), color, width: 3);
                 }
-                else if (p.State is State.RemovalDraft or State.PendingRemoval)
+                else if (p.Original ? p.State is State.Draft or State.Pending or State.Installed : p.State is State.RemovalDraft or State.PendingRemoval)
                 {
                     GUI.DrawLine(spriteBatch, new Vector2(r.Left, r.Bottom), new Vector2(r.Right, r.Top), color, width: 3);
                 }
@@ -2765,6 +3060,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         AddSwitchRow(list, T("settings.doors"),
             T("settings.doors.tooltip"),
             OutfittingSettings.DoorsSolid, OutfittingSettings.SetDoorsSolid, canManage);
+        AddSwitchRow(list, T("settings.removeany"),
+            T("settings.removeany.tooltip"),
+            OutfittingSettings.RemoveAnyItem, OutfittingSettings.SetRemoveAnyItem, canManage);
         AddSwitchRow(list, T("settings.refunds"),
             T("settings.refunds.tooltip"),
             OutfittingSettings.Refunds, on => { OutfittingSettings.SetRefunds(on); OpenSettingsPanel(); }, canManage);

@@ -70,7 +70,7 @@ internal static class OutfittingBudget
     public static Usage Calculate(Submarine sub)
     {
         OutfittingCost confirmed = OutfittingCost.Zero, queued = OutfittingCost.Zero, freed = OutfittingCost.Zero;
-        foreach (var p in OutfittingLedger.ForSub(sub))
+        foreach (var p in OutfittingLedger.PlacedFor(sub))
         {
             OutfittingCost cost = CostOf(p.Item, sub);
             switch (p.State)

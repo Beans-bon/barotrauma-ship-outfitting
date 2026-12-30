@@ -26,6 +26,20 @@ namespace ShipOutfitting.Outfitting;
 ///   PendingRemoval - removal applied, happens right away or on departure
 ///   Missing        - was installed but the item is gone (destroyed, deconstructed, ...). Never respawned automatically.
 /// Tagged items without a record (e.g. older save) are adopted as Installed, so nothing tagged goes untracked.
+/// While the game runs, a record keeps the item it installed (LiveItem): that item is the record's, whatever its tags say
+/// now. Some mods' items overwrite their own tag list (a status effect setting "tags", e.g. Hungry Europans' fridge every
+/// few seconds, or its bunks when slept in); nothing watches for that. The tags only matter after a save/load, when
+/// Reconcile looks for each record's item: by its tags, else an untagged item of the same kind standing where the
+/// record's item stood (within 2 units), else the record is Missing. Reconcile puts lost tags back when it runs (round
+/// start, while the window is open). Entity ids can't be used for this: the game renumbers them when it loads a sub.
+///
+/// Removing the sub's own items (user request 2026-12-29): items a catalog marks outfitting.removable (or any item with the
+/// "Remove any item" campaign setting) get a record with Original = true. It uses the same states, read the other way:
+///   Draft / Pending = marked for removal / removal applied; Installed = removed (the item is switched off with the game's
+///   disabled state: invisible, inert, tagged outfitting_removed + its id; the game doesn't save that state, so Outfitting
+///   switches it off again whenever the sub loads, and without the mod the item is simply back); RemovalDraft /
+///   PendingRemoval = being restored (switched on again, the record goes). Nothing is paid or refunded, it uses no
+///   budget and no limits; such records can't be moved or edited.
 ///
 /// Each record holds the *wanted* position, layer depth, size, links (M10, see OutfittingLinks), colour (for items a
 /// catalog marks outfitting.colorable: the game's sprite colour, as in the sub editor), mirroring (FlipX, for items
@@ -48,6 +62,8 @@ internal static class OutfittingLedger
 {
     public const string PlacedTag = "outfitting_placed";
     public const string IdTagPrefix = "outfitting_pid:";
+    /// <summary>On a sub's own item that Outfitting switched off (a removed original; together with its outfitting_pid tag).</summary>
+    public const string RemovedTag = "outfitting_removed";
     private const string SaveElementName = "Outfitting";
 
     /// <summary>Size limits relative to the prefab's own scale: per item (outfitting.scale), default 0.8–1.2.</summary>
@@ -78,6 +94,11 @@ internal static class OutfittingLedger
         public float Rotation { get; set; }
         public State State { get; set; }
         public bool Adopted { get; set; }
+        /// <summary>
+        /// One of the sub's own items (not placed by Outfitting) that's being removed: the states mean marked / applied /
+        /// removed (switched off) / being restored (see the class summary). Never moved or edited.
+        /// </summary>
+        public bool Original { get; init; }
         /// <summary>ChangeDraft only: the last applied version (what Discard / Revert go back to).</summary>
         public Look? Baseline { get; set; }
         /// <summary>Runtime only: the matching item in the loaded sub (set by Reconcile / spawning; on clients from the sync).</summary>
@@ -104,9 +125,11 @@ internal static class OutfittingLedger
 
         public bool IsDraftChange => State is State.Draft or State.ChangeDraft or State.RemovalDraft;
         /// <summary>The record's position/depth/size are what will be applied (not a mirror of the live item).</summary>
-        public bool HasWantedLook => State is State.Draft or State.Pending or State.ChangeDraft or State.PendingChange;
+        public bool HasWantedLook => !Original && State is State.Draft or State.Pending or State.ChangeDraft or State.PendingChange;
         /// <summary>Can be moved / re-layered / resized in the window.</summary>
-        public bool IsEditable => !Queued && State is State.Draft or State.Pending or State.Installed or State.ChangeDraft or State.PendingChange;
+        public bool IsEditable => !Original && !Queued && State is State.Draft or State.Pending or State.Installed or State.ChangeDraft or State.PendingChange;
+        /// <summary>A removed original that is switched off right now (or about to be restored).</summary>
+        public bool IsSwitchedOff => Original && State is State.Installed or State.RemovalDraft or State.PendingRemoval;
     }
 
     /// <summary>A snapshot of a record's position / depth / size / links / colour and state.</summary>
@@ -153,6 +176,9 @@ internal static class OutfittingLedger
     public static IReadOnlyList<Placement> All => placements;
 
     public static IEnumerable<Placement> ForSub(Submarine sub) => placements.Where(p => p.SubName == sub.Info.Name);
+
+    /// <summary>The records of items Outfitting places (without the sub's own items being removed).</summary>
+    public static IEnumerable<Placement> PlacedFor(Submarine sub) => ForSub(sub).Where(p => !p.Original);
 
     public static Placement? Find(int id) => placements.FirstOrDefault(p => p.Id == id);
 
@@ -418,6 +444,7 @@ internal static class OutfittingLedger
     /// <summary>Why a removal can't be cancelled ("" = it can; an OutfittingText message): its refund was already used, or keeping it would break the item's limit.</summary>
     public static string CancelRemovalProblem(Placement p, Submarine sub)
     {
+        if (p.Original) { return ""; } // the sub's own items: nothing was refunded, no limits
         if (p.RefundSettled) { return OutfittingText.Msg("reason.refundcounted"); }
         if (OutfittingSettings.RulesEnabled && LimitOf(p.Item, sub) is int max && CountForLimit(p.Item, sub) >= max)
         {
@@ -435,6 +462,116 @@ internal static class OutfittingLedger
         Version++;
     }
 
+    // ── removing the sub's own items (user request 2026-12-29) ────────────────
+
+    /// <summary>
+    /// Can players remove this item of the sub (one Outfitting didn't place)? It must be in the sub itself (not carried, not
+    /// in a container, not already switched off or hidden), not a wire, door or docking port, not already in the change
+    /// list, and either marked outfitting.removable in a catalog or allowed by the "Remove any item" campaign setting.
+    /// </summary>
+    public static bool CanRemoveOriginal(Item item, Submarine sub)
+    {
+        if (item.Removed || item.Submarine != sub || item.ParentInventory != null || item.IsHidden || IsTracked(item)) { return false; }
+        if (item.GetComponent<Barotrauma.Items.Components.Wire>() != null || item.GetComponent<Barotrauma.Items.Components.Door>() != null ||
+            item.GetComponent<Barotrauma.Items.Components.DockingPort>() != null) { return false; }
+        if (!OutfittingSettings.RemoveAnyItem && !OutfittingDefinitions.Get(item.Prefab).Removable) { return false; }
+        return !ForSub(sub).Any(p => p.Original && p.LiveItem == item);
+    }
+
+    /// <summary>Marks one of the sub's own items for removal (a Draft until applied). Null if it can't be removed.</summary>
+    public static Placement? MarkOriginalForRemoval(Item item, Submarine sub)
+    {
+        if (!CanRemoveOriginal(item, sub)) { return null; }
+        var p = new Placement
+        {
+            Id = nextId++,
+            Item = item.Prefab.Identifier,
+            SubName = sub.Info.Name,
+            State = State.Draft,
+            Original = true,
+            LiveItem = item
+        };
+        SyncFromItem(p, item, sub);
+        Edited(p);
+        placements.Add(p);
+        Version++;
+        return p;
+    }
+
+    /// <summary>Switches a removed original off: contents dropped on the floor first, then the game's disabled state + our tags.</summary>
+    private static void SwitchOff(Item item, int id)
+    {
+        if (!item.IsDisabled)
+        {
+            DropContents(item);
+            item.SetDisabled(true);
+            if (item.body != null) { item.body.Enabled = false; }
+        }
+        if (!item.HasTag(RemovedTag.ToIdentifier())) { item.AddTag(RemovedTag); }
+        if (GetPlacementId(item) != id) { item.AddTag($"{IdTagPrefix}{id}"); }
+    }
+
+    private static void DisableOriginal(Placement p, Submarine sub)
+    {
+        if (p.LiveItem is not { Removed: false } item)
+        {
+            Forget(p);
+            Version++;
+            return;
+        }
+        SwitchOff(item, p.Id);
+        p.State = State.Installed;
+        Version++;
+        SubContentVersion++;
+        Plugin.Info($"{Plugin.LogPrefix} Removed {item.Name} (room: {item.CurrentHull?.DisplayName.Value ?? "none"}; can be restored)", Color.LightGreen);
+    }
+
+    private static void RestoreOriginal(Placement p)
+    {
+        if (p.LiveItem is { Removed: false } item)
+        {
+            item.SetDisabled(false);
+            if (item.body != null) { item.body.Enabled = item.ParentInventory == null; }
+            item.RemoveTag(RemovedTag.ToIdentifier());
+            item.RemoveTag($"{IdTagPrefix}{p.Id}".ToIdentifier());
+            Plugin.Info($"{Plugin.LogPrefix} Restored {item.Name}.", Color.LightGreen);
+        }
+        Forget(p);
+        Version++;
+        SubContentVersion++;
+    }
+
+    /// <summary>
+    /// Multiplayer client: the sub's own items follow the server's records (the game doesn't sync the disabled state):
+    /// removed ones are switched off, ones that are back are switched on again.
+    /// </summary>
+    public static void FollowRemovedOriginals(Submarine sub)
+    {
+        var off = new HashSet<Item>();
+        foreach (Placement p in ForSub(sub))
+        {
+            if (!p.IsSwitchedOff || p.LiveItem is not { Removed: false } item) { continue; }
+            off.Add(item);
+            if (!item.IsDisabled)
+            {
+                item.SetDisabled(true);
+                if (item.body != null) { item.body.Enabled = false; }
+            }
+        }
+        foreach (Item item in switchedOffHere.ToList())
+        {
+            if (off.Contains(item)) { continue; }
+            switchedOffHere.Remove(item);
+            if (item.Removed || !item.IsDisabled) { continue; }
+            item.SetDisabled(false);
+            if (item.body != null) { item.body.Enabled = item.ParentInventory == null; }
+        }
+        switchedOffHere.UnionWith(off);
+    }
+
+    /// <summary>Client: the sub's items this machine switched off because the server's records said so.</summary>
+    private static readonly HashSet<Item> switchedOffHere = new();
+
     // ── limits (outfitting.limit in the catalogs) ─────────────────────────────
 
     /// <summary>How many of this item a sub may have (its class's limit, else the default); null = no limit.</summary>
@@ -442,7 +579,7 @@ internal static class OutfittingLedger
         FindPrefab(item) is { } prefab ? OutfittingDefinitions.Get(prefab).Limits.For(OutfittingBudget.ClassOf(sub)) : null;
 
     /// <summary>Does this record count against limits? Everything except removals and missing items.</summary>
-    private static bool CountsForLimit(Placement p) => p.State is not (State.RemovalDraft or State.PendingRemoval or State.Missing);
+    private static bool CountsForLimit(Placement p) => !p.Original && p.State is not (State.RemovalDraft or State.PendingRemoval or State.Missing);
 
     /// <summary>The Outfitting-placed ones of this item that count against its limit.</summary>
     public static int CountForLimit(Identifier item, Submarine sub) =>
@@ -543,7 +680,7 @@ internal static class OutfittingLedger
     }
 
     /// <summary>The records Apply would charge for: newly laid-out items (drafts). Edits and removals cost nothing.</summary>
-    public static IEnumerable<Placement> ChargedOnApply(Submarine sub) => ForSub(sub).Where(p => p.State == State.Draft);
+    public static IEnumerable<Placement> ChargedOnApply(Submarine sub) => ForSub(sub).Where(p => p.State == State.Draft && !p.Original);
 
     /// <summary>
     /// What removing this (installed) item gives back: the "Refundable installs" share of what it cost (marks % and
@@ -660,11 +797,17 @@ internal static class OutfittingLedger
         if (IsMirror || sub.Removed || sub.Info == null) { return; }
         var tagged = new Dictionary<int, Item>();
         var withoutId = new List<Item>();
+        var removedOriginals = new Dictionary<int, Item>();
         bool subHasItems = false;
         foreach (Item item in Item.ItemList)
         {
             if (item.Submarine == sub && !item.Removed) { subHasItems = true; }
-            if (item.Removed || item.Submarine != sub || !IsTracked(item)) { continue; }
+            if (item.Removed || item.Submarine != sub) { continue; }
+            if (!IsTracked(item))
+            {
+                if (item.HasTag(RemovedTag.ToIdentifier()) && GetPlacementId(item) is int removedId) { removedOriginals.TryAdd(removedId, item); }
+                continue;
+            }
             if (GetPlacementId(item) is int id && !tagged.ContainsKey(id)) { tagged[id] = item; }
             else { withoutId.Add(item); }
         }
@@ -674,8 +817,23 @@ internal static class OutfittingLedger
         bool changed = false;
         foreach (Placement p in ForSub(sub).ToList())
         {
-            tagged.TryGetValue(p.Id, out Item? item);
+            if (p.Original)
+            {
+                if (ReconcileOriginal(p, sub, removedOriginals)) { changed = true; }
+                continue;
+            }
+            tagged.TryGetValue(p.Id, out Item? byTag);
             tagged.Remove(p.Id);
+            // The item this record has is the one, whatever its tags say now. Only without one (after a save / load, or if
+            // it was replaced): by its tags, else an untagged item of the same kind standing where the record's item stood;
+            // if neither, it's missing.
+            Item? item = p.LiveItem is { Removed: false } live && live.Submarine == sub ? live : byTag;
+            if (item == null && FindUntaggedAt(p.Item, KnownItemPosition(p), sub) is { } atSpot)
+            {
+                item = atSpot;
+                Plugin.Info($"{Plugin.LogPrefix} Outfitting: found {atSpot.Prefab.Identifier} by its position (its Outfitting tags were gone).", Color.Yellow);
+            }
+            if (item != null) { EnsureTags(p, item); }
             if (p.LiveItem != item) { p.LiveItem = item; changed = true; }
 
             if (item == null && p.State is State.PendingRemoval or State.RemovalDraft)
@@ -698,6 +856,7 @@ internal static class OutfittingLedger
             };
             if (newState != p.State) { p.State = newState; changed = true; }
 
+            if (item != null) { KeepAttached(p, item, sub); }
             // Records that mirror the item follow it (e.g. moved by something else); wanted looks are left alone.
             if (item != null && !p.HasWantedLook && SyncFromItem(p, item, sub)) { changed = true; }
         }
@@ -705,8 +864,105 @@ internal static class OutfittingLedger
         // Tagged items without a record: adopt them (keep their id if they have one, otherwise give them one).
         foreach (var (id, item) in tagged) { Adopt(item, id, sub); changed = true; }
         foreach (Item item in withoutId) { Adopt(item, null, sub); changed = true; }
+        // Switched-off originals without a record (e.g. the record was lost): adopted as removed, so they can be restored.
+        foreach (var (id, item) in removedOriginals)
+        {
+            if (ForSub(sub).Any(p => p.Id == id || p.LiveItem == item)) { continue; }
+            AdoptRemovedOriginal(item, id, sub);
+            changed = true;
+        }
 
         if (changed) { Version++; }
+    }
+
+    /// <summary>Where the record's item should be standing, if that's known (records that mirror their item, or an edit's applied version).</summary>
+    private static Vector2? KnownItemPosition(Placement p) => p.State switch
+    {
+        State.Installed or State.RemovalDraft or State.PendingRemoval or State.Missing => p.SubFilePosition,
+        State.ChangeDraft when p.Baseline is { State: State.Installed } b => b.SubFilePosition,
+        _ => null
+    };
+
+    /// <summary>An item of this kind in the sub, at that sub-file position (within 2 units), that no record has.</summary>
+    private static Item? FindUntaggedAt(Identifier identifier, Vector2? subFilePosition, Submarine sub)
+    {
+        if (subFilePosition is not Vector2 at) { return null; }
+        foreach (Item item in Item.ItemList)
+        {
+            if (item.Removed || item.Submarine != sub || item.Prefab.Identifier != identifier || item.ParentInventory != null) { continue; }
+            if (IsTracked(item) || item.HasTag(RemovedTag.ToIdentifier())) { continue; }
+            if (Vector2.DistanceSquared(item.Position - sub.HiddenSubPosition, at) > 4f) { continue; }
+            if (placements.Any(q => q.LiveItem == item)) { continue; }
+            return item;
+        }
+        return null;
+    }
+
+    /// <summary>Gives a placed record's item its tags back (null if there's no such item, or it belongs to another record).</summary>
+    /// <summary>
+    /// Puts the record's tags back on its item if something removed them (another mod's status effects can replace an
+    /// item's tags, e.g. Hungry Europans' fridge). The tags only matter for finding the item again after a save / load.
+    /// </summary>
+    private static void EnsureTags(Placement p, Item item)
+    {
+        if (GetPlacementId(item) is int other && other != p.Id) { return; }
+        if (!IsTracked(item)) { item.AddTag(PlacedTag); }
+        if (GetPlacementId(item) == null) { item.AddTag($"{IdTagPrefix}{p.Id}"); }
+    }
+
+    /// <summary>
+    /// A record of one of the sub's own items: finds the item (the one it has, else by its tags, else by kind and position),
+    /// keeps a removed one switched off, and drops records whose item is gone (or marks a removed one Missing).
+    /// </summary>
+    private static bool ReconcileOriginal(Placement p, Submarine sub, Dictionary<int, Item> removedOriginals)
+    {
+        Item? item =
+            p.LiveItem is { Removed: false } live && live.Submarine == sub ? live :
+            removedOriginals.TryGetValue(p.Id, out Item? byTag) ? byTag :
+            FindOriginalAt(p, sub);
+        bool changed = false;
+        if (p.LiveItem != item) { p.LiveItem = item; changed = true; }
+        if (item == null)
+        {
+            if (p.State is State.Installed) { p.State = State.Missing; return true; }
+            if (p.State is State.Missing) { return changed; }
+            Forget(p); // marked or being restored, and gone: nothing left to do
+            return true;
+        }
+        if (p.State == State.Missing) { p.State = State.Installed; changed = true; }
+        if (p.IsSwitchedOff) { SwitchOff(item, p.Id); }
+        return changed;
+    }
+
+    /// <summary>The sub's own item a record stands for, found by kind and position (after a save/load, before it was switched off).</summary>
+    private static Item? FindOriginalAt(Placement p, Submarine sub)
+    {
+        foreach (Item item in Item.ItemList)
+        {
+            if (item.Removed || item.Submarine != sub || item.Prefab.Identifier != p.Item || item.ParentInventory != null || IsTracked(item)) { continue; }
+            if (Vector2.DistanceSquared(item.Position - sub.HiddenSubPosition, p.SubFilePosition) > 4f) { continue; }
+            if (placements.Any(q => q != p && q.LiveItem == item)) { continue; }
+            return item;
+        }
+        return null;
+    }
+
+    private static void AdoptRemovedOriginal(Item item, int id, Submarine sub)
+    {
+        nextId = Math.Max(nextId, id + 1);
+        var p = new Placement
+        {
+            Id = id,
+            Item = item.Prefab.Identifier,
+            SubName = sub.Info.Name,
+            State = State.Installed,
+            Original = true,
+            Adopted = true,
+            LiveItem = item
+        };
+        SyncFromItem(p, item, sub);
+        placements.Add(p);
+        Plugin.Info($"{Plugin.LogPrefix} Outfitting: adopted a removed {item.Prefab.Identifier} without a record (can be restored).", Color.Yellow);
     }
 
     /// <summary>Copies position / depth / size from the item into the record. Returns whether anything changed.</summary>
@@ -780,6 +1036,12 @@ internal static class OutfittingLedger
         {
             switch (p.State)
             {
+                case State.Pending when p.Original:
+                    DisableOriginal(p, sub);
+                    break;
+                case State.PendingRemoval when p.Original:
+                    RestoreOriginal(p);
+                    break;
                 case State.Pending:
                     Install(p, sub);
                     break;
@@ -799,6 +1061,8 @@ internal static class OutfittingLedger
     /// </summary>
     public static void ApplyLook(Item item, Vector2 subFilePosition, float? depth, float scaleFactor, Color? color, bool flippedX, float rotation, Submarine sub)
     {
+        // an item someone carries or put in a container (e.g. an attachable fixture a player detached) is left where it is
+        if (item.ParentInventory != null) { return; }
         // mirrored in place (not across the sub), only items the game lets you flip (the game turns the rotation the other way)
         if (item.FlippedX != flippedX && CanFlip(item.Prefab.Identifier)) { item.FlipX(relativeToSub: false); }
         // rotated after mirroring, so the record's rotation is what the item ends up with; contents and lights follow,
@@ -816,7 +1080,58 @@ internal static class OutfittingLedger
         if (depth is float d && Math.Abs(item.SpriteDepth - d) > 0.00001f) { item.SpriteDepth = d; }
         Vector2 delta = subFilePosition + sub.HiddenSubPosition - item.Position;
         if (delta.LengthSquared() > 0.0001f) { item.Move(delta); }
+        // an attached item keeps its physics body aside (disabled): keep it with the item, so a later detach drops it here
+        if (item.body == null && item.GetComponent<Barotrauma.Items.Components.Holdable>() is { Attached: true, Body: { } stored })
+        {
+            stored.SetTransformIgnoreContacts(item.SimPosition, 0f);
+        }
         item.FindHull();
+    }
+
+    /// <summary>
+    /// Items the game lets players attach to walls (a Holdable with attachable="true", e.g. Hungry Europans' kitchen counters
+    /// or Neurotrauma's operating table) spawn loose and would fall to the floor. They're attached where they're placed, as
+    /// the sub editor does, and can't be detached while Outfitting manages them (user request 2026-12-29: a detached one,
+    /// or one some mod swaps for a fresh copy on detaching, would drop out of the change list); see LockAttachment.
+    /// </summary>
+    private static void AttachToWall(Item item)
+    {
+        if (item.GetComponent<Barotrauma.Items.Components.Holdable>() is not { Attachable: true } holdable || holdable.Attached) { return; }
+        // attaching such an item swaps in another one (the game's attach-as items), which Outfitting wouldn't be tracking
+        if (!holdable.AttachAsIdentifier.IsEmpty) { return; }
+        holdable.AttachToWall();
+#if SERVER
+        // clients attach their copy when they get this (the game's own attach message)
+        if (GameMain.Server != null) { item.CreateServerEvent(holdable); }
+#endif
+        LockAttachment(item);
+    }
+
+    /// <summary>
+    /// An attached item Outfitting manages can't be detached (the game's own switch for that, Holdable.TemporarilyDisableDetaching;
+    /// not saved, so it's set again every reconcile, and on clients after every sync). Move or remove it in the window instead.
+    /// </summary>
+    public static void LockAttachment(Item item)
+    {
+        if (item.GetComponent<Barotrauma.Items.Components.Holdable>() is { Attachable: true, Attached: true, TemporarilyDisableDetaching: false } holdable)
+        {
+            holdable.TemporarilyDisableDetaching = true;
+        }
+    }
+
+    /// <summary>
+    /// An installed attachable item that came loose (placed before 1.2.4, when Outfitting didn't attach them yet) is
+    /// attached again where its record says (not while someone carries it).
+    /// </summary>
+    private static void KeepAttached(Placement p, Item item, Submarine sub)
+    {
+        if (p.State == State.Installed && item.ParentInventory == null &&
+            item.GetComponent<Barotrauma.Items.Components.Holdable>() is { Attachable: true, Attached: false } holdable && holdable.AttachAsIdentifier.IsEmpty)
+        {
+            AttachToWall(item);
+            ApplyLook(item, p, sub);
+        }
+        LockAttachment(item);
     }
 
     private static void ApplyLook(Item item, Placement p, Submarine sub) => ApplyLook(item, p.SubFilePosition, p.Depth, p.ScaleFactor, p.SpriteColor, p.FlippedX, p.Rotation, sub);
@@ -836,6 +1151,8 @@ internal static class OutfittingLedger
             p.Queued = false;
             item.AddTag(PlacedTag);
             item.AddTag($"{IdTagPrefix}{p.Id}");
+            // attached before the look: attaching undoes a mirror the item's body had, ApplyLook then mirrors it as wanted
+            AttachToWall(item);
             ApplyLook(item, p, sub);
             p.LiveItem = item;
             p.State = State.Installed;
@@ -872,14 +1189,7 @@ internal static class OutfittingLedger
         }
         if (p.Queued) { return; }
         p.Queued = true;
-        // Don't destroy what's stored inside: drop the contents on the floor first.
-        if (item.OwnInventory != null)
-        {
-            foreach (Item contained in item.OwnInventory.AllItemsMod.ToList())
-            {
-                contained.Drop(dropper: null);
-            }
-        }
+        DropContents(item);
         Entity.Spawner.AddItemToRemoveQueue(item, onRemoved: _ =>
         {
             // refunds are normally settled at Apply (ApplyAmounts); this is for removals applied before that (older saves)
@@ -890,6 +1200,16 @@ internal static class OutfittingLedger
             SubContentVersion++;
             Plugin.Info($"{Plugin.LogPrefix} Removed {item.Name}.", Color.LightGreen);
         });
+    }
+
+    /// <summary>Don't destroy (or lock away) what's stored inside: the contents are dropped on the floor.</summary>
+    private static void DropContents(Item item)
+    {
+        if (item.OwnInventory == null) { return; }
+        foreach (Item contained in item.OwnInventory.AllItemsMod.ToList())
+        {
+            contained.Drop(dropper: null);
+        }
     }
 
     // ── multiplayer mirror (clients) ──────────────────────────────────────────
@@ -963,6 +1283,7 @@ internal static class OutfittingLedger
                 Rotation = e.GetAttributeFloat("rotation", 0f),
                 State = state,
                 Adopted = e.GetAttributeBool("adopted", false),
+                Original = e.GetAttributeBool("original", false),
                 Baseline = LoadBaseline(e),
                 PaidMarks = e.GetAttributeInt("paidmarks", 0),
                 PaidMaterials = OutfittingPayment.ParseItemList(e.GetAttributeString("paidmaterials", "")),
@@ -1021,6 +1342,7 @@ internal static class OutfittingLedger
             if (p.PaidMarks > 0) { e.Add(new XAttribute("paidmarks", p.PaidMarks)); }
             if (p.PaidMaterials.Count > 0) { e.Add(new XAttribute("paidmaterials", OutfittingPayment.FormatItemList(p.PaidMaterials))); }
             if (p.RefundSettled) { e.Add(new XAttribute("refundsettled", true)); }
+            if (p.Original) { e.Add(new XAttribute("original", true)); }
             root.Add(e);
         }
         campaignElement.Add(root);

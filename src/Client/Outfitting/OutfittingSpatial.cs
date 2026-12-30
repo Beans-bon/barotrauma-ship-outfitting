@@ -156,7 +156,9 @@ internal static class OutfittingSpatial
             if (p.State == OutfittingLedger.State.Missing || OutfittingLedger.FindPrefab(p.Item) is not { } prefab) { continue; }
             bool goingAway = p.State is OutfittingLedger.State.RemovalDraft or OutfittingLedger.State.PendingRemoval;
             float z = p.HasWantedLook || p.LiveItem is not { Removed: false } live ? OutfittingLedger.EffectiveDepth(p) : live.SpriteDepth;
-            into.Add(Make(recordLocal(p), recordSize(p), z, prefab, OverlapGroup.Outfitting, Classify(prefab).Solid && !goingAway, p.Id, p.LiveItem));
+            // the sub's own items in the change list are only in the way while they're being restored (removed = gone)
+            bool there = p.Original ? goingAway : !goingAway;
+            into.Add(Make(recordLocal(p), recordSize(p), z, prefab, OverlapGroup.Outfitting, Classify(prefab).Solid && there, p.Id, p.LiveItem));
         }
 
         foreach (Item item in Item.ItemList)

@@ -119,7 +119,8 @@ public readonly record struct OutfittingScaleRange(float Min, float Max, float D
 /// </summary>
 public readonly record struct OutfittingItemData(bool Solid, float? HitboxScale, bool Placeable, PlacementMode Placement,
     OutfittingCostTable Costs, OutfittingScaleRange Scale, string PlaceableSource, IReadOnlyList<string> Labels, string? Description,
-    OutfittingLimitTable Limits, IReadOnlyList<string> Features, bool? Linkable, int? LinkMax, bool Colorable, string? LimitGroup, bool Rotatable)
+    OutfittingLimitTable Limits, IReadOnlyList<string> Features, bool? Linkable, int? LinkMax, bool Colorable, string? LimitGroup, bool Rotatable,
+    bool Removable)
 {
     /// <summary>The drawer filters an item is under: its features (Storage / Functional / Decorative) and its catalog labels.</summary>
     public IEnumerable<string> FilterLabels
@@ -193,11 +194,17 @@ public sealed record OutfittingBudgetConfig(Identifier Id, OutfittingCost Base, 
 ///                                                       maximum isn't offered as a link target any more
 ///                  outfitting.colorable="true"          players can pick its colour in the window (the game's sprite
 ///                                                       colour, as in the sub editor); default false
-///                  outfitting.rotatable="true" /&gt;      players can rotate it (the game's item rotation, as in the sub
+///                  outfitting.rotatable="true"          players can rotate it (the game's item rotation, as in the sub
 ///                                                       editor; only for items the game lets you rotate there: its
 ///                                                       allowrotatingineditor, default true, and no moving physics
 ///                                                       body); default false, meant for decorations: lockers, chairs
 ///                                                       and the like are better left upright
+///                  outfitting.removable="true" /&gt;     players can remove the sub's own copies of it (ones Outfitting
+///                                                       didn't place, e.g. the bunks a sub came with). Removed items are
+///                                                       switched off (the game's disabled state: invisible, inert, kept
+///                                                       in the save) and can be restored from the change list; nothing
+///                                                       is refunded. Default false; the "Remove any item" campaign
+///                                                       setting allows it for every item
 ///
 ///   &lt;OutfittingLabel outfitting.name="Storage" outfitting.icon="GUIStarIconBright" /&gt;
 ///                     a label's filter-button icon: the name of a vanilla UI style (e.g. CategoryButton.Misc); a label
@@ -270,6 +277,7 @@ public static class OutfittingDefinitions
         public int? LinkMax;
         public bool? Colorable;
         public bool? Rotatable;
+        public bool? Removable;
         public string? LimitGroup; // "" = explicitly none
         public string Source = "";
     }
@@ -400,6 +408,7 @@ public static class OutfittingDefinitions
         int? linkMax = null;
         bool colorable = false;
         bool rotatable = false;
+        bool removable = false;
         string? limitGroup = null;
 
         void Apply(Attributes a)
@@ -418,6 +427,7 @@ public static class OutfittingDefinitions
             if (a.HasLinkMax) { linkMax = a.LinkMax; }
             if (a.Colorable is bool c) { colorable = c; }
             if (a.Rotatable is bool rot) { rotatable = rot; }
+            if (a.Removable is bool rem) { removable = rem; }
             if (a.LimitGroup != null) { limitGroup = a.LimitGroup.Length > 0 ? a.LimitGroup : null; }
         }
 
@@ -428,7 +438,7 @@ public static class OutfittingDefinitions
         }
 
         var data = new OutfittingItemData(solid, hitbox, placeable, placement, costs, scale, placeableSource, labels, description, limits,
-            OutfittingFeatures.Resolve(features ?? OutfittingFeatures.Detect(prefab)), linkable, linkMax, colorable, limitGroup, rotatable);
+            OutfittingFeatures.Resolve(features ?? OutfittingFeatures.Detect(prefab)), linkable, linkMax, colorable, limitGroup, rotatable, removable);
         resolved[prefab] = data;
         return data;
     }
@@ -535,6 +545,10 @@ public static class OutfittingDefinitions
                 case "outfitting.rotatable":
                     if (bool.TryParse(value, out bool rotatable)) { a.Rotatable = rotatable; }
                     else { skipped.Add($"{where}: outfitting.rotatable '{value}' isn't true or false"); }
+                    break;
+                case "outfitting.removable":
+                    if (bool.TryParse(value, out bool removable)) { a.Removable = removable; }
+                    else { skipped.Add($"{where}: outfitting.removable '{value}' isn't true or false"); }
                     break;
                 case "outfitting.linkmax":
                     if (ParseLimit(value, out int? linkMax)) { a.HasLinkMax = true; a.LinkMax = linkMax; }

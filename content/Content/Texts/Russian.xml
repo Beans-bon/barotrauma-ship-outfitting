@@ -241,6 +241,28 @@
   <outfitting.problem.oneroom>он должен быть внутри одного отсека</outfitting.problem.oneroom>
   <outfitting.problem.rooms>он должен быть внутри отсеков подлодки</outfitting.problem.rooms>
   <outfitting.button.tooltip>Оснащение: расставьте шкафчики, хранилища и обстановку на этой подлодке.</outfitting.button.tooltip>
+  <outfitting.notice.cantremovethat>[item] нельзя убрать.</outfitting.notice.cantremovethat>
+  <outfitting.removemode.tooltip>Убрать предметы: щёлкните по предмету, чтобы убрать его. Работает для предметов, поставленных через оснащение, и для некоторых собственных предметов подлодки (кровати, небольшие хранилища, шторы, сиденья). Правый щелчок или повторное нажатие этой кнопки — выход.</outfitting.removemode.tooltip>
+  <outfitting.removemode.nothing>Здесь нечего убрать.</outfitting.removemode.nothing>
+  <outfitting.removemode.cursor>Убрать: [item]</outfitting.removemode.cursor>
+  <outfitting.removemode.cursor.nothing>Здесь нечего убрать</outfitting.removemode.cursor.nothing>
+  <outfitting.state.original.draft>к удалению (не применено)</outfitting.state.original.draft>
+  <outfitting.state.original.removing>удаление…</outfitting.state.original.removing>
+  <outfitting.state.original.pending>удаление … при отплытии</outfitting.state.original.pending>
+  <outfitting.state.original.removed>убран</outfitting.state.original.removed>
+  <outfitting.state.original.restoredraft>к возврату (не применено)</outfitting.state.original.restoredraft>
+  <outfitting.state.original.restoring>возврат…</outfitting.state.original.restoring>
+  <outfitting.state.original.pendingrestore>возврат … при отплытии</outfitting.state.original.pendingrestore>
+  <outfitting.changelist.original>предмет подлодки</outfitting.changelist.original>
+  <outfitting.action.original.keep>Оставить</outfitting.action.original.keep>
+  <outfitting.action.original.keep.tooltip>Не убирать этот предмет.</outfitting.action.original.keep.tooltip>
+  <outfitting.action.original.restore>Вернуть</outfitting.action.original.restore>
+  <outfitting.action.original.restore.tooltip>Вернуть предмет на прежнее место (после «Применить»).</outfitting.action.original.restore.tooltip>
+  <outfitting.action.original.keepremoved>Не возвращать</outfitting.action.original.keepremoved>
+  <outfitting.action.original.keepremoved.tooltip>Не возвращать этот предмет.</outfitting.action.original.keepremoved.tooltip>
+  <outfitting.selection.original.hint>Собственный предмет подлодки. Удаление отключает его (содержимое сначала выпадает); его можно вернуть в любой момент. Ничего не оплачивается и не возвращается.</outfitting.selection.original.hint>
+  <outfitting.settings.removeany>Убирать любые предметы</outfitting.settings.removeany>
+  <outfitting.settings.removeany.tooltip>Вкл.: игроки могут убирать любые собственные предметы подлодки (кроме проводов, дверей и стыковочных портов). Выкл. (по умолчанию): только разрешённые каталогами (кровати, небольшие хранилища, шторы, сиденья).</outfitting.settings.removeany.tooltip>
 
   <!-- the library's items and upgrade (names the game looks up itself) -->
   <EntityName.outfitting_graffiti_fish>Граффити: Рыба</EntityName.outfitting_graffiti_fish>
@@ -257,6 +279,14 @@
   <EntityDescription.outfitting_graffiti_husk>Череп, поражённый хаском. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_husk>
   <EntityName.outfitting_graffiti_clown>Граффити: Клоун</EntityName.outfitting_graffiti_clown>
   <EntityDescription.outfitting_graffiti_clown>Хонк. Цвет выбирается в окне «Оснащение».</EntityDescription.outfitting_graffiti_clown>
+  <EntityName.outfitting_poster_rats>Крысы, крысы</EntityName.outfitting_poster_rats>
+  <EntityDescription.outfitting_poster_rats>Крысы, крысы, крысы, крысы, крысы, крысы, крысы, крысы, крысы, крысы.</EntityDescription.outfitting_poster_rats>
+  <EntityName.outfitting_painting_donkmother>Хвала Донкоматери</EntityName.outfitting_painting_donkmother>
+  <EntityDescription.outfitting_painting_donkmother>Преданный последователь исполняет свои священные обязанности. Автор: Patches.</EntityDescription.outfitting_painting_donkmother>
+  <EntityName.outfitting_painting_dawey>Da Wey</EntityName.outfitting_painting_dawey>
+  <EntityDescription.outfitting_painting_dawey>Tchk tchk tchk tchk tchk tchk.</EntityDescription.outfitting_painting_dawey>
+  <EntityName.outfitting_poster_dugongdays>Dugong Days</EntityName.outfitting_poster_dugongdays>
+  <EntityDescription.outfitting_poster_dugongdays>Треки: Undocking • Last Living Assistant • Clowns With Guns • O Great Abyss • Dirty Harpoon • Feel Good Morphine • El Mudraptor • Every Beacon We Reach Is Empty • Ballast Flora Has Come • Out of Radio Range • Husk Bite • FLARE • Fire Coming Out of the Junction Box • Don't Get Lost in Ruins • Dugong Days</EntityDescription.outfitting_poster_dugongdays>
   <UpgradeCategory.outfitting>Оснащение</UpgradeCategory.outfitting>
   <UpgradeName.outfitting_capacity>Вместимость оснащения</UpgradeName.outfitting_capacity>
   <UpgradeDescription.outfitting_capacity>Больше места для оснащения: увеличивает бюджеты конструкций и удобств подлодки.</UpgradeDescription.outfitting_capacity>

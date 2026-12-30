@@ -42,10 +42,16 @@
   <OutfittingLabel outfitting.name="Decorative" outfitting.icon="OutfittingIcon.Decorative" />
 
   <!-- ShipOutfitting's own placeables (OutfittingItems.xml): may overlap anything inside rooms, colourable, rotatable,
-       resizable 20–200 %, 5 amenities points. -->
+       resizable 20–200 %, 3 amenities points. -->
   <OutfittingRef outfitting.ref="outfitting_graffiti_fish,outfitting_graffiti_splatter,outfitting_graffiti_star,outfitting_graffiti_face,outfitting_graffiti_resistance,outfitting_graffiti_husk,outfitting_graffiti_clown"
                  outfitting.placement="unrestrictive" outfitting.colorable="true" outfitting.rotatable="true" outfitting.scale="0.2,2,1"
-                 outfitting.cost="outfitting.amenities:5" />
+                 outfitting.cost="outfitting.amenities:3" />
+
+  <!-- ShipOutfitting's meme posters and paintings (OutfittingItems.xml): may overlap anything inside rooms, rotatable,
+       resizable 80–120 %, 3 amenities points like the vanilla paintings. -->
+  <OutfittingRef outfitting.ref="outfitting_poster_rats,outfitting_painting_donkmother,outfitting_painting_dawey,outfitting_poster_dugongdays"
+                 outfitting.placement="unrestrictive" outfitting.rotatable="true" outfitting.scale="0.8,1.2,1"
+                 outfitting.cost="outfitting.amenities:3" />
 
   <!-- Command -->
   <OutfittingRef outfitting.ref="navterminal,shuttlenavterminal,sonarmonitor,statusmonitor,surveillancecenter" outfitting.solid="true" />
@@ -79,6 +85,22 @@
   <OutfittingRef outfitting.ref="junctionbox" outfitting.solid="true" />
   <!-- the loose vent: a working vent and a hidden stash (the "secret vent"), part of how the game is played (user decision 2026-12-23) -->
   <OutfittingRef outfitting.ref="loosevent" outfitting.solid="true" outfitting.hitbox="0.9" />
+
+  <!-- the outpost oxygen generator (on Camel, Herja and Typhon), and small storage that Vanilla Base also lists as solid -->
+  <OutfittingRef outfitting.ref="outpostoxygenerator" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="opdeco_medcompartment1,opdeco_medcompartment2,opdeco_medcompartment3,opdeco_cabinetsdorm" outfitting.solid="true" />
+
+  <!--
+    The sub's own items that players may remove (switched off, listed in the change list, can be restored; nothing is
+    given back): things people use that take up a spot without a big job on the sub: beds, small storage, curtains and
+    seats. Background pieces nobody interacts with (posters, signs, screens, tables) stay (user decision 2026-12-30). Any mod can add or take away items with outfitting.removable="true" / "false". The "Remove any item"
+    campaign setting allows every item (except wires, doors and docking ports). Home &amp; Harbor pieces:
+    HomeAndHarbor/OutfittingCatalog.xml.
+  -->
+  <OutfittingRef outfitting.ref="bunk,opdeco_bunkbeds,opdeco_bunks1,opdeco_hospitalbed,opdeco_prisonbed" outfitting.removable="true" />
+  <OutfittingRef outfitting.ref="suppliescabinet,opdeco_cabinetsdorm,opdeco_medcompartment1,opdeco_medcompartment2,opdeco_medcompartment3,opdeco_trashcan" outfitting.removable="true" />
+  <OutfittingRef outfitting.ref="opdeco_medcurtain,opdeco_medcurtain2,op_clowncurtain2" outfitting.removable="true" />
+  <OutfittingRef outfitting.ref="op_cafeteriachair,opdeco_chair1,opdeco_chair2,opdeco_officechair,op_smallcouch" outfitting.removable="true" />
 
   <!--
     Considered and left out on purpose (fine to place over, too small, or outside the hull). Add them in an entry with

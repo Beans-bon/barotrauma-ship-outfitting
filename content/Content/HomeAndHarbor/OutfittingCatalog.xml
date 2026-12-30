@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home & Harbor (Descendants) pieces of the base catalog, loaded only when the DLC is enabled (a FileGroup in filelist.xml),
+  so players without it don't get "item not found" lines. Same format as Content/OutfittingCatalog.xml.
+-->
+<OutfittingCatalog>
+
+  <!-- solid: the Descendants versions of the machines and storage in the base solid list -->
+  <OutfittingRef outfitting.ref="descendantengine,descendantlargeengine,descendantshuttleengine,descendantoxygengenerator,descendantshuttleoxygengenerator" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="descendantfabricator,descendantmedicalfabricator,descendantdeconstructor,descendantbattery,descendantshuttlebattery,descendantstatusmonitor,descendantjunctionbox" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="descendantsuppliescabinet,descendantcabinet,descendantmedcabinet,descendanttoxcabinet,descendantsecuresteelcabinet" outfitting.solid="true" />
+  <OutfittingRef outfitting.ref="descendantcoilgunammoshelf,descendantrailgunshellrack,descendantcrateshelf,descendantdivingsuitlocker,descendantoxygentankshelf" outfitting.solid="true" />
+
+  <!-- the sub's own items players may remove: beds, small storage, curtain, chairs -->
+  <OutfittingRef outfitting.ref="descendantbasicbunkbed,descendantsuppliescabinet,descendantcabinet,descendanttrashcan,descendantscurtain1" outfitting.removable="true" />
+  <OutfittingRef outfitting.ref="descendantchair_interactable1,descendantchair_interactable2,descendantdiningchair" outfitting.removable="true" />
+
+</OutfittingCatalog>
