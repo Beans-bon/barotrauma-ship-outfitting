@@ -1151,7 +1151,9 @@ internal sealed partial class OutfittingPanel : IDisposable
         _ => OriginalColor
     };
 
-    private static string StateText(OutfittingLedger.Placement p) => !p.Original ? StateText(p.State) : p.State switch
+    private static string StateText(OutfittingLedger.Placement p) => !p.Original
+        ? p.State == State.Missing && OutfittingLedger.IsUnavailable(p) ? T("state.unavailable") : StateText(p.State)
+        : p.State switch
     {
         State.Draft => T("state.original.draft"),
         State.Pending => OutfittingLedger.ApplyImmediately ? T("state.original.removing") : T("state.original.pending"),

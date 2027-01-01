@@ -36,8 +36,9 @@ namespace ShipOutfitting.Outfitting;
 /// Removing the sub's own items (user request 2026-12-29): items a catalog marks outfitting.removable (or any item with the
 /// "Remove any item" campaign setting) get a record with Original = true. It uses the same states, read the other way:
 ///   Draft / Pending = marked for removal / removal applied; Installed = removed (the item is switched off with the game's
-///   disabled state: invisible, inert, tagged outfitting_removed + its id; the game doesn't save that state, so Outfitting
-///   switches it off again whenever the sub loads, and without the mod the item is simply back); RemovalDraft /
+///   disabled state: invisible, inert, saved with the sub (MapEntity.IsDisabled is a saved property, so it stays off even
+///   without this mod), tagged outfitting_removed + its id; if its record is lost, Reconcile adopts it back as removed so
+///   it can be restored); RemovalDraft /
 ///   PendingRemoval = being restored (switched on again, the record goes). Nothing is paid or refunded, it uses no
 ///   budget and no limits; such records can't be moved or edited.
 ///
@@ -182,7 +183,12 @@ internal static class OutfittingLedger
 
     public static Placement? Find(int id) => placements.FirstOrDefault(p => p.Id == id);
 
-    public static ItemPrefab? FindPrefab(Identifier id) => ItemPrefab.Find(string.Empty, id);
+    /// <summary>
+    /// The item prefab, or null if no enabled mod has it (e.g. a record placed with a mod that's been switched off since).
+    /// Quiet on purpose: ItemPrefab.Find logs an error for every miss, and the window asks many times a frame.
+    /// </summary>
+    public static ItemPrefab? FindPrefab(Identifier id) =>
+        !id.IsEmpty && ItemPrefab.Prefabs.TryGet(id, out var prefab) ? prefab : null;
 
     public static string DisplayName(Placement p) => FindPrefab(p.Item)?.Name.Value ?? p.Item.Value;
 
@@ -664,6 +670,35 @@ internal static class OutfittingLedger
 
     public static int CountDraftChanges(Submarine sub) => ForSub(sub).Count(p => p.IsDraftChange);
 
+    /// <summary>
+    /// Is this record's item unknown to the game? Item identifiers come from the enabled content packages, so this means
+    /// no enabled mod has the item: the mod it came from was switched off or removed (or renamed the item). The sub's
+    /// own items never count (they exist, or they wouldn't be on the sub).
+    /// </summary>
+    public static bool IsUnavailable(Placement p) => !p.Original && FindPrefab(p.Item) == null;
+
+    /// <summary>
+    /// Drops records that can't be carried out because their item's mod isn't enabled: drafts, and applied placements
+    /// that aren't installed yet (their payment is refunded in full), with any edits of them. An installed item whose
+    /// mod is gone stays as Missing, shown as "mod missing": the game drops such items when it loads the sub, but
+    /// if the mod comes back before the campaign is saved, the item is still there. Returns how many were dropped.
+    /// </summary>
+    public static int DropUnavailable(Submarine sub, Character? recipient)
+    {
+        if (IsMirror) { return 0; }
+        int dropped = 0;
+        foreach (Placement p in ForSub(sub).ToList())
+        {
+            if (p.Queued || !IsNotInstalledYet(p) || !IsUnavailable(p)) { continue; }
+            RefundPayment(p, recipient);
+            Plugin.Log.AddWarning($"{Plugin.LogPrefix} Outfitting: '{p.Item}' taken off the change list: no enabled mod has this item.");
+            Forget(p);
+            dropped++;
+        }
+        if (dropped > 0) { Version++; }
+        return dropped;
+    }
+
     /// <summary>Throws away the whole layout: drafts are deleted, edits go back to their applied version, removal marks are undone.</summary>
     public static void DiscardDrafts(Submarine sub)
     {
@@ -720,6 +755,8 @@ internal static class OutfittingLedger
     /// </summary>
     public static bool ApplyLayout(Submarine sub, Character? payer, out string error)
     {
+        // 0. queued items whose mod isn't enabled can't be installed (or priced): taken off first
+        DropUnavailable(sub, payer);
         // 1. the hard blocks (only while the placement rules are on): budget, item limits
         error = "";
         if (OutfittingSettings.RulesEnabled && OutfittingBudget.Calculate(sub).Blocked)
@@ -795,6 +832,7 @@ internal static class OutfittingLedger
     public static void Reconcile(Submarine sub)
     {
         if (IsMirror || sub.Removed || sub.Info == null) { return; }
+        DropUnavailable(sub, recipient: null);
         var tagged = new Dictionary<int, Item>();
         var withoutId = new List<Item>();
         var removedOriginals = new Dictionary<int, Item>();
@@ -1031,6 +1069,7 @@ internal static class OutfittingLedger
             Plugin.Log.AddWarning($"{Plugin.LogPrefix} Outfitting: no entity spawner (not in a round?).");
             return;
         }
+        DropUnavailable(sub, recipient);
 
         foreach (Placement p in ForSub(sub).ToList())
         {

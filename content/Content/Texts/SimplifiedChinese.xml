@@ -88,6 +88,7 @@
   <outfitting.state.removing>移除中…</outfitting.state.removing>
   <outfitting.state.pendingremoval>移除 · 出航时</outfitting.state.pendingremoval>
   <outfitting.state.missing>丢失（物品已不存在）</outfitting.state.missing>
+  <outfitting.state.unavailable>模组缺失</outfitting.state.unavailable>
   <outfitting.blocked.outside>受阻：在房间外</outfitting.blocked.outside>
   <outfitting.blocked.overlaps>受阻：与实体重叠</outfitting.blocked.overlaps>
   <outfitting.changelist.empty>（尚未添加任何物品）</outfitting.changelist.empty>

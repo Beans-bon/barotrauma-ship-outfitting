@@ -91,6 +91,7 @@
   <outfitting.state.removing>removing…</outfitting.state.removing>
   <outfitting.state.pendingremoval>removal · on departure</outfitting.state.pendingremoval>
   <outfitting.state.missing>missing (item gone)</outfitting.state.missing>
+  <outfitting.state.unavailable>mod missing</outfitting.state.unavailable>
   <outfitting.blocked.outside>BLOCKED: outside rooms</outfitting.blocked.outside>
   <outfitting.blocked.overlaps>BLOCKED: overlaps solid</outfitting.blocked.overlaps>
   <outfitting.changelist.empty>(nothing added yet)</outfitting.changelist.empty>

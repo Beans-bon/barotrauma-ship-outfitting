@@ -88,6 +88,7 @@
   <outfitting.state.removing>удаляется…</outfitting.state.removing>
   <outfitting.state.pendingremoval>удаление · при отплытии</outfitting.state.pendingremoval>
   <outfitting.state.missing>отсутствует (предмета нет)</outfitting.state.missing>
+  <outfitting.state.unavailable>мод отсутствует</outfitting.state.unavailable>
   <outfitting.blocked.outside>ЗАБЛОКИРОВАНО: вне отсеков</outfitting.blocked.outside>
   <outfitting.blocked.overlaps>ЗАБЛОКИРОВАНО: перекрывает твёрдое</outfitting.blocked.overlaps>
   <outfitting.changelist.empty>(пока ничего не добавлено)</outfitting.changelist.empty>

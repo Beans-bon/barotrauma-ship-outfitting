@@ -147,7 +147,7 @@ internal static class OutfittingPayment
         if (marks > 0) { Bank?.Give(marks); }
         foreach (var (id, count) in materials)
         {
-            if (count <= 0 || ItemPrefab.Find(string.Empty, id) is not { } prefab) { continue; }
+            if (count <= 0 || OutfittingLedger.FindPrefab(id) is not { } prefab) { continue; }
             int toInventory = 0;
             if (recipient is { Removed: false, IsDead: false, Inventory: { } inventory } && Entity.Spawner != null)
             {
@@ -181,7 +181,7 @@ internal static class OutfittingPayment
         if (pendingDeliveries.Count == 0 || GameMain.NetworkMember is { IsClient: true }) { return; }
         if (GameMain.GameSession?.Campaign?.CargoManager is not { } cargo) { return; }
         var items = pendingDeliveries
-            .Select(p => (Prefab: ItemPrefab.Find(string.Empty, p.Item), p.Count))
+            .Select(p => (Prefab: OutfittingLedger.FindPrefab(p.Item), p.Count))
             .Where(p => p.Prefab != null)
             .Select(p => new PurchasedItem(p.Prefab!, p.Count, buyerCharacterInfoId: 0))
             .ToList();
