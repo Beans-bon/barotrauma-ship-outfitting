@@ -5,7 +5,7 @@ Compatibility mod for [Ship Outfitting](https://github.com/Beans-bon/barotrauma-
 - Needs ShipOutfitting (1.3.0 or later) and Hungry Europans enabled.
 - Only a catalog: no new items, nothing in either mod is changed.
 - Kitchen appliances are installed into a placed kitchen counter with Hungry Europans' own installation kits.
-- Hungry Europans' chairs are left out: they're meant to be carried around, and Vanilla Base has seats.
+- Chairs are vanilla's cafeteria chair and chairs 1-2, set up exactly as in Ship Outfitting - Vanilla Base, so with both enabled they appear once. Hungry Europans' own chairs are left out: they're meant to be carried around.
 - The catalog format is described in the ShipOutfitting README.
 
 License: MIT, as on the main branch.
